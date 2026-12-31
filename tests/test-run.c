@@ -125,6 +125,37 @@ test_last_line (void)
 	g_assert_cmpstr (d, ==, "only");
 }
 
+static void
+test_version (void)
+{
+	static const struct {
+		const char *text;
+		const char *version;
+	} cases[] = {
+		{ "git version 2.53.0\n", "2.53.0" },
+		{ "gh version 2.108.0 (2026-12-16)\nhttps://github.com/cli/cli/releases/tag/v2.108.0\n", "2.108.0" },
+		{ "git version 2.39.3 (Apple Git-146)\n", "2.39.3" },
+		{ "git version 2.53.0.windows.1", "2.53.0.windows.1" },
+		{ "gh version 2.50.0-rc.1 (2026-01-01)", "2.50.0-rc.1" },
+		{ "a new version is out\ngh version 2.1.0\n", "2.1.0" },
+		{ "", NULL },
+		{ "gh: command not found", NULL },
+		{ "version", NULL },
+		{ "version \n", NULL },
+		{ "subversion 1.2", NULL },
+		/* Not what a version looks like: it is shown to the person. */
+		{ "x version 1<b>bold</b>", NULL },
+		{ "x version 11111111111111111111111111111111111111111", NULL },
+	};
+
+	g_assert_null (ga_run_parse_version (NULL));
+	for (gsize i = 0; i < G_N_ELEMENTS (cases); i++) {
+		g_autofree char *version = ga_run_parse_version (cases[i].text);
+
+		g_assert_cmpstr (version, ==, cases[i].version);
+	}
+}
+
 int
 main (int argc,
       char **argv)
@@ -137,5 +168,6 @@ main (int argc,
 	g_test_add_func ("/run/cancel", test_cancel);
 	g_test_add_func ("/run/find", test_find);
 	g_test_add_func ("/run/last-line", test_last_line);
+	g_test_add_func ("/run/version", test_version);
 	return g_test_run ();
 }

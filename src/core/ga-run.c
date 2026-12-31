@@ -112,3 +112,35 @@ ga_run_last_line (const char *text)
 	}
 	return g_strdup ("");
 }
+
+char *
+ga_run_parse_version (const char *text)
+{
+	static const char word[] = "version";
+	const char *at = text;
+
+	if (text == NULL)
+		return NULL;
+	while ((at = strstr (at, word)) != NULL) {
+		gboolean whole = at == text || g_ascii_isspace (at[-1]);
+		const char *start = at + strlen (word);
+		gsize length = 0;
+
+		at = start;
+		if (!whole || (*start != ' ' && *start != '\t'))
+			continue;
+		while (*start == ' ' || *start == '\t')
+			start++;
+		if (!g_ascii_isdigit (*start))
+			continue;
+		while (g_ascii_isalnum (start[length]) ||
+		       (start[length] != '\0' && strchr (".-+~_", start[length]) != NULL))
+			length++;
+		/* A whole word, and no longer than a version is: it is shown
+		 * to the person. */
+		if (length > 40 || (start[length] != '\0' && !g_ascii_isspace (start[length])))
+			continue;
+		return g_strndup (start, length);
+	}
+	return NULL;
+}

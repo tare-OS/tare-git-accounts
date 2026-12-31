@@ -70,11 +70,24 @@ hide_line (Line *line)
 	gtk_widget_set_visible (GTK_WIDGET (line->row), FALSE);
 }
 
+/* NULL for a tool that did not say its version: the line then says only
+ * that it is installed. */
+static char *
+version_text (const char *version)
+{
+	if (version == NULL)
+		return NULL;
+	/* Translators: %s is a version number, such as 2.53.0. */
+	return g_strdup_printf (_("Version %s"), version);
+}
+
 static void
 update_tools (GaDiagnosticsPage *self,
 	      GaState state)
 {
 	const char *missing = state == GA_STATE_TOOL_MISSING ? ga_session_get_missing_tool (self->session) : NULL;
+	g_autofree char *git_version = version_text (ga_session_get_git_version (self->session));
+	g_autofree char *gh_version = version_text (ga_session_get_gh_version (self->session));
 
 	if (state == GA_STATE_LOADING) {
 		set_line (&self->git, CHECK_NOTHING, _("Looking for git…"), NULL, FALSE);
@@ -87,11 +100,11 @@ update_tools (GaDiagnosticsPage *self,
 		hide_line (&self->gh);
 		return;
 	}
-	set_line (&self->git, CHECK_OK, _("Git is installed"), NULL, FALSE);
+	set_line (&self->git, CHECK_OK, _("Git is installed"), git_version, FALSE);
 	if (missing != NULL)
 		set_line (&self->gh, CHECK_PROBLEM, _("GitHub CLI is not installed"), _("Install the package “gh”."), FALSE);
 	else
-		set_line (&self->gh, CHECK_OK, _("GitHub CLI is installed"), NULL, FALSE);
+		set_line (&self->gh, CHECK_OK, _("GitHub CLI is installed"), gh_version, FALSE);
 }
 
 static void

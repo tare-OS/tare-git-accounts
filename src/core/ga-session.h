@@ -51,6 +51,10 @@ const GaUser	 *ga_session_get_user		(GaSession	*self);
 /* What git has now. Never NULL; its fields are, when git has none. */
 const GaIdentity *ga_session_get_identity	(GaSession	*self);
 gboolean	  ga_session_get_git_uses_gh	(GaSession	*self);
+/* The versions of git and of gh, as "2.53.0", from the last refresh. NULL
+ * when the tool is missing, was not reached, or did not say. */
+const char	 *ga_session_get_git_version	(GaSession	*self);
+const char	 *ga_session_get_gh_version	(GaSession	*self);
 /* The last thing that failed, for the person, or NULL. */
 const GError	 *ga_session_get_error		(GaSession	*self);
 void		  ga_session_clear_error	(GaSession	*self);

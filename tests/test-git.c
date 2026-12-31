@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
+#include <glib/gstdio.h>
+
 #include "ga-error.h"
 #include "ga-git.h"
 #include "ga-test.h"
@@ -115,6 +117,31 @@ test_odd (void)
 	ga_test_home_free (home);
 }
 
+/* Of the real git, whichever it is. */
+static void
+test_version (void)
+{
+	GaTestHome *home = ga_test_home_new (TRUE, TRUE);
+	g_autoptr(GAsyncResult) res = NULL;
+	g_autoptr(GAsyncResult) gone = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autofree char *version = NULL;
+	g_autofree char *link = g_build_filename (home->bin, "git", NULL);
+
+	ga_git_get_version_async (NULL, ga_test_async_cb, &res);
+	version = ga_git_get_version_finish (ga_test_wait_result (&res), &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (version);
+	g_assert_true (g_ascii_isdigit (version[0]));
+	g_assert_nonnull (strchr (version, '.'));
+
+	g_assert_cmpint (g_remove (link), ==, 0);
+	ga_git_get_version_async (NULL, ga_test_async_cb, &gone);
+	g_assert_null (ga_git_get_version_finish (ga_test_wait_result (&gone), &error));
+	g_assert_error (error, GA_ERROR, GA_ERROR_GIT_MISSING);
+	ga_test_home_free (home);
+}
+
 static void
 test_uses_gh (void)
 {
@@ -185,6 +212,7 @@ main (int argc,
 	g_test_add_func ("/git/set-one", test_set_one);
 	g_test_add_func ("/git/odd", test_odd);
 	g_test_add_func ("/git/uses-gh", test_uses_gh);
+	g_test_add_func ("/git/version", test_version);
 	g_test_add_func ("/git/missing", test_missing);
 	g_test_add_func ("/git/broken-config", test_broken_config);
 	return g_test_run ();

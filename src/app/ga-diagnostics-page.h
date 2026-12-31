@@ -9,9 +9,9 @@
 G_BEGIN_DECLS
 
 /* What Git Accounts depends on, each as one line that says whether it
- * holds: the two tools, the sign-in and where it is kept, git's use of the
- * GitHub CLI, and the name and email of the commits. Its buttons are the
- * window's actions. */
+ * holds: the two tools, with their versions, the sign-in and where it is
+ * kept, git's use of the GitHub CLI, and the name and email of the commits.
+ * Its buttons are the window's actions. */
 #define GA_TYPE_DIAGNOSTICS_PAGE (ga_diagnostics_page_get_type ())
 G_DECLARE_FINAL_TYPE (GaDiagnosticsPage, ga_diagnostics_page, GA, DIAGNOSTICS_PAGE, AdwBin)
 

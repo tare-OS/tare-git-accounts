@@ -32,3 +32,10 @@ void		 ga_git_uses_gh_async		(GCancellable		*cancellable,
 gboolean	 ga_git_uses_gh_finish		(GAsyncResult		*result,
 						 gboolean		*uses,
 						 GError		       **error);
+
+/* What `git --version` says, as "2.53.0". */
+void		 ga_git_get_version_async	(GCancellable		*cancellable,
+						 GAsyncReadyCallback	 callback,
+						 gpointer		 user_data);
+char		*ga_git_get_version_finish	(GAsyncResult		*result,
+						 GError		       **error);

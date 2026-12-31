@@ -178,6 +178,12 @@ test_tool_missing (gconstpointer data)
 	ga_session_refresh (f->session);
 	wait_state (f, GA_STATE_TOOL_MISSING);
 	g_assert_cmpstr (ga_session_get_missing_tool (f->session), ==, no_git ? "git" : "gh");
+	/* The version of the one that is there is known. */
+	g_assert_null (ga_session_get_gh_version (f->session));
+	if (no_git)
+		g_assert_null (ga_session_get_git_version (f->session));
+	else
+		g_assert_nonnull (ga_session_get_git_version (f->session));
 	/* Nothing can be started. */
 	ga_session_sign_in (f->session);
 	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_TOOL_MISSING);
@@ -652,6 +658,44 @@ test_ignored_calls (void)
 	fixture_free (f);
 }
 
+static void
+test_versions (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+	g_autofree char *link = g_build_filename (f->home->bin, "gh", NULL);
+
+	g_assert_null (ga_session_get_git_version (f->session));
+	g_assert_null (ga_session_get_gh_version (f->session));
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_true (g_ascii_isdigit (ga_session_get_git_version (f->session)[0]));
+	g_assert_cmpstr (ga_session_get_gh_version (f->session), ==, "2.99.0");
+
+	/* A gh that does not say its version is still a gh that works, and
+	 * nothing is said to have gone wrong. */
+	ga_test_set_fake (f->home, "mode", "version-fail");
+	ga_test_set_fake (f->home, "account", "octo");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_FOUND_ACCOUNT);
+	g_assert_null (ga_session_get_gh_version (f->session));
+	g_assert_null (ga_session_get_error (f->session));
+	g_assert_nonnull (ga_session_get_git_version (f->session));
+
+	/* gh is removed: what it was is not shown as what it is. */
+	ga_test_set_fake (f->home, "mode", NULL);
+	f->changes = 0;
+	ga_session_refresh (f->session);
+	while (f->changes == 0)
+		g_main_context_iteration (NULL, TRUE);
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_FOUND_ACCOUNT);
+	g_assert_cmpstr (ga_session_get_gh_version (f->session), ==, "2.99.0");
+	g_assert_cmpint (g_remove (link), ==, 0);
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_TOOL_MISSING);
+	g_assert_null (ga_session_get_gh_version (f->session));
+	fixture_free (f);
+}
+
 int
 main (int argc,
       char **argv)
@@ -686,5 +730,6 @@ main (int argc,
 	g_test_add_func ("/session/locked-file", test_locked_file);
 	g_test_add_func ("/session/other-account", test_other_account);
 	g_test_add_func ("/session/ignored-calls", test_ignored_calls);
+	g_test_add_func ("/session/versions", test_versions);
 	return g_test_run ();
 }

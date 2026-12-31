@@ -64,6 +64,14 @@ case "$1 $2" in
 	printf 'octo' >"$dir/account"
 	echo '✓ Authentication complete.' >&2
 	;;
+'--version ')
+	if [ "$mode" = version-fail ]; then
+		echo 'unknown flag: --version' >&2
+		exit 1
+	fi
+	echo 'gh version 2.99.0 (2026-01-01)'
+	echo 'https://github.com/cli/cli/releases/tag/v2.99.0'
+	;;
 'auth setup-git')
 	if [ "$mode" = setup-fail ]; then
 		echo 'failed to set up git credential helper: could not lock config file' >&2

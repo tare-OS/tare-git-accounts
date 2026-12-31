@@ -103,6 +103,25 @@ ga_github_setup_git_finish (GaGithub *self,
 }
 
 void
+ga_github_get_version_async (GaGithub *self,
+			     GCancellable *cancellable,
+			     GAsyncReadyCallback callback,
+			     gpointer user_data)
+{
+	g_return_if_fail (GA_IS_GITHUB (self));
+	GA_GITHUB_GET_IFACE (self)->get_version_async (self, cancellable, callback, user_data);
+}
+
+char *
+ga_github_get_version_finish (GaGithub *self,
+			      GAsyncResult *result,
+			      GError **error)
+{
+	g_return_val_if_fail (GA_IS_GITHUB (self), NULL);
+	return GA_GITHUB_GET_IFACE (self)->get_version_finish (self, result, error);
+}
+
+void
 ga_github_get_account_async (GaGithub *self,
 			     GCancellable *cancellable,
 			     GAsyncReadyCallback callback,

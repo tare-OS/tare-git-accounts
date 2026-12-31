@@ -24,6 +24,8 @@ struct _GaSession {
 	GaUser		*user;
 	GaIdentity	*identity;
 	gboolean	 git_uses_gh;
+	char		*git_version;	/* NULL when git is missing or did not say */
+	char		*gh_version;
 	GError		*error;
 	gboolean	 error_from_refresh;	/* a refresh that goes well takes it away */
 
@@ -143,6 +145,12 @@ refresh_done (GaSession *self,
 	g_clear_object (&self->refreshing);
 	g_free (self->missing_tool);
 	self->missing_tool = g_strdup (missing_tool);
+	/* What a tool was is not shown as what it is. Without git, gh is not
+	 * looked for. */
+	if (missing_tool != NULL)
+		g_clear_pointer (&self->gh_version, g_free);
+	if (g_strcmp0 (missing_tool, "git") == 0)
+		g_clear_pointer (&self->git_version, g_free);
 	self->state = state;
 	changed (self);
 }
@@ -201,6 +209,31 @@ refresh_account_cb (GObject *source,
 }
 
 static void
+refresh_gh_version_cb (GObject *source,
+		       GAsyncResult *res,
+		       gpointer user_data)
+{
+	Call *call = user_data;
+	g_autoptr(GCancellable) cancellable = g_object_ref (call->cancellable);
+	g_autoptr(GaSession) self = call_end (call);
+	g_autoptr(GError) error = NULL;
+	char *version = ga_github_get_version_finish (GA_GITHUB (source), res, &error);
+
+	if (self == NULL) {
+		g_free (version);
+		return;
+	}
+	if (g_error_matches (error, GA_ERROR, GA_ERROR_GH_MISSING)) {
+		refresh_done (self, GA_STATE_TOOL_MISSING, "gh");
+		return;
+	}
+	/* A gh that does not say its version is still gh: nothing failed. */
+	g_free (self->gh_version);
+	self->gh_version = version;
+	ga_github_get_account_async (self->github, cancellable, refresh_account_cb, call_new (self, cancellable));
+}
+
+static void
 refresh_uses_cb (GObject *source,
 		 GAsyncResult *res,
 		 gpointer user_data)
@@ -214,7 +247,27 @@ refresh_uses_cb (GObject *source,
 	if (self == NULL)
 		return;
 	self->git_uses_gh = uses;
-	ga_github_get_account_async (self->github, cancellable, refresh_account_cb, call_new (self, cancellable));
+	ga_github_get_version_async (self->github, cancellable, refresh_gh_version_cb, call_new (self, cancellable));
+}
+
+static void
+refresh_git_version_cb (GObject *source,
+			GAsyncResult *res,
+			gpointer user_data)
+{
+	Call *call = user_data;
+	g_autoptr(GCancellable) cancellable = g_object_ref (call->cancellable);
+	g_autoptr(GaSession) self = call_end (call);
+	/* A git that does not say its version is still git: nothing failed. */
+	char *version = ga_git_get_version_finish (res, NULL);
+
+	if (self == NULL) {
+		g_free (version);
+		return;
+	}
+	g_free (self->git_version);
+	self->git_version = version;
+	ga_git_uses_gh_async (cancellable, refresh_uses_cb, call_new (self, cancellable));
 }
 
 static void
@@ -246,7 +299,7 @@ refresh_identity_cb (GObject *source,
 		self->refresh_failed = TRUE;
 		set_error (self, error, TRUE);
 	}
-	ga_git_uses_gh_async (cancellable, refresh_uses_cb, call_new (self, cancellable));
+	ga_git_get_version_async (cancellable, refresh_git_version_cb, call_new (self, cancellable));
 }
 
 void
@@ -687,6 +740,20 @@ ga_session_get_identity (GaSession *self)
 	return self->identity;
 }
 
+const char *
+ga_session_get_git_version (GaSession *self)
+{
+	g_return_val_if_fail (GA_IS_SESSION (self), NULL);
+	return self->git_version;
+}
+
+const char *
+ga_session_get_gh_version (GaSession *self)
+{
+	g_return_val_if_fail (GA_IS_SESSION (self), NULL);
+	return self->gh_version;
+}
+
 gboolean
 ga_session_get_git_uses_gh (GaSession *self)
 {
@@ -738,6 +805,8 @@ ga_session_finalize (GObject *object)
 	g_clear_object (&self->github);
 	g_clear_object (&self->store);
 	g_free (self->missing_tool);
+	g_free (self->git_version);
+	g_free (self->gh_version);
 	g_free (self->code);
 	g_free (self->uri);
 	ga_account_free (self->account);

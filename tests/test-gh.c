@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
+#include <glib/gstdio.h>
+
 #include "ga-error.h"
 #include "ga-gh.h"
 #include "ga-test.h"
@@ -375,6 +377,36 @@ test_sign_out (void)
 }
 
 static void
+test_version (void)
+{
+	GaTestHome *home = ga_test_home_new (TRUE, TRUE);
+	g_autoptr(GaGh) gh = ga_gh_new ();
+	GaGithub *github = GA_GITHUB (gh);
+	g_autoptr(GAsyncResult) r1 = NULL, r2 = NULL, r3 = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autofree char *version = NULL;
+	g_autofree char *link = g_build_filename (home->bin, "gh", NULL);
+
+	ga_github_get_version_async (github, NULL, ga_test_async_cb, &r1);
+	version = ga_github_get_version_finish (github, ga_test_wait_result (&r1), &error);
+	g_assert_no_error (error);
+	g_assert_cmpstr (version, ==, "2.99.0");
+
+	/* A gh that does not say is a gh that is there. */
+	ga_test_set_fake (home, "mode", "version-fail");
+	ga_github_get_version_async (github, NULL, ga_test_async_cb, &r2);
+	g_assert_null (ga_github_get_version_finish (github, ga_test_wait_result (&r2), &error));
+	g_assert_error (error, GA_ERROR, GA_ERROR_FAILED);
+	g_clear_error (&error);
+
+	g_assert_cmpint (g_remove (link), ==, 0);
+	ga_github_get_version_async (github, NULL, ga_test_async_cb, &r3);
+	g_assert_null (ga_github_get_version_finish (github, ga_test_wait_result (&r3), &error));
+	g_assert_error (error, GA_ERROR, GA_ERROR_GH_MISSING);
+	ga_test_home_free (home);
+}
+
+static void
 test_missing (void)
 {
 	GaTestHome *home = ga_test_home_new (TRUE, FALSE);
@@ -424,6 +456,7 @@ main (int argc,
 	g_test_add_func ("/gh/user", test_user);
 	g_test_add_func ("/gh/setup-git", test_setup_git);
 	g_test_add_func ("/gh/sign-out", test_sign_out);
+	g_test_add_func ("/gh/version", test_version);
 	g_test_add_func ("/gh/missing", test_missing);
 	return g_test_run ();
 }

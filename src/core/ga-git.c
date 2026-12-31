@@ -242,3 +242,50 @@ ga_git_uses_gh_finish (GAsyncResult *result,
 	*uses = ran->status == 0 && strstr (ran->out, "gh auth git-credential") != NULL;
 	return TRUE;
 }
+
+static void
+version_ran_cb (GObject *source,
+		GAsyncResult *res,
+		gpointer user_data)
+{
+	g_autoptr(GTask) task = user_data;
+	GError *error = NULL;
+	GaRunResult *result = ga_run_finish (res, &error);
+	char *version;
+
+	if (result == NULL) {
+		g_task_return_error (task, error);
+		return;
+	}
+	version = result->status == 0 ? ga_run_parse_version (result->out) : NULL;
+	ga_run_result_free (result);
+	if (version == NULL)
+		g_task_return_new_error (task, GA_ERROR, GA_ERROR_FAILED, _("git did not say its version."));
+	else
+		g_task_return_pointer (task, version, g_free);
+}
+
+void
+ga_git_get_version_async (GCancellable *cancellable,
+			  GAsyncReadyCallback callback,
+			  gpointer user_data)
+{
+	g_autoptr(GTask) task = g_task_new (NULL, cancellable, callback, user_data);
+	g_autofree char *git = ga_run_find ("git");
+	const char *argv[] = { git, "--version", NULL };
+
+	g_task_set_source_tag (task, ga_git_get_version_async);
+	if (git == NULL) {
+		g_task_return_new_error (task, GA_ERROR, GA_ERROR_GIT_MISSING, _("Git is not installed."));
+		return;
+	}
+	ga_run_async (argv, cancellable, version_ran_cb, g_steal_pointer (&task));
+}
+
+char *
+ga_git_get_version_finish (GAsyncResult *result,
+			   GError **error)
+{
+	g_return_val_if_fail (g_task_is_valid (result, NULL), NULL);
+	return g_task_propagate_pointer (G_TASK (result), error);
+}

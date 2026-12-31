@@ -35,3 +35,8 @@ GaRunResult	*ga_run_finish		(GAsyncResult		*result,
 /* The last line of a program's output that is not blank, trimmed: what it
  * said went wrong. "" when there is none. */
 char		*ga_run_last_line	(const char		*text);
+
+/* The version in what a program printed for --version: the word after the
+ * word "version" that starts with a digit, as in "git version 2.53.0" and
+ * "gh version 2.108.0 (2026-12-16)". NULL when there is none. */
+char		*ga_run_parse_version	(const char		*text);

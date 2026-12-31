@@ -168,6 +168,34 @@ ga_gh_setup_git_finish (GaGithub *github,
 }
 
 static void
+ga_gh_get_version_async (GaGithub *github,
+			 GCancellable *cancellable,
+			 GAsyncReadyCallback callback,
+			 gpointer user_data)
+{
+	run_gh (GA_GH (github), cancellable, callback, user_data, "--version", NULL);
+}
+
+static char *
+ga_gh_get_version_finish (GaGithub *github,
+			  GAsyncResult *result,
+			  GError **error)
+{
+	GaRunResult *ran = run_gh_finish (GA_GH (github), result, error);
+	char *version;
+
+	if (ran == NULL)
+		return NULL;
+	version = ran->status == 0 ? ga_run_parse_version (ran->out) : NULL;
+	if (version == NULL && ran->status != 0)
+		set_failure (error, ran);
+	else if (version == NULL)
+		g_set_error_literal (error, GA_ERROR, GA_ERROR_FAILED, _("GitHub CLI did not say its version."));
+	ga_run_result_free (ran);
+	return version;
+}
+
+static void
 ga_gh_get_account_async (GaGithub *github,
 			 GCancellable *cancellable,
 			 GAsyncReadyCallback callback,
@@ -506,6 +534,8 @@ ga_gh_github_init (GaGithubInterface *iface)
 	iface->sign_in_finish = ga_gh_sign_in_finish;
 	iface->setup_git_async = ga_gh_setup_git_async;
 	iface->setup_git_finish = ga_gh_setup_git_finish;
+	iface->get_version_async = ga_gh_get_version_async;
+	iface->get_version_finish = ga_gh_get_version_finish;
 	iface->get_account_async = ga_gh_get_account_async;
 	iface->get_account_finish = ga_gh_get_account_finish;
 	iface->get_user_async = ga_gh_get_user_async;

@@ -70,6 +70,13 @@ struct _GaGithubInterface {
 						 GAsyncResult		*result,
 						 GaAccount	       **account,
 						 GError		       **error);
+	void		(*get_version_async)	(GaGithub		*self,
+						 GCancellable		*cancellable,
+						 GAsyncReadyCallback	 callback,
+						 gpointer		 user_data);
+	char *		(*get_version_finish)	(GaGithub		*self,
+						 GAsyncResult		*result,
+						 GError		       **error);
 	void		(*get_user_async)	(GaGithub		*self,
 						 GCancellable		*cancellable,
 						 GAsyncReadyCallback	 callback,
@@ -116,6 +123,15 @@ void		 ga_github_get_account_async	(GaGithub		*self,
 gboolean	 ga_github_get_account_finish	(GaGithub		*self,
 						 GAsyncResult		*result,
 						 GaAccount	       **account,
+						 GError		       **error);
+
+/* The version of what answers, as "2.108.0": of gh, for the source that is gh. */
+void		 ga_github_get_version_async	(GaGithub		*self,
+						 GCancellable		*cancellable,
+						 GAsyncReadyCallback	 callback,
+						 gpointer		 user_data);
+char		*ga_github_get_version_finish	(GaGithub		*self,
+						 GAsyncResult		*result,
 						 GError		       **error);
 
 /* The details of the signed-in account, from GitHub: it needs a network. */

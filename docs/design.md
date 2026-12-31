@@ -111,7 +111,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
 ```
 
 - **Profiles**: the account that gh has signed in, and one line for each profile, with what its commits say. Signed out, the card says so and has "Sign In". An account that gh has and the file does not is shown as "Not set up", with "Use This Account" and "Sign Out". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out". Version 1 has no "Add profile": there is one account.
-- **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed, gh installed, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. It is a small start of version 2's diagnostics view.
+- **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. It is a small start of version 2's diagnostics view.
 - **Settings**: the switch of the top-bar icon, and About.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
@@ -154,7 +154,7 @@ When git has neither a name nor an email, one button writes both with `git confi
 
 ## Signed in
 
-The Profiles page shows the account, from `gh auth status --json hosts`, the active account of github.com, and git's name and email beside it. Diagnostics says where gh keeps the token, with a warning when that is not the keyring, and whether git uses gh for github.com. All of it is read again each time the window gets the focus, since a terminal can change it.
+The Profiles page shows the account, from `gh auth status --json hosts`, the active account of github.com, and git's name and email beside it. Diagnostics says where gh keeps the token, with a warning when that is not the keyring, and whether git uses gh for github.com. All of it is read again each time the window gets the focus, since a terminal can change it, and so are the versions, from `git --version` and `gh --version`: an upgrade can come while the app runs. A tool that does not say its version is shown as installed, with none.
 
 "Sign Out" asks first, then runs `gh auth logout --hostname github.com --user LOGIN`, which also revokes the token, and removes the profile from the file. The name and email stay in git, and so does the credential helper: gh may have other accounts, and a later sign-in needs it again. Other accounts that gh may have are not shown in version 1, and are left alone.
 
