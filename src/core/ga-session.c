@@ -176,9 +176,17 @@ refresh_account_cb (GObject *source,
 	}
 	if (!answered) {
 		/* gh did not answer, which is not gh saying that nobody is signed
-		 * in: what was known stays, and so does the file. */
+		 * in: what was known stays, and so does the file. gh is there,
+		 * though, so it is no longer said to be missing. */
 		set_error (self, error, TRUE);
-		refresh_done (self, self->state == GA_STATE_LOADING ? GA_STATE_SIGNED_OUT : self->state, NULL);
+		if (self->state == GA_STATE_LOADING || self->state == GA_STATE_TOOL_MISSING) {
+			/* Nothing was known, or it was being read again: no
+			 * account is shown with "signed out". */
+			g_clear_pointer (&self->account, ga_account_free);
+			refresh_done (self, GA_STATE_SIGNED_OUT, NULL);
+		} else {
+			refresh_done (self, self->state, NULL);
+		}
 		return;
 	}
 

@@ -58,15 +58,31 @@ copy_and_open_cb (GaSignInDialog *self)
 	gtk_uri_launcher_launch (launcher, GTK_IS_WINDOW (root) ? GTK_WINDOW (root) : NULL, NULL, NULL, NULL);
 }
 
-static void
+/* Whether the page was another one. */
+static gboolean
+set_page (GaSignInDialog *self,
+	  const char *page)
+{
+	if (g_strcmp0 (gtk_stack_get_visible_child_name (self->stack), page) == 0)
+		return FALSE;
+	gtk_stack_set_visible_child_name (self->stack, page);
+	/* The focus goes with it: left behind, it is on a button of a page that
+	 * is no longer shown, and Enter presses that. */
+	gtk_widget_child_focus (gtk_stack_get_visible_child (self->stack), GTK_DIR_TAB_FORWARD);
+	return TRUE;
+}
+
+static gboolean
 show_page (GaSignInDialog *self,
 	   const char *page,
 	   const char *title,
 	   int height)
 {
-	gtk_stack_set_visible_child_name (self->stack, page);
+	gboolean changed = set_page (self, page);
+
 	adw_dialog_set_title (ADW_DIALOG (self), title);
 	adw_dialog_set_content_height (ADW_DIALOG (self), height);
+	return changed;
 }
 
 static void
@@ -89,9 +105,9 @@ update (GaSignInDialog *self)
 	case GA_STATE_SIGNING_IN:
 		if (ga_session_get_code (self->session) != NULL) {
 			gtk_label_set_label (self->code_label, ga_session_get_code (self->session));
-			show_page (self, "code", _("Sign In to GitHub"), 420);
-			/* Enter does the next thing; the code is not left selected. */
-			if (gtk_widget_get_focus_child (GTK_WIDGET (self->stack)) != self->open_button)
+			/* Enter does the next thing; the code is not left selected.
+			 * Once, as the code appears: the focus is the person's after. */
+			if (show_page (self, "code", _("Sign In to GitHub"), 420))
 				gtk_widget_grab_focus (self->open_button);
 		} else {
 			gtk_label_set_label (self->busy_label, _("Contacting GitHub…"));
@@ -100,8 +116,11 @@ update (GaSignInDialog *self)
 		break;
 	case GA_STATE_SETTING_UP:
 		gtk_label_set_label (self->busy_label, _("Setting up git…"));
-		/* The size stays as it is: this comes between two pages. */
-		gtk_stack_set_visible_child_name (self->stack, "busy");
+		/* The size stays as it is: this comes between two pages. So does
+		 * the title, unless the dialog opens here and has none. */
+		set_page (self, "busy");
+		if (*adw_dialog_get_title (ADW_DIALOG (self)) == '\0')
+			adw_dialog_set_title (ADW_DIALOG (self), _("Setting Up"));
 		break;
 	case GA_STATE_CHOOSING_IDENTITY:
 		/* Made once for each choice, so that what the person typed stays

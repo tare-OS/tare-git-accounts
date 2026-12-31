@@ -207,6 +207,58 @@ test_tool_comes (void)
 }
 
 static void
+test_tool_comes_silent (void)
+{
+	Fixture *f = fixture_new (TRUE, FALSE, NULL);
+	g_autofree char *link = g_build_filename (f->home->bin, "gh", NULL);
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_TOOL_MISSING);
+	/* gh is installed, and does not answer: it is no longer said to be
+	 * missing. */
+	g_assert_cmpint (symlink (g_getenv ("GA_FAKE_GH"), link), ==, 0);
+	ga_test_set_fake (f->home, "mode", "status-fail");
+	f->changes = 0;
+	ga_session_refresh (f->session);
+	while (f->changes == 0)
+		g_main_context_iteration (NULL, TRUE);
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_SIGNED_OUT);
+	g_assert_null (ga_session_get_missing_tool (f->session));
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
+	g_assert_nonnull (ga_session_get_gh_version (f->session));
+	fixture_free (f);
+}
+
+static void
+test_silent_after_cancel (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, PROFILE_FILE);
+
+	ga_test_set_fake (f->home, "account", "octo");
+	ga_test_git_set ("user.name", "The Octocat");
+	ga_test_git_set ("user.email", NOREPLY);
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	ga_session_change_identity (f->session);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+
+	/* The choice is left, and gh does not answer the refresh that follows:
+	 * the state says signed out, so no account is shown with it. */
+	ga_test_set_fake (f->home, "mode", "status-fail");
+	ga_session_cancel (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
+	g_assert_null (ga_session_get_account (f->session));
+
+	/* gh answers again, and the account is back. */
+	ga_test_set_fake (f->home, "mode", NULL);
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_cmpstr (ga_session_get_account (f->session)->login, ==, "octo");
+	fixture_free (f);
+}
+
+static void
 test_sign_in (void)
 {
 	Fixture *f = fixture_new (TRUE, TRUE, NULL);
@@ -732,6 +784,8 @@ main (int argc,
 	g_test_add_func ("/session/abandoned", test_abandoned);
 	g_test_add_func ("/session/cancel-change", test_cancel_change);
 	g_test_add_func ("/session/sign-out", test_sign_out);
+	g_test_add_func ("/session/tool-comes-silent", test_tool_comes_silent);
+	g_test_add_func ("/session/silent-after-cancel", test_silent_after_cancel);
 	g_test_add_func ("/session/account-gone", test_account_gone);
 	g_test_add_func ("/session/gh-fails", test_gh_fails);
 	g_test_add_func ("/session/invalid", test_invalid);

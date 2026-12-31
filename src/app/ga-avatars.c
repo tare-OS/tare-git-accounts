@@ -17,6 +17,7 @@
 
 static SoupSession *session;
 static GHashTable *textures;	/* login → GdkTexture */
+static GHashTable *kept_at;	/* login → gint64, when its picture was fetched, in seconds */
 static GHashTable *waiting;	/* login → GPtrArray of GWeakRef, the avatars an answer is for */
 static GHashTable *failed;	/* login → when, in seconds of the monotonic clock */
 
@@ -35,6 +36,7 @@ ensure_tables (void)
 	if (textures != NULL)
 		return;
 	textures = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
+	kept_at = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
 	waiting = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, (GDestroyNotify) g_ptr_array_unref);
 	failed = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 }
@@ -62,10 +64,38 @@ texture_from (GBytes *bytes)
 	return gdk_texture_new_from_bytes (bytes, NULL);
 }
 
-/* The picture that was kept, and whether it is time to ask again. */
+static gint64
+now (void)
+{
+	return g_get_real_time () / G_USEC_PER_SEC;
+}
+
+static void
+remember (const char *login,
+	  GdkTexture *texture,
+	  gint64 at)
+{
+	gint64 *when = g_new (gint64, 1);
+
+	*when = at;
+	g_hash_table_insert (textures, g_strdup (login), g_object_ref (texture));
+	g_hash_table_insert (kept_at, g_strdup (login), when);
+}
+
+/* A picture is asked for again a week after it was fetched, whether it was
+ * read from the file in this run or has been in memory since. */
+static gboolean
+is_stale (const char *login)
+{
+	gint64 *when = g_hash_table_lookup (kept_at, login);
+
+	return when == NULL || *when + FRESH_SECONDS < now ();
+}
+
+/* The picture that was kept, and when it was fetched. */
 static GdkTexture *
 load_kept (const char *login,
-	   gboolean *stale)
+	   gint64 *at)
 {
 	g_autofree char *path = cache_path (login);
 	g_autoptr(GBytes) bytes = NULL;
@@ -73,13 +103,12 @@ load_kept (const char *login,
 	gsize length = 0;
 	GStatBuf info;
 
-	*stale = TRUE;
 	if (g_stat (path, &info) != 0 || info.st_size > MAX_BYTES)
 		return NULL;
 	if (!g_file_get_contents (path, &contents, &length, NULL))
 		return NULL;
 	bytes = g_bytes_new_take (contents, length);
-	*stale = info.st_mtime + FRESH_SECONDS < g_get_real_time () / G_USEC_PER_SEC;
+	*at = info.st_mtime;
 	return texture_from (bytes);
 }
 
@@ -107,14 +136,26 @@ put (AdwAvatar *avatar,
 		adw_avatar_set_custom_image (avatar, GDK_PAINTABLE (texture));
 }
 
+typedef struct {
+	char		*login;
+	GInputStream	*body;
+	guint8		*buffer;
+} Fetch;
+
 static void
-fetched_cb (GObject *source,
-	    GAsyncResult *result,
-	    gpointer data)
+fetch_free (Fetch *fetch)
 {
-	g_autofree char *login = data;
-	SoupMessage *message = soup_session_get_async_result_message (SOUP_SESSION (source), result);
-	g_autoptr(GBytes) bytes = soup_session_send_and_read_finish (SOUP_SESSION (source), result, NULL);
+	g_free (fetch->login);
+	g_clear_object (&fetch->body);
+	g_free (fetch->buffer);
+	g_free (fetch);
+}
+
+/* The end of a request. BYTES is the picture, or NULL when there is none. */
+static void
+fetched (const char *login,
+	 GBytes *bytes)
+{
 	g_autoptr(GdkTexture) texture = NULL;
 	g_autoptr(GPtrArray) avatars = NULL;
 	gpointer key = NULL;
@@ -124,22 +165,59 @@ fetched_cb (GObject *source,
 		g_free (key);
 		avatars = value;
 	}
-	if (bytes != NULL && message != NULL && soup_message_get_status (message) == SOUP_STATUS_OK)
+	if (bytes != NULL)
 		texture = texture_from (bytes);
 	if (texture == NULL) {
-		/* No network, or no such account: the initials stay. */
+		/* No network, or no such account: what is shown stays. */
 		g_hash_table_insert (failed, g_strdup (login),
 				     GINT_TO_POINTER ((int) (g_get_monotonic_time () / G_USEC_PER_SEC)));
 		return;
 	}
 	keep (login, bytes);
-	g_hash_table_insert (textures, g_strdup (login), g_object_ref (texture));
+	remember (login, texture, now ());
 	for (guint i = 0; avatars != NULL && i < avatars->len; i++) {
 		g_autoptr(AdwAvatar) avatar = g_weak_ref_get (g_ptr_array_index (avatars, i));
 
 		if (avatar != NULL)
 			put (avatar, login, texture);
 	}
+}
+
+static void
+read_cb (GObject *source,
+	 GAsyncResult *result,
+	 gpointer data)
+{
+	Fetch *fetch = data;
+	g_autoptr(GBytes) bytes = NULL;
+	gsize length = 0;
+
+	/* One byte more than a picture can have was asked for: a body that
+	 * fills it is too big, and the rest of it is not read. */
+	if (g_input_stream_read_all_finish (G_INPUT_STREAM (source), result, &length, NULL) &&
+	    length > 0 && length <= MAX_BYTES)
+		bytes = g_bytes_new_take (g_steal_pointer (&fetch->buffer), length);
+	fetched (fetch->login, bytes);
+	fetch_free (fetch);
+}
+
+static void
+sent_cb (GObject *source,
+	 GAsyncResult *result,
+	 gpointer data)
+{
+	Fetch *fetch = data;
+	SoupMessage *message = soup_session_get_async_result_message (SOUP_SESSION (source), result);
+
+	fetch->body = soup_session_send_finish (SOUP_SESSION (source), result, NULL);
+	if (fetch->body == NULL || message == NULL || soup_message_get_status (message) != SOUP_STATUS_OK) {
+		fetched (fetch->login, NULL);
+		fetch_free (fetch);
+		return;
+	}
+	fetch->buffer = g_malloc (MAX_BYTES + 1);
+	g_input_stream_read_all_async (fetch->body, fetch->buffer, MAX_BYTES + 1, G_PRIORITY_LOW, NULL,
+				       read_cb, fetch);
 }
 
 static gboolean
@@ -160,6 +238,7 @@ fetch (AdwAvatar *avatar,
 	GPtrArray *avatars = g_hash_table_lookup (waiting, login);
 	GWeakRef *weak = g_new0 (GWeakRef, 1);
 	g_autoptr(SoupMessage) message = NULL;
+	Fetch *request;
 
 	g_weak_ref_init (weak, avatar);
 	if (avatars != NULL) {
@@ -179,7 +258,9 @@ fetch (AdwAvatar *avatar,
 		session = soup_session_new_with_options ("timeout", TIMEOUT_SECONDS,
 							 "user-agent", "tare-git-accounts/" VERSION,
 							 NULL);
-	soup_session_send_and_read_async (session, message, G_PRIORITY_LOW, NULL, fetched_cb, g_strdup (login));
+	request = g_new0 (Fetch, 1);
+	request->login = g_strdup (login);
+	soup_session_send_async (session, message, G_PRIORITY_LOW, NULL, sent_cb, request);
 }
 
 void
@@ -188,7 +269,6 @@ ga_avatars_show (AdwAvatar *avatar,
 {
 	g_autofree char *uri = ga_gh_avatar_uri (login);
 	GdkTexture *texture = NULL;
-	gboolean stale = FALSE;
 
 	g_return_if_fail (ADW_IS_AVATAR (avatar));
 
@@ -202,14 +282,17 @@ ga_avatars_show (AdwAvatar *avatar,
 	ensure_tables ();
 	texture = g_hash_table_lookup (textures, login);
 	if (texture == NULL) {
-		texture = load_kept (login, &stale);
-		if (texture != NULL)
-			g_hash_table_insert (textures, g_strdup (login), texture);
-		else
-			stale = TRUE;
+		g_autoptr(GdkTexture) kept = NULL;
+		gint64 at = 0;
+
+		kept = load_kept (login, &at);
+		if (kept != NULL) {
+			remember (login, kept, at);
+			texture = kept;
+		}
 	}
 	adw_avatar_set_custom_image (avatar, GDK_PAINTABLE (texture));
-	if (!stale || g_getenv ("GIT_ACCOUNTS_OFFLINE") != NULL || failed_lately (login))
+	if (!is_stale (login) || g_getenv ("GIT_ACCOUNTS_OFFLINE") != NULL || failed_lately (login))
 		return;
 	fetch (avatar, login, uri);
 }

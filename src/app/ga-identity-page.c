@@ -145,6 +145,7 @@ build (GaIdentityPage *self)
 	GtkWidget *buttons = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
 	GtkWidget *cancel = gtk_button_new_with_mnemonic (_("_Cancel"));
 	g_autofree char *intro_text = NULL;
+	g_autofree char *intro_markup = NULL;
 	GtkCheckButton *first_email = NULL;
 	GtkCheckButton *name_check = NULL;
 
@@ -154,7 +155,9 @@ build (GaIdentityPage *self)
 	intro_text = g_strdup_printf (_("Signed in as %s. Git writes this name and email in every commit you make."),
 				      user->login);
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (intro), _("Your Git Identity"));
-	adw_preferences_group_set_description (ADW_PREFERENCES_GROUP (intro), intro_text);
+	/* A group's description is read as markup, and the login is not ours. */
+	intro_markup = g_markup_escape_text (intro_text, -1);
+	adw_preferences_group_set_description (ADW_PREFERENCES_GROUP (intro), intro_markup);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (intro));
 
 	/* The name: what git has is kept unless the person chooses the other. */
