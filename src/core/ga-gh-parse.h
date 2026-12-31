@@ -22,7 +22,12 @@ GaAccount	*ga_gh_parse_status	(const char	 *json,
 					 gboolean	 *found,
 					 GError		**error);
 
-/* What `gh api user` printed. */
+/* Every account of github.com in it, GaAccount *, in gh's order: gh has the
+ * active one first. None when nobody is signed in there; NULL with an error
+ * for what is not gh's answer. */
+GPtrArray	*ga_gh_parse_accounts	(const char	 *json,
+					 GError		**error);
+/* What `gh api user` printed, or `gh api users/LOGIN`. */
 GaUser		*ga_gh_parse_user	(const char	 *json,
 					 GError		**error);
 

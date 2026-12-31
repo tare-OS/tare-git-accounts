@@ -8,7 +8,8 @@
   <description>
     <p>Git Accounts signs you in to GitHub and leaves git ready to use: after it, pushing and pulling over HTTPS ask for no password, and your commits carry your name and email.</p>
     <p>You sign in through the browser, with a one-time code that the window shows. Git Accounts then offers your name and the private email address that GitHub gives every account, and never replaces a name or email that git already has without asking. It keeps no password itself: the GitHub CLI holds the sign-in, in the keyring.</p>
-    <p>An icon in the top bar shows which account is in use.</p>
+    <p>You can sign in more than one account, such as a personal and a work one, and switch between them. A switch changes the account that GitHub’s tools use and the name and email of your commits together, for the whole computer.</p>
+    <p>An icon in the top bar shows which account is in use, and its menu switches to another. Git Accounts can also check a repository: whose name and email a commit there would have, and who a push would be made as.</p>
   </description>
   <launchable type="desktop-id">dev.tareos.GitAccounts.desktop</launchable>
   <translation type="gettext">tare-git-accounts</translation>
@@ -33,7 +34,7 @@
   <releases>
     <release version="1.0.0" date="2026-12-31">
       <description>
-        <p>The first release: one GitHub account, signed in from the window, with git set up to use it.</p>
+        <p>The first release: GitHub accounts signed in from the window, with git set up to use the one you choose, and a switch between them.</p>
       </description>
     </release>
   </releases>

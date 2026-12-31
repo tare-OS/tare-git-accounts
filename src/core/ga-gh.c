@@ -196,25 +196,24 @@ ga_gh_get_version_finish (GaGithub *github,
 }
 
 static void
-ga_gh_get_account_async (GaGithub *github,
-			 GCancellable *cancellable,
-			 GAsyncReadyCallback callback,
-			 gpointer user_data)
+ga_gh_get_accounts_async (GaGithub *github,
+			  GCancellable *cancellable,
+			  GAsyncReadyCallback callback,
+			  gpointer user_data)
 {
 	run_gh (GA_GH (github), cancellable, callback, user_data, "auth", "status", "--json", "hosts", NULL);
 }
 
 static gboolean
-ga_gh_get_account_finish (GaGithub *github,
-			  GAsyncResult *result,
-			  GaAccount **account,
-			  GError **error)
+ga_gh_get_accounts_finish (GaGithub *github,
+			   GAsyncResult *result,
+			   GPtrArray **accounts,
+			   GError **error)
 {
 	GaRunResult *ran = run_gh_finish (GA_GH (github), result, error);
 	GError *local = NULL;
-	gboolean found = FALSE;
 
-	*account = NULL;
+	*accounts = NULL;
 	if (ran == NULL)
 		return FALSE;
 	/* gh prints the accounts even when it ends with a failure, as it does
@@ -225,7 +224,7 @@ ga_gh_get_account_finish (GaGithub *github,
 		ga_run_result_free (ran);
 		return FALSE;
 	}
-	*account = ga_gh_parse_status (ran->out, &found, &local);
+	*accounts = ga_gh_parse_accounts (ran->out, &local);
 	ga_run_result_free (ran);
 	if (local != NULL) {
 		g_propagate_error (error, local);
@@ -235,12 +234,35 @@ ga_gh_get_account_finish (GaGithub *github,
 }
 
 static void
+ga_gh_switch_async (GaGithub *github,
+		    const char *login,
+		    GCancellable *cancellable,
+		    GAsyncReadyCallback callback,
+		    gpointer user_data)
+{
+	run_gh (GA_GH (github), cancellable, callback, user_data,
+		"auth", "switch", "--hostname", GA_GH_HOST, "--user", login, NULL);
+}
+
+static gboolean
+ga_gh_switch_finish (GaGithub *github,
+		     GAsyncResult *result,
+		     GError **error)
+{
+	return run_gh_finish_succeeded (GA_GH (github), result, error);
+}
+
+static void
 ga_gh_get_user_async (GaGithub *github,
+		      const char *login,
 		      GCancellable *cancellable,
 		      GAsyncReadyCallback callback,
 		      gpointer user_data)
 {
-	run_gh (GA_GH (github), cancellable, callback, user_data, "api", "user", NULL);
+	g_autofree char *of_login = login != NULL ? g_strconcat ("users/", login, NULL) : NULL;
+
+	/* GitHub says the same of any account as of the one that asks. */
+	run_gh (GA_GH (github), cancellable, callback, user_data, "api", of_login != NULL ? of_login : "user", NULL);
 }
 
 static GaUser *
@@ -536,8 +558,10 @@ ga_gh_github_init (GaGithubInterface *iface)
 	iface->setup_git_finish = ga_gh_setup_git_finish;
 	iface->get_version_async = ga_gh_get_version_async;
 	iface->get_version_finish = ga_gh_get_version_finish;
-	iface->get_account_async = ga_gh_get_account_async;
-	iface->get_account_finish = ga_gh_get_account_finish;
+	iface->get_accounts_async = ga_gh_get_accounts_async;
+	iface->get_accounts_finish = ga_gh_get_accounts_finish;
+	iface->switch_async = ga_gh_switch_async;
+	iface->switch_finish = ga_gh_switch_finish;
 	iface->get_user_async = ga_gh_get_user_async;
 	iface->get_user_finish = ga_gh_get_user_finish;
 	iface->sign_out_async = ga_gh_sign_out_async;

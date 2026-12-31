@@ -28,8 +28,13 @@ char		*ga_test_get_fake	(GaTestHome	*home,
 /* What `git config --global --get KEY` prints, without the line break, or
  * NULL when git has no such value. */
 char		*ga_test_git_get	(const char	*key);
+/* Every value of a key, one a line; "" when git has none. */
+char		*ga_test_git_get_all	(const char	*key);
 void		 ga_test_git_set	(const char	*key,
 					 const char	*value);
+/* Runs `git -C FOLDER` with the arguments, up to a NULL: it has to go well. */
+void		 ga_test_git_in		(const char	*folder,
+					 ...) G_GNUC_NULL_TERMINATED;
 
 /* Runs the main loop until done () says so, for max_ms at most. */
 gboolean	 ga_test_wait		(gboolean      (*done) (gpointer data),

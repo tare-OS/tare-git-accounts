@@ -126,15 +126,13 @@ find (GaProfileStore *self,
 	return NULL;
 }
 
-/* There is an active profile whenever there is a profile. */
+/* The profile in use is one the store has, or none: it is not another's for
+ * being the only one left, since git's name and email are not that one's. */
 static void
 settle_active (GaProfileStore *self)
 {
-	if (find (self, self->active, NULL) != NULL)
-		return;
-	g_clear_pointer (&self->active, g_free);
-	if (self->profiles->len > 0)
-		self->active = g_strdup (((GaProfile *) g_ptr_array_index (self->profiles, 0))->id);
+	if (find (self, self->active, NULL) == NULL)
+		g_clear_pointer (&self->active, g_free);
 }
 
 /* A value that is there and not empty, or NULL. */
@@ -250,6 +248,46 @@ ga_profile_store_get_active (GaProfileStore *self)
 {
 	g_return_val_if_fail (GA_IS_PROFILE_STORE (self), NULL);
 	return find (self, self->active, NULL);
+}
+
+void
+ga_profile_store_set_active (GaProfileStore *self,
+			     const char *id)
+{
+	g_return_if_fail (GA_IS_PROFILE_STORE (self));
+
+	if (g_strcmp0 (self->active, id) != 0) {
+		g_free (self->active);
+		self->active = g_strdup (id);
+	}
+	settle_active (self);
+}
+
+const GaProfile *
+ga_profile_store_find_id (GaProfileStore *self,
+			  const char *id)
+{
+	g_return_val_if_fail (GA_IS_PROFILE_STORE (self), NULL);
+	return find (self, id, NULL);
+}
+
+char *
+ga_profile_store_new_id (GaProfileStore *self,
+			 const char *login)
+{
+	g_autofree char *base = NULL;
+	char *id;
+
+	g_return_val_if_fail (GA_IS_PROFILE_STORE (self), NULL);
+	g_return_val_if_fail (login != NULL, NULL);
+
+	base = ga_profile_id_from_name (login);
+	id = g_strdup (base);
+	for (guint n = 2; find (self, id, NULL) != NULL; n++) {
+		g_free (id);
+		id = g_strdup_printf ("%s-%u", base, n);
+	}
+	return id;
 }
 
 const GaProfile *

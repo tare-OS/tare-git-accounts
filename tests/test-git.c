@@ -27,6 +27,87 @@ set_identity (const char *name,
 }
 
 static gboolean
+put_identity (const char *name,
+	      const char *email,
+	      GError **error)
+{
+	g_autoptr(GAsyncResult) res = NULL;
+	g_autoptr(GaIdentity) identity = ga_identity_new (name, email);
+
+	ga_git_put_identity_async (identity, NULL, ga_test_async_cb, &res);
+	return ga_git_put_identity_finish (ga_test_wait_result (&res), error);
+}
+
+static void
+test_put_identity (void)
+{
+	GaTestHome *home = ga_test_home_new (TRUE, TRUE);
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GaIdentity) both = NULL;
+	g_autoptr(GaIdentity) one = NULL;
+	g_autoptr(GaIdentity) none = NULL;
+	g_autofree char *helper = NULL;
+
+	ga_test_git_set ("user.name", "Old Name");
+	ga_test_git_set ("credential.https://github.com.helper", "!gh auth git-credential");
+	g_assert_true (put_identity ("New -Name", "new@example.org", &error));
+	g_assert_no_error (error);
+	both = get_identity (&error);
+	g_assert_cmpstr (both->name, ==, "New -Name");
+	g_assert_cmpstr (both->email, ==, "new@example.org");
+
+	/* What the identity lacks is taken out of git, and nothing else is. */
+	g_assert_true (put_identity ("Only Name", NULL, &error));
+	g_assert_no_error (error);
+	one = get_identity (&error);
+	g_assert_cmpstr (one->name, ==, "Only Name");
+	g_assert_null (one->email);
+	helper = ga_test_git_get ("credential.https://github.com.helper");
+	g_assert_cmpstr (helper, ==, "!gh auth git-credential");
+
+	/* Taking out what is not there is no failure. */
+	g_assert_true (put_identity (NULL, NULL, &error));
+	g_assert_no_error (error);
+	g_assert_true (put_identity (NULL, NULL, &error));
+	g_assert_no_error (error);
+	none = get_identity (&error);
+	g_assert_null (none->name);
+	g_assert_null (none->email);
+	ga_test_home_free (home);
+}
+
+static void
+test_put_identity_several (void)
+{
+	GaTestHome *home = ga_test_home_new (TRUE, TRUE);
+	g_autoptr(GError) error = NULL;
+	g_autofree char *config = g_build_filename (home->home, ".gitconfig", NULL);
+	g_autofree char *names = NULL;
+
+	/* As files that were put together leave it: git then refuses to set
+	 * one value over the two, and ends as when it has nothing to unset. */
+	g_assert_true (g_file_set_contents (config, "[user]\n\tname = First\n[user]\n\tname = Second\n", -1, NULL));
+	g_assert_true (put_identity ("New Name", "new@example.org", &error));
+	g_assert_no_error (error);
+	names = ga_test_git_get_all ("user.name");
+	g_assert_cmpstr (names, ==, "New Name\n");
+	ga_test_home_free (home);
+}
+
+static void
+test_put_identity_fails (void)
+{
+	GaTestHome *home = ga_test_home_new (TRUE, TRUE);
+	g_autoptr(GError) error = NULL;
+	g_autofree char *config = g_build_filename (home->home, ".gitconfig", NULL);
+
+	g_assert_true (g_file_set_contents (config, "[user\n", -1, NULL));
+	g_assert_false (put_identity ("Name", "a@example.org", &error));
+	g_assert_error (error, GA_ERROR, GA_ERROR_FAILED);
+	ga_test_home_free (home);
+}
+
+static gboolean
 uses_gh (gboolean *uses,
 	 GError **error)
 {
@@ -210,6 +291,9 @@ main (int argc,
 	g_test_add_func ("/git/none", test_none);
 	g_test_add_func ("/git/set-both", test_set_both);
 	g_test_add_func ("/git/set-one", test_set_one);
+	g_test_add_func ("/git/put-identity", test_put_identity);
+	g_test_add_func ("/git/put-identity/several-values", test_put_identity_several);
+	g_test_add_func ("/git/put-identity/fails", test_put_identity_fails);
 	g_test_add_func ("/git/odd", test_odd);
 	g_test_add_func ("/git/uses-gh", test_uses_gh);
 	g_test_add_func ("/git/version", test_version);

@@ -202,8 +202,9 @@ test_remove (Fixture *f,
 	ga_profile_store_put (store, second, TRUE);
 	g_assert_false (ga_profile_store_remove (store, "nobody"));
 	g_assert_true (ga_profile_store_remove (store, "work"));
-	/* With one left, that one is the active one. */
-	g_assert_cmpstr (ga_profile_store_get_active (store)->id, ==, "personal");
+	/* The one in use left: the other is not put in its place, since git's
+	 * name and email are not its own. */
+	g_assert_null (ga_profile_store_get_active (store));
 	g_assert_true (ga_profile_store_remove (store, "personal"));
 	g_assert_null (ga_profile_store_get_active (store));
 	g_assert_true (ga_profile_store_save (store, &error));
@@ -218,8 +219,77 @@ test_remove (Fixture *f,
 }
 
 static void
-test_first_is_active (Fixture *f,
-		      gconstpointer data)
+test_none_in_use (Fixture *f,
+		  gconstpointer data)
+{
+	g_autoptr(GaProfileStore) store = ga_profile_store_new (f->path);
+	g_autoptr(GaProfileStore) again = ga_profile_store_new (f->path);
+	g_autoptr(GError) error = NULL;
+	GaProfile *first = make_profile ("personal", "octo", 1);
+	GaProfile *second = make_profile ("work", "work", 2);
+
+	g_assert_true (ga_profile_store_load (store, &error));
+	/* A profile that is put is not in use for that. */
+	ga_profile_store_put (store, first, FALSE);
+	g_assert_null (ga_profile_store_get_active (store));
+	ga_profile_store_put (store, second, TRUE);
+	g_assert_cmpstr (ga_profile_store_get_active (store)->id, ==, "work");
+	ga_profile_store_set_active (store, "personal");
+	g_assert_cmpstr (ga_profile_store_get_active (store)->id, ==, "personal");
+	ga_profile_store_set_active (store, "nobody");
+	g_assert_null (ga_profile_store_get_active (store));
+	ga_profile_store_set_active (store, "work");
+	ga_profile_store_set_active (store, NULL);
+	g_assert_null (ga_profile_store_get_active (store));
+	g_assert_true (ga_profile_store_save (store, &error));
+	g_assert_no_error (error);
+
+	g_assert_true (ga_profile_store_load (again, &error));
+	g_assert_cmpuint (ga_profile_store_get_profiles (again)->len, ==, 2);
+	g_assert_null (ga_profile_store_get_active (again));
+	g_assert_true (ga_profile_store_file_has_profile (f->path));
+	ga_profile_free (first);
+	ga_profile_free (second);
+}
+
+static void
+test_new_id (Fixture *f,
+	     gconstpointer data)
+{
+	g_autoptr(GaProfileStore) store = ga_profile_store_new (f->path);
+	g_autoptr(GError) error = NULL;
+	GaProfile *octo = make_profile ("octo", "octo", 1);
+	GaProfile *second = make_profile ("octo-2", "someone", 2);
+	GaProfile *personal = make_profile ("personal", "hubot", 3);
+	g_autofree char *free_one = NULL;
+	g_autofree char *taken = NULL;
+	g_autofree char *taken_twice = NULL;
+	g_autofree char *as_another = NULL;
+	g_autofree char *upper = NULL;
+
+	g_assert_true (ga_profile_store_load (store, &error));
+	free_one = ga_profile_store_new_id (store, "octo");
+	g_assert_cmpstr (free_one, ==, "octo");
+	ga_profile_store_put (store, octo, TRUE);
+	taken = ga_profile_store_new_id (store, "octo");
+	g_assert_cmpstr (taken, ==, "octo-2");
+	ga_profile_store_put (store, second, FALSE);
+	taken_twice = ga_profile_store_new_id (store, "octo");
+	g_assert_cmpstr (taken_twice, ==, "octo-3");
+	/* The name the first release gave its one profile can be a login too. */
+	ga_profile_store_put (store, personal, FALSE);
+	as_another = ga_profile_store_new_id (store, "personal");
+	g_assert_cmpstr (as_another, ==, "personal-2");
+	upper = ga_profile_store_new_id (store, "Mona-Lisa");
+	g_assert_cmpstr (upper, ==, "mona-lisa");
+	ga_profile_free (octo);
+	ga_profile_free (second);
+	ga_profile_free (personal);
+}
+
+static void
+test_find_id (Fixture *f,
+	      gconstpointer data)
 {
 	g_autoptr(GaProfileStore) store = ga_profile_store_new (f->path);
 	g_autoptr(GError) error = NULL;
@@ -227,8 +297,35 @@ test_first_is_active (Fixture *f,
 
 	g_assert_true (ga_profile_store_load (store, &error));
 	ga_profile_store_put (store, first, FALSE);
-	g_assert_cmpstr (ga_profile_store_get_active (store)->id, ==, "personal");
+	g_assert_cmpstr (ga_profile_store_find_id (store, "personal")->github_login, ==, "octo");
+	g_assert_null (ga_profile_store_find_id (store, "Personal"));
+	g_assert_null (ga_profile_store_find_id (store, NULL));
 	ga_profile_free (first);
+}
+
+/* Two profiles of one account are not what the app makes, and a person can
+ * have written them: the first is the account's, and the other stays. */
+static void
+test_two_of_one_account (Fixture *f,
+			 gconstpointer data)
+{
+	g_autoptr(GaProfileStore) store = ga_profile_store_new (f->path);
+	g_autoptr(GError) error = NULL;
+	g_autofree char *content = NULL;
+
+	write_file (f, "[git-accounts]\nversion=1\n\n"
+		       "[profile personal]\ngithub-login=octo\ngithub-id=1\nemail=one@example.com\n\n"
+		       "[profile other]\ngithub-login=Octo\ngithub-id=1\nemail=two@example.com\n");
+	g_assert_true (ga_profile_store_load (store, &error));
+	g_assert_cmpuint (ga_profile_store_get_profiles (store)->len, ==, 2);
+	g_assert_cmpstr (ga_profile_store_find_login (store, "octo")->id, ==, "personal");
+	/* No "active" in the file: none is in use. */
+	g_assert_null (ga_profile_store_get_active (store));
+	g_assert_true (ga_profile_store_save (store, &error));
+	g_assert_no_error (error);
+	content = read_file (f);
+	g_assert_nonnull (strstr (content, "two@example.com"));
+	g_assert_nonnull (strstr (content, "[profile other]"));
 }
 
 static void
@@ -304,8 +401,10 @@ test_half_profile (Fixture *f,
 	g_assert_true (ga_profile_store_load (store, &error));
 	g_assert_no_error (error);
 	g_assert_cmpuint (ga_profile_store_get_profiles (store)->len, ==, 1);
-	g_assert_cmpstr (ga_profile_store_get_active (store)->id, ==, "good");
-	g_assert_null (ga_profile_store_get_active (store)->name);
+	/* No profile is in use, then: the one there is not put in its place. */
+	g_assert_null (ga_profile_store_get_active (store));
+	g_assert_cmpstr (((GaProfile *) g_ptr_array_index (ga_profile_store_get_profiles (store), 0))->id, ==, "good");
+	g_assert_null (ga_profile_store_find_id (store, "good")->name);
 }
 
 static void
@@ -350,7 +449,10 @@ main (int argc,
 	ADD ("/profile/round-trip", test_round_trip, NULL);
 	ADD ("/profile/replace", test_replace, NULL);
 	ADD ("/profile/remove", test_remove, NULL);
-	ADD ("/profile/first-is-active", test_first_is_active, NULL);
+	ADD ("/profile/none-in-use", test_none_in_use, NULL);
+	ADD ("/profile/new-id", test_new_id, NULL);
+	ADD ("/profile/find-id", test_find_id, NULL);
+	ADD ("/profile/two-of-one-account", test_two_of_one_account, NULL);
 	ADD ("/profile/keeps-unknown", test_keeps_unknown, NULL);
 	ADD ("/profile/newer", test_unusable, "[git-accounts]\nversion=2\n\n[profile personal]\ngithub-login=octo\n");
 	ADD ("/profile/broken", test_unusable, "not a key file\n");

@@ -7,8 +7,8 @@
 G_BEGIN_DECLS
 
 /* One identity and the GitHub account it goes with. Two profiles can have
- * the same account. Version 1 has one profile; the folders and the
- * organizations a profile applies to are for the versions after it. */
+ * the same account in a file a person wrote; the app makes one for each. The
+ * folders and the organizations are written empty and not used. */
 typedef struct {
 	char	 *id;		/* its name in the file: [profile ID] */
 	char	 *name;		/* NULL when not known */
@@ -21,6 +21,7 @@ typedef struct {
 
 GaProfile	*ga_profile_copy		(const GaProfile	*profile);
 void		 ga_profile_free		(GaProfile		*profile);
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (GaProfile, ga_profile_free)
 
 /* An ID made from a name a person gave: "Work, Inc." gives "work-inc". */
 char		*ga_profile_id_from_name	(const char		*name);
@@ -43,10 +44,20 @@ gboolean	 ga_profile_store_load		(GaProfileStore		*self,
 const char	*ga_profile_store_get_problem	(GaProfileStore		*self);
 /* GaProfile *, in the file's order. The array is the store's. */
 GPtrArray	*ga_profile_store_get_profiles	(GaProfileStore		*self);
-/* There is an active profile whenever there is a profile. */
+/* The profile in use: the one git's name and email belong to. NULL when
+ * none is, which can be so with profiles in the file. */
 const GaProfile	*ga_profile_store_get_active	(GaProfileStore		*self);
+/* NULL, or an ID the store does not have, is none. */
+void		 ga_profile_store_set_active	(GaProfileStore		*self,
+						 const char		*id);
+const GaProfile	*ga_profile_store_find_id	(GaProfileStore		*self,
+						 const char		*id);
 /* The first profile of a GitHub account. */
 const GaProfile	*ga_profile_store_find_login	(GaProfileStore		*self,
+						 const char		*login);
+/* An ID that no profile has, made from the login of an account: "octo",
+ * and "octo-2" when a profile is named so already. */
+char		*ga_profile_store_new_id	(GaProfileStore		*self,
 						 const char		*login);
 /* Adds a profile, or replaces the one that has its ID. */
 void		 ga_profile_store_put		(GaProfileStore		*self,

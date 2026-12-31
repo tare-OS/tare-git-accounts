@@ -15,17 +15,20 @@ struct _GaProfilesPage {
 	GtkStack	*stack;
 	AdwStatusPage	*tool_page;
 
-	/* The account that is signed in. */
+	/* The account that gh uses. */
 	AdwAvatar	*avatar;
 	GtkLabel	*name_label;
 	GtkLabel	*detail_label;
+	GtkLabel	*step_label;	/* git has the name and email of another account */
 	GtkLabel	*pill;
 	GtkWidget	*buttons;
 	GtkWidget	*sign_in_button;
 	GtkWidget	*again_button;
 	GtkWidget	*use_button;
+	GtkWidget	*finish_button;	/* takes the name and email of the account gh uses */
 	GtkWidget	*sign_out_button;
 
+	GtkWidget	*add_button;
 	GtkWidget	*notice;	/* git is not set up to use gh */
 
 	AdwBin		*list_bin;
@@ -72,21 +75,26 @@ set_pill (GtkLabel *pill,
 	gtk_widget_add_css_class (GTK_WIDGET (pill), kind);
 }
 
+/* A button of one of the window's actions, which all say whom they are for:
+ * a login or a profile, or "" for the account gh uses. */
 static GtkWidget *
 action_button (const char *label,
 	       const char *action,
+	       const char *target,
 	       const char *css_class)
 {
 	GtkWidget *button = gtk_button_new_with_mnemonic (label);
 
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (button), action);
+	if (target != NULL)
+		gtk_actionable_set_action_target (GTK_ACTIONABLE (button), "s", target);
 	gtk_widget_set_valign (button, GTK_ALIGN_CENTER);
 	if (css_class != NULL)
 		gtk_widget_add_css_class (button, css_class);
 	return button;
 }
 
-/* The profile of the account that gh has signed in, or NULL. */
+/* The profile of the account that gh uses, or NULL. */
 static const GaProfile *
 account_profile (GaProfilesPage *self)
 {
@@ -97,17 +105,53 @@ account_profile (GaProfilesPage *self)
 	return ga_profile_store_find_login (ga_session_get_store (self->session), account->login);
 }
 
+/* The profile whose name and email git has, with gh on its account: the one
+ * that says "Active". NULL when the two are not of one account. */
+static const GaProfile *
+profile_in_step (GaProfilesPage *self)
+{
+	return ga_session_is_out_of_step (self->session) ? NULL : ga_session_get_profile_in_use (self->session);
+}
+
+char *
+ga_out_of_step_text (GaSession *session)
+{
+	const GaIdentity *identity = ga_session_get_identity (session);
+	const GaAccount *account = ga_session_get_account (session);
+	const char *login;
+
+	g_return_val_if_fail (GA_IS_SESSION (session), NULL);
+
+	if (account == NULL || !ga_session_is_out_of_step (session))
+		return NULL;
+	login = account->login;
+
+	if (identity->name != NULL && identity->email != NULL)
+		/* Translators: a name, an email address, then the login of a GitHub account. */
+		return g_strdup_printf (_("Commits use %s <%s>, which is not %s’s."), identity->name, identity->email,
+					login);
+	if (identity->name != NULL || identity->email != NULL)
+		/* Translators: a name or an email address, then the login of a GitHub account. */
+		return g_strdup_printf (_("Commits use %s, which is not %s’s."),
+					identity->name != NULL ? identity->name : identity->email, login);
+	/* Translators: %s is the login of a GitHub account. */
+	return g_strdup_printf (_("Git has no name and email for commits, and so not %s’s."), login);
+}
+
 static void
 update_account (GaProfilesPage *self)
 {
 	const GaAccount *account = ga_session_get_account (self->session);
 	const GaIdentity *identity = ga_session_get_identity (self->session);
-	gboolean set_up = account_profile (self) != NULL;
-	gboolean expired = account != NULL && set_up && !account->valid;
+	const GaProfile *profile = account_profile (self);
+	gboolean set_up = profile != NULL;
+	gboolean out_of_step = ga_session_is_out_of_step (self->session);
+	gboolean expired = account != NULL && !account->valid;
+	gboolean busy = ga_session_get_state (self->session) == GA_STATE_SWITCHING;
 
 	ga_avatars_show (self->avatar, account != NULL ? account->login : NULL);
 	/* The ring is for the account whose commits these are, and for no other. */
-	if (account != NULL && set_up && !expired)
+	if (account != NULL && set_up && !expired && !out_of_step)
 		gtk_widget_add_css_class (GTK_WIDGET (self->avatar), "ga-current");
 	else
 		gtk_widget_remove_css_class (GTK_WIDGET (self->avatar), "ga-current");
@@ -120,22 +164,49 @@ update_account (GaProfilesPage *self)
 		gtk_label_set_label (self->detail_label, _("Signed in to GitHub CLI, and not set up here yet."));
 		set_pill (self->pill, _("Not set up"), "neutral");
 	} else {
-		gtk_label_set_label (self->name_label, identity->name != NULL ? identity->name : account->login);
+		/* In step the name is git's, which a terminal can have changed
+		 * since the profile was written. */
+		const char *name = out_of_step ? profile->name : identity->name;
+
+		gtk_label_set_label (self->name_label, name != NULL ? name : account->login);
 		gtk_label_set_label (self->detail_label, account->login);
 		if (expired)
 			set_pill (self->pill, _("Sign-in expired"), "warning");
 		else
 			set_pill (self->pill, _("Active"), "success");
 	}
-	gtk_widget_set_visible (GTK_WIDGET (self->pill), account != NULL);
+	if (account != NULL && out_of_step) {
+		g_autofree char *text = ga_out_of_step_text (self->session);
+
+		gtk_label_set_label (self->step_label, text);
+	}
+	gtk_widget_set_visible (GTK_WIDGET (self->step_label), account != NULL && out_of_step);
+	/* "Active" is said of an account whose name and email git has. */
+	gtk_widget_set_visible (GTK_WIDGET (self->pill), account != NULL && (!set_up || expired || !out_of_step));
+
+	if (account != NULL) {
+		g_autofree char *finish = NULL;
+
+		gtk_actionable_set_action_target (GTK_ACTIONABLE (self->sign_out_button), "s", account->login);
+		gtk_actionable_set_action_target (GTK_ACTIONABLE (self->again_button), "s", account->login);
+		gtk_actionable_set_action_target (GTK_ACTIONABLE (self->finish_button), "s",
+						  set_up ? profile->id : "");
+		/* Translators: %s is the login of a GitHub account. */
+		finish = g_strdup_printf (_("Use %s’s Name and Email"), account->login);
+		gtk_button_set_label (GTK_BUTTON (self->finish_button), finish);
+	}
 	gtk_widget_set_visible (self->sign_in_button, account == NULL);
-	gtk_widget_set_visible (self->use_button, account != NULL && !set_up);
+	gtk_widget_set_visible (self->use_button, account != NULL && !set_up && !expired);
 	gtk_widget_set_visible (self->sign_out_button, account != NULL && !set_up);
 	gtk_widget_set_visible (self->again_button, expired);
-	gtk_widget_set_visible (self->buttons, account == NULL || !set_up || expired);
+	gtk_widget_set_visible (self->finish_button, account != NULL && set_up && out_of_step && !expired);
+	gtk_widget_set_visible (self->buttons, account == NULL || !set_up || expired || out_of_step);
+	gtk_widget_set_sensitive (self->buttons, !busy);
 
-	gtk_widget_set_visible (self->notice, account != NULL && set_up &&
+	gtk_widget_set_visible (self->notice, account != NULL && set_up && !out_of_step &&
 						      !ga_session_get_git_uses_gh (self->session));
+	gtk_widget_set_visible (self->add_button, account != NULL);
+	gtk_widget_set_sensitive (self->add_button, !busy);
 }
 
 static void
@@ -162,43 +233,101 @@ two_lines (const char *first,
 	gtk_widget_set_valign (box, GTK_ALIGN_CENTER);
 	gtk_widget_set_hexpand (box, TRUE);
 	gtk_box_append (GTK_BOX (box), label_new (first, NULL));
-	gtk_box_append (GTK_BOX (box), label_new (second, "dim-label"));
-	gtk_widget_add_css_class (gtk_widget_get_last_child (box), "caption");
+	if (second != NULL) {
+		gtk_box_append (GTK_BOX (box), label_new (second, "dim-label"));
+		gtk_widget_add_css_class (gtk_widget_get_last_child (box), "caption");
+	}
 	return box;
 }
 
+static void
+menu_append (GMenu *menu,
+	     const char *label,
+	     const char *action,
+	     const char *target)
+{
+	g_autoptr(GMenuItem) item = g_menu_item_new (label, NULL);
+
+	/* Not as a detailed name: a login is not ours to put in one. */
+	g_menu_item_set_action_and_target (item, action, "s", target);
+	g_menu_append_item (menu, item);
+}
+
+/* The menu of a line: of a profile, or of an account that has none. */
 static GtkWidget *
-profile_menu (void)
+line_menu (const char *profile_id,
+	   const char *login)
 {
 	GtkWidget *button = gtk_menu_button_new ();
 	g_autoptr(GMenu) menu = g_menu_new ();
 	g_autoptr(GMenu) leave = g_menu_new ();
 
-	g_menu_append (menu, _("_Change Name and Email…"), "win.change-identity");
-	g_menu_append (leave, _("_Sign Out"), "win.sign-out");
+	if (profile_id != NULL)
+		menu_append (menu, _("_Change Name and Email…"), "win.change-identity", profile_id);
+	menu_append (leave, _("_Sign Out"), "win.sign-out", login);
 	g_menu_append_section (menu, NULL, G_MENU_MODEL (leave));
 	gtk_menu_button_set_icon_name (GTK_MENU_BUTTON (button), "view-more-symbolic");
 	gtk_menu_button_set_menu_model (GTK_MENU_BUTTON (button), G_MENU_MODEL (menu));
-	gtk_widget_set_tooltip_text (button, _("Profile Menu"));
+	gtk_widget_set_tooltip_text (button, profile_id != NULL ? _("Profile Menu") : _("Account Menu"));
 	gtk_widget_add_css_class (button, "flat");
 	gtk_widget_set_valign (button, GTK_ALIGN_CENTER);
 	return button;
 }
 
+/* The line of a profile that a switch is going to: it is working. */
+static GtkWidget *
+working_new (void)
+{
+	GtkWidget *spinner = adw_spinner_new ();
+
+	gtk_widget_set_size_request (spinner, 24, 24);
+	gtk_widget_set_halign (spinner, GTK_ALIGN_START);
+	gtk_widget_set_valign (spinner, GTK_ALIGN_CENTER);
+	gtk_accessible_update_property (GTK_ACCESSIBLE (spinner), GTK_ACCESSIBLE_PROPERTY_LABEL, _("Switching"), -1);
+	return spinner;
+}
+
+static GtkWidget *
+who_new (const char *login,
+	 const char *first,
+	 const char *second)
+{
+	GtkWidget *who = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+	GtkWidget *avatar = adw_avatar_new (32, NULL, TRUE);
+
+	ga_avatars_show (ADW_AVATAR (avatar), login);
+	gtk_box_append (GTK_BOX (who), avatar);
+	gtk_box_append (GTK_BOX (who), two_lines (first, second));
+	gtk_widget_set_hexpand (who, TRUE);
+	return who;
+}
+
 /* One line for each profile: who it is, what its commits say, and how it
- * stands. With one account there is one. */
+ * stands or what can be done with it. Then one for each account that gh has
+ * and that has no profile. */
 static GtkWidget *
 build_list (GaProfilesPage *self)
 {
 	GaProfileStore *store = ga_session_get_store (self->session);
 	GPtrArray *profiles = ga_profile_store_get_profiles (store);
-	const GaProfile *active = ga_profile_store_get_active (store);
-	const GaAccount *account = ga_session_get_account (self->session);
+	GPtrArray *accounts = ga_session_get_accounts (self->session);
+	const GaProfile *in_use = ga_session_get_profile_in_use (self->session);
+	const GaProfile *active = profile_in_step (self);
 	const GaIdentity *identity = ga_session_get_identity (self->session);
+	const char *switching = ga_session_get_switching (self->session);
+	gboolean busy = ga_session_get_state (self->session) == GA_STATE_SWITCHING;
 	static const char *const heads[] = { N_("Profile"), N_("Commits as"), N_("Status") };
 	GtkGrid *grid;
+	int row = 1;
+	guint without = 0;
 
-	if (profiles->len == 0) {
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *account = g_ptr_array_index (accounts, i);
+
+		if (ga_profile_store_find_login (store, account->login) == NULL)
+			without++;
+	}
+	if (profiles->len == 0 && without == 0) {
 		GtkWidget *none = gtk_label_new (_("There are no profiles yet."));
 
 		gtk_label_set_wrap (GTK_LABEL (none), TRUE);
@@ -216,42 +345,73 @@ build_list (GaProfilesPage *self)
 		attach (grid, head, i, 0, i == 0, FALSE);
 	}
 
-	for (guint i = 0; i < profiles->len; i++) {
+	for (guint i = 0; i < profiles->len; i++, row += 2) {
 		const GaProfile *profile = g_ptr_array_index (profiles, i);
-		gboolean is_active = profile == active;
-		gboolean is_account = account != NULL && g_strcmp0 (profile->github_login, account->login) == 0;
-		/* The active profile's commits say what git has now, which a
-		 * terminal can have changed since the profile was written. */
-		const char *name = is_active ? identity->name : profile->name;
-		const char *email = is_active ? identity->email : profile->email;
-		int row = 2 * (int) i + 1;
-		GtkWidget *who = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
-		GtkWidget *avatar = adw_avatar_new (32, NULL, TRUE);
-		GtkWidget *pill = pill_new ();
+		const GaAccount *account = ga_accounts_find (accounts, profile->github_login);
+		/* The commits of the profile in use say what git has now, which
+		 * a terminal can have changed since the profile was written. */
+		const char *name = profile == in_use ? identity->name : profile->name;
+		const char *email = profile == in_use ? identity->email : profile->email;
+		GtkWidget *status;
+		GtkWidget *menu;
 
 		gtk_grid_attach (grid, gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), 0, row, 4, 1);
-
-		ga_avatars_show (ADW_AVATAR (avatar), profile->github_login);
-		gtk_box_append (GTK_BOX (who), avatar);
-		gtk_box_append (GTK_BOX (who),
-				two_lines (profile->name != NULL ? profile->name : profile->github_login,
-					   profile->github_login));
-		gtk_widget_set_hexpand (who, TRUE);
-		attach (grid, who, 0, row + 1, TRUE, FALSE);
-
+		attach (grid,
+			who_new (profile->github_login,
+				 profile->name != NULL ? profile->name : profile->github_login, profile->github_login),
+			0, row + 1, TRUE, FALSE);
 		attach (grid, two_lines (name != NULL ? name : _("No name"), email != NULL ? email : _("No email")),
 			1, row + 1, FALSE, FALSE);
 
-		if (is_account && !account->valid)
-			set_pill (GTK_LABEL (pill), _("Sign-in expired"), "warning");
-		else if (is_active)
-			set_pill (GTK_LABEL (pill), _("Active"), "success");
-		else
-			set_pill (GTK_LABEL (pill), _("Not active"), "neutral");
-		attach (grid, pill, 2, row + 1, FALSE, FALSE);
+		if (busy && g_strcmp0 (switching, profile->id) == 0) {
+			status = working_new ();
+		} else if (account != NULL && !account->valid) {
+			/* A switch to it would end in a push that GitHub refuses. */
+			status = action_button (_("Sign In Again"), "win.sign-in-again", account->login, NULL);
+			gtk_widget_set_tooltip_text (status, _("GitHub no longer takes this sign-in"));
+		} else if (profile == active) {
+			status = pill_new ();
+			set_pill (GTK_LABEL (status), _("Active"), "success");
+		} else {
+			status = action_button (_("Switch"), "win.switch", profile->id, NULL);
+		}
+		gtk_widget_set_halign (status, GTK_ALIGN_START);
+		gtk_widget_set_sensitive (status, !busy || !GTK_IS_BUTTON (status));
+		attach (grid, status, 2, row + 1, FALSE, FALSE);
 
-		if (is_account)
-			attach (grid, profile_menu (), 3, row + 1, FALSE, TRUE);
+		menu = line_menu (profile->id, profile->github_login);
+		gtk_widget_set_sensitive (menu, !busy);
+		attach (grid, menu, 3, row + 1, FALSE, TRUE);
+	}
+
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *account = g_ptr_array_index (accounts, i);
+		GtkWidget *not_set_up;
+		GtkWidget *status;
+		GtkWidget *menu;
+
+		if (ga_profile_store_find_login (store, account->login) != NULL)
+			continue;
+		gtk_grid_attach (grid, gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), 0, row, 4, 1);
+		attach (grid, who_new (account->login, account->login, NULL), 0, row + 1, TRUE, FALSE);
+		not_set_up = label_new (_("Not set up"), "dim-label");
+		gtk_widget_set_hexpand (not_set_up, TRUE);
+		attach (grid, not_set_up, 1, row + 1, FALSE, FALSE);
+
+		if (!account->valid) {
+			status = action_button (_("Sign In Again"), "win.sign-in-again", account->login, NULL);
+			gtk_widget_set_tooltip_text (status, _("GitHub no longer takes this sign-in"));
+		} else {
+			status = action_button (_("Use This Account"), "win.use-account", account->login, NULL);
+		}
+		gtk_widget_set_halign (status, GTK_ALIGN_START);
+		gtk_widget_set_sensitive (status, !busy);
+		attach (grid, status, 2, row + 1, FALSE, FALSE);
+
+		menu = line_menu (NULL, account->login);
+		gtk_widget_set_sensitive (menu, !busy);
+		attach (grid, menu, 3, row + 1, FALSE, TRUE);
+		row += 2;
 	}
 	return GTK_WIDGET (grid);
 }
@@ -262,21 +422,28 @@ list_text (GaProfilesPage *self)
 {
 	GaProfileStore *store = ga_session_get_store (self->session);
 	GPtrArray *profiles = ga_profile_store_get_profiles (store);
-	const GaProfile *active = ga_profile_store_get_active (store);
-	const GaAccount *account = ga_session_get_account (self->session);
+	GPtrArray *accounts = ga_session_get_accounts (self->session);
+	const GaProfile *in_use = ga_session_get_profile_in_use (self->session);
+	const GaProfile *active = profile_in_step (self);
 	const GaIdentity *identity = ga_session_get_identity (self->session);
+	const char *switching = ga_session_get_switching (self->session);
 	GString *text = g_string_new (NULL);
 
-	g_string_append_printf (text, "%s\n%d\n%s\n%s\n", account != NULL ? account->login : "",
-				account != NULL && account->valid, identity->name != NULL ? identity->name : "",
-				identity->email != NULL ? identity->email : "");
+	g_string_append_printf (text, "%s\n%s\n%s\n", identity->name != NULL ? identity->name : "",
+				identity->email != NULL ? identity->email : "", switching != NULL ? switching : "");
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *account = g_ptr_array_index (accounts, i);
+
+		g_string_append_printf (text, "%s\n%d\n", account->login, account->valid);
+	}
 	for (guint i = 0; i < profiles->len; i++) {
 		const GaProfile *profile = g_ptr_array_index (profiles, i);
 
-		g_string_append_printf (text, "%s\n%s\n%s\n%s\n%d\n", profile->id,
+		g_string_append_printf (text, "%s\n%s\n%s\n%s\n%d\n%d\n", profile->id,
 					profile->name != NULL ? profile->name : "",
 					profile->email != NULL ? profile->email : "",
-					profile->github_login != NULL ? profile->github_login : "", profile == active);
+					profile->github_login != NULL ? profile->github_login : "", profile == in_use,
+					profile == active);
 	}
 	return g_string_free (text, FALSE);
 }
@@ -314,15 +481,27 @@ update (GaProfilesPage *self)
 	gtk_stack_set_visible_child_name (self->stack, "main");
 }
 
+/* A part of the page under its heading, which can have a button at its end. */
 static GtkWidget *
 section (GtkBox *page,
 	 const char *title,
+	 GtkWidget *button,
 	 GtkWidget *child)
 {
 	GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 10);
 	GtkWidget *heading = label_new (title, "heading");
 
-	gtk_box_append (GTK_BOX (box), heading);
+	if (button != NULL) {
+		GtkWidget *top = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+
+		gtk_widget_set_hexpand (heading, TRUE);
+		gtk_widget_set_valign (heading, GTK_ALIGN_END);
+		gtk_box_append (GTK_BOX (top), heading);
+		gtk_box_append (GTK_BOX (top), button);
+		gtk_box_append (GTK_BOX (box), top);
+	} else {
+		gtk_box_append (GTK_BOX (box), heading);
+	}
 	gtk_box_append (GTK_BOX (box), child);
 	gtk_accessible_update_relation (GTK_ACCESSIBLE (child), GTK_ACCESSIBLE_RELATION_LABELLED_BY, heading, NULL, -1);
 	gtk_box_append (page, box);
@@ -347,8 +526,14 @@ build_account (GaProfilesPage *self)
 	gtk_label_set_wrap_mode (self->detail_label, PANGO_WRAP_WORD_CHAR);
 	gtk_widget_set_valign (text, GTK_ALIGN_CENTER);
 	gtk_widget_set_hexpand (text, TRUE);
+	self->step_label = GTK_LABEL (label_new (NULL, "warning"));
+	gtk_label_set_ellipsize (self->step_label, PANGO_ELLIPSIZE_NONE);
+	gtk_label_set_wrap (self->step_label, TRUE);
+	gtk_label_set_wrap_mode (self->step_label, PANGO_WRAP_WORD_CHAR);
+	gtk_widget_set_margin_top (GTK_WIDGET (self->step_label), 4);
 	gtk_box_append (GTK_BOX (text), GTK_WIDGET (self->name_label));
 	gtk_box_append (GTK_BOX (text), GTK_WIDGET (self->detail_label));
+	gtk_box_append (GTK_BOX (text), GTK_WIDGET (self->step_label));
 	self->pill = GTK_LABEL (pill_new ());
 	gtk_box_append (GTK_BOX (top), GTK_WIDGET (self->avatar));
 	gtk_box_append (GTK_BOX (top), text);
@@ -357,12 +542,15 @@ build_account (GaProfilesPage *self)
 	/* Under the account, so that a narrow window has room for them. */
 	self->buttons = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
 	gtk_widget_set_halign (self->buttons, GTK_ALIGN_END);
-	self->sign_out_button = action_button (_("Sign _Out"), "win.sign-out", NULL);
-	self->use_button = action_button (_("_Use This Account"), "win.use-account", "suggested-action");
-	self->again_button = action_button (_("Sign In _Again"), "win.sign-in", "suggested-action");
-	self->sign_in_button = action_button (_("_Sign In"), "win.sign-in", "suggested-action");
+	/* Whom the first three are for is set with the account. */
+	self->sign_out_button = action_button (_("Sign _Out"), "win.sign-out", "", NULL);
+	self->use_button = action_button (_("_Use This Account"), "win.use-account", "", "suggested-action");
+	self->finish_button = action_button ("", "win.switch", "", "suggested-action");
+	self->again_button = action_button (_("Sign In _Again"), "win.sign-in-again", "", "suggested-action");
+	self->sign_in_button = action_button (_("_Sign In"), "win.sign-in", NULL, "suggested-action");
 	gtk_box_append (GTK_BOX (self->buttons), self->sign_out_button);
 	gtk_box_append (GTK_BOX (self->buttons), self->use_button);
+	gtk_box_append (GTK_BOX (self->buttons), self->finish_button);
 	gtk_box_append (GTK_BOX (self->buttons), self->again_button);
 	gtk_box_append (GTK_BOX (self->buttons), self->sign_in_button);
 
@@ -395,7 +583,7 @@ build_notice (void)
 	gtk_box_append (GTK_BOX (text), detail);
 	gtk_box_append (GTK_BOX (card), icon);
 	gtk_box_append (GTK_BOX (card), text);
-	gtk_box_append (GTK_BOX (card), action_button (_("Set _Up"), "win.use-account", NULL));
+	gtk_box_append (GTK_BOX (card), action_button (_("Set _Up"), "win.use-account", "", NULL));
 	return card;
 }
 
@@ -414,14 +602,16 @@ build_main (GaProfilesPage *self)
 	gtk_widget_set_margin_start (page, 16);
 	gtk_widget_set_margin_end (page, 16);
 
-	account = section (GTK_BOX (page), _("Active Account"), build_account (self));
+	account = section (GTK_BOX (page), _("Active Account"), NULL, build_account (self));
 	self->notice = build_notice ();
 	gtk_box_append (GTK_BOX (account), self->notice);
 
 	self->list_bin = ADW_BIN (adw_bin_new ());
 	gtk_widget_add_css_class (GTK_WIDGET (self->list_bin), "card");
 	gtk_widget_set_overflow (GTK_WIDGET (self->list_bin), GTK_OVERFLOW_HIDDEN);
-	section (GTK_BOX (page), _("Profiles"), GTK_WIDGET (self->list_bin));
+	self->add_button = action_button (_("Add _Profile…"), "win.sign-in", NULL, NULL);
+	gtk_widget_set_tooltip_text (self->add_button, _("Sign in another GitHub account"));
+	section (GTK_BOX (page), _("Profiles"), self->add_button, GTK_WIDGET (self->list_bin));
 
 	adw_clamp_set_child (ADW_CLAMP (clamp), page);
 	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scrolled), clamp);
@@ -443,7 +633,7 @@ static GtkWidget *
 build_tool (GaProfilesPage *self)
 {
 	GtkWidget *page = adw_status_page_new ();
-	GtkWidget *button = action_button (_("_Try Again"), "win.refresh", "suggested-action");
+	GtkWidget *button = action_button (_("_Try Again"), "win.refresh", NULL, "suggested-action");
 
 	gtk_widget_add_css_class (button, "pill");
 	gtk_widget_set_halign (button, GTK_ALIGN_CENTER);

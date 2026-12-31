@@ -7,6 +7,7 @@ core_sources = files(
   'ga-git.c',
   'ga-identity.c',
   'ga-profile.c',
+  'ga-repository.c',
   'ga-github.c',
   'ga-run.c',
   'ga-session.c',

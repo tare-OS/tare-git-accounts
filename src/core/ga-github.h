@@ -6,9 +6,10 @@
 
 G_BEGIN_DECLS
 
-/* The account that is signed in on this computer. */
+/* An account that is signed in on this computer. */
 typedef struct {
 	char	 *login;
+	gboolean  active;	/* the one that is used, of those signed in */
 	gboolean  valid;	/* GitHub still takes its token */
 	char	**scopes;	/* what the token may do, such as "repo" */
 	char	 *token_source;	/* where the token is kept, in gh's own word */
@@ -29,6 +30,13 @@ GaUser		*ga_user_copy		(const GaUser		*user);
 void		 ga_user_free		(GaUser			*user);
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (GaAccount, ga_account_free)
+
+/* In a list of accounts, GaAccount *: the active one, or the first when none
+ * says it is, or NULL when there is none; and the one of a login, whatever
+ * its capitals. */
+const GaAccount	*ga_accounts_get_active	(GPtrArray		*accounts);
+const GaAccount	*ga_accounts_find	(GPtrArray		*accounts,
+					 const char		*login);
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (GaUser, ga_user_free)
 
 /* Called once during a sign-in, when there is a code for the person to type
@@ -62,13 +70,21 @@ struct _GaGithubInterface {
 	gboolean	(*setup_git_finish)	(GaGithub		*self,
 						 GAsyncResult		*result,
 						 GError		       **error);
-	void		(*get_account_async)	(GaGithub		*self,
+	void		(*get_accounts_async)	(GaGithub		*self,
 						 GCancellable		*cancellable,
 						 GAsyncReadyCallback	 callback,
 						 gpointer		 user_data);
-	gboolean	(*get_account_finish)	(GaGithub		*self,
+	gboolean	(*get_accounts_finish)	(GaGithub		*self,
 						 GAsyncResult		*result,
-						 GaAccount	       **account,
+						 GPtrArray	       **accounts,
+						 GError		       **error);
+	void		(*switch_async)		(GaGithub		*self,
+						 const char		*login,
+						 GCancellable		*cancellable,
+						 GAsyncReadyCallback	 callback,
+						 gpointer		 user_data);
+	gboolean	(*switch_finish)	(GaGithub		*self,
+						 GAsyncResult		*result,
 						 GError		       **error);
 	void		(*get_version_async)	(GaGithub		*self,
 						 GCancellable		*cancellable,
@@ -78,6 +94,7 @@ struct _GaGithubInterface {
 						 GAsyncResult		*result,
 						 GError		       **error);
 	void		(*get_user_async)	(GaGithub		*self,
+						 const char		*login,
 						 GCancellable		*cancellable,
 						 GAsyncReadyCallback	 callback,
 						 gpointer		 user_data);
@@ -114,15 +131,26 @@ gboolean	 ga_github_setup_git_finish	(GaGithub		*self,
 						 GAsyncResult		*result,
 						 GError		       **error);
 
-/* The account that is signed in. TRUE with a NULL account means that the
- * source answered and nobody is signed in; FALSE that it did not answer. */
-void		 ga_github_get_account_async	(GaGithub		*self,
+/* The accounts that are signed in, GaAccount *, in the source's order. TRUE
+ * with none means that the source answered and nobody is signed in; FALSE
+ * that it did not answer, and the list is then NULL. */
+void		 ga_github_get_accounts_async	(GaGithub		*self,
 						 GCancellable		*cancellable,
 						 GAsyncReadyCallback	 callback,
 						 gpointer		 user_data);
-gboolean	 ga_github_get_account_finish	(GaGithub		*self,
+gboolean	 ga_github_get_accounts_finish	(GaGithub		*self,
 						 GAsyncResult		*result,
-						 GaAccount	       **account,
+						 GPtrArray	       **accounts,
+						 GError		       **error);
+
+/* Makes an account that is signed in the active one. */
+void		 ga_github_switch_async		(GaGithub		*self,
+						 const char		*login,
+						 GCancellable		*cancellable,
+						 GAsyncReadyCallback	 callback,
+						 gpointer		 user_data);
+gboolean	 ga_github_switch_finish	(GaGithub		*self,
+						 GAsyncResult		*result,
 						 GError		       **error);
 
 /* The version of what answers, as "2.108.0": of gh, for the source that is gh. */
@@ -134,8 +162,10 @@ char		*ga_github_get_version_finish	(GaGithub		*self,
 						 GAsyncResult		*result,
 						 GError		       **error);
 
-/* The details of the signed-in account, from GitHub: it needs a network. */
+/* The details of an account, from GitHub: it needs a network. A NULL login
+ * is the active account. */
 void		 ga_github_get_user_async	(GaGithub		*self,
+						 const char		*login,
 						 GCancellable		*cancellable,
 						 GAsyncReadyCallback	 callback,
 						 gpointer		 user_data);

@@ -116,23 +116,60 @@ sign_out_response_cb (GObject *source,
 		ga_session_sign_out (self->session, g_object_get_data (source, SIGN_OUT_LOGIN_KEY));
 }
 
+/* Whom an action is for: a login or a profile. NULL for the account gh
+ * uses, which a button says with "". */
+static const char *
+target_of (GVariant *parameter)
+{
+	const char *target = g_variant_get_string (parameter, NULL);
+
+	return *target != '\0' ? target : NULL;
+}
+
 static void
 sign_out_cb (GSimpleAction *action,
 	     GVariant *parameter,
 	     gpointer user_data)
 {
 	GaWindow *self = user_data;
-	const GaAccount *account = ga_session_get_account (self->session);
+	GaProfileStore *store = ga_session_get_store (self->session);
+	GPtrArray *accounts = ga_session_get_accounts (self->session);
+	const GaAccount *active = ga_session_get_account (self->session);
+	const char *login = target_of (parameter) != NULL ? target_of (parameter) :
+			    active != NULL ? active->login : NULL;
+	/* One of the list's, which says of each whether gh uses it. */
+	const GaAccount *account = login != NULL ? ga_accounts_find (accounts, login) : NULL;
+	const GaProfile *in_use = ga_session_get_profile_in_use (self->session);
+	const GaProfile *profile;
+	gboolean is_in_use;
+	gboolean another = FALSE;
+	g_autoptr(GString) body = g_string_new (NULL);
 	AdwAlertDialog *dialog;
 
 	if (account == NULL)
 		return;
-	dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (_("Sign Out of GitHub?"), NULL));
+	profile = ga_profile_store_find_login (store, account->login);
+	is_in_use = profile != NULL && profile == in_use;
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *other = g_ptr_array_index (accounts, i);
+
+		if (other != account && ga_profile_store_find_login (store, other->login) != NULL)
+			another = TRUE;
+	}
+
 	/* Translators: %s is the login of a GitHub account. */
-	adw_alert_dialog_format_body (dialog,
-				      _("%s is signed out of GitHub CLI on this computer and its token is revoked. "
-					"Your name and email stay in git."),
-				      account->login);
+	g_string_append_printf (body, _("%s is signed out of GitHub CLI on this computer and its token is revoked."),
+				account->login);
+	if (is_in_use && account->active && another) {
+		/* gh goes on with another account, and the app with its profile. */
+		g_string_append_c (body, ' ');
+		g_string_append (body, _("Signing out makes another account the active one, with its name and email."));
+	} else if (is_in_use || accounts->len == 1) {
+		g_string_append_c (body, ' ');
+		g_string_append (body, _("Your name and email stay in git."));
+	}
+
+	dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (_("Sign Out of GitHub?"), body->str));
 	g_object_set_data_full (G_OBJECT (dialog), SIGN_OUT_LOGIN_KEY, g_strdup (account->login), g_free);
 	adw_alert_dialog_add_responses (dialog, "cancel", _("_Cancel"), "sign-out", _("_Sign Out"), NULL);
 	adw_alert_dialog_set_response_appearance (dialog, "sign-out", ADW_RESPONSE_DESTRUCTIVE);
@@ -150,11 +187,25 @@ sign_in_cb (GSimpleAction *action,
 }
 
 static void
+sign_in_again_cb (GSimpleAction *action,
+		  GVariant *parameter,
+		  gpointer user_data)
+{
+	GaWindow *self = user_data;
+	const GaAccount *account = ga_session_get_account (self->session);
+	const char *login = target_of (parameter) != NULL ? target_of (parameter) :
+			    account != NULL ? account->login : NULL;
+
+	if (login != NULL)
+		ga_session_sign_in_again (self->session, login);
+}
+
+static void
 use_account_cb (GSimpleAction *action,
 		GVariant *parameter,
 		gpointer user_data)
 {
-	ga_session_use_account (GA_WINDOW (user_data)->session);
+	ga_session_use_account (GA_WINDOW (user_data)->session, target_of (parameter));
 }
 
 static void
@@ -162,7 +213,16 @@ change_identity_cb (GSimpleAction *action,
 		    GVariant *parameter,
 		    gpointer user_data)
 {
-	ga_session_change_identity (GA_WINDOW (user_data)->session);
+	ga_session_change_identity (GA_WINDOW (user_data)->session, target_of (parameter));
+}
+
+static void
+switch_cb (GSimpleAction *action,
+	   GVariant *parameter,
+	   gpointer user_data)
+{
+	if (target_of (parameter) != NULL)
+		ga_session_switch (GA_WINDOW (user_data)->session, target_of (parameter));
 }
 
 static void
@@ -177,9 +237,11 @@ refresh_cb (GSimpleAction *action,
  * the state that it is in. */
 static const GActionEntry actions[] = {
 	{ "sign-in", sign_in_cb },
-	{ "use-account", use_account_cb },
-	{ "change-identity", change_identity_cb },
-	{ "sign-out", sign_out_cb },
+	{ "sign-in-again", sign_in_again_cb, "s" },
+	{ "use-account", use_account_cb, "s" },
+	{ "change-identity", change_identity_cb, "s" },
+	{ "switch", switch_cb, "s" },
+	{ "sign-out", sign_out_cb, "s" },
 	{ "refresh", refresh_cb },
 };
 

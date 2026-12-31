@@ -171,19 +171,26 @@ account_from (JsonObject *entry)
 	return account;
 }
 
-GaAccount *
-ga_gh_parse_status (const char *json,
-		    gboolean *found,
-		    GError **error)
+static gboolean
+is_true (JsonObject *object,
+	 const char *member)
+{
+	JsonNode *node = json_object_get_member (object, member);
+
+	return node != NULL && JSON_NODE_HOLDS_VALUE (node) && json_node_get_value_type (node) == G_TYPE_BOOLEAN &&
+	       json_node_get_boolean (node);
+}
+
+GPtrArray *
+ga_gh_parse_accounts (const char *json,
+		      GError **error)
 {
 	g_autoptr(JsonParser) parser = json_parser_new ();
+	g_autoptr(GPtrArray) accounts = g_ptr_array_new_with_free_func ((GDestroyNotify) ga_account_free);
 	JsonObject *root;
-	JsonObject *hosts;
 	JsonNode *node;
 	JsonArray *entries;
-	JsonObject *chosen = NULL;
 
-	*found = FALSE;
 	root = parse_object (parser, json, error);
 	if (root == NULL)
 		return NULL;
@@ -192,10 +199,9 @@ ga_gh_parse_status (const char *json,
 		g_set_error_literal (error, GA_ERROR, GA_ERROR_PARSE, _("GitHub CLI answered with something unexpected."));
 		return NULL;
 	}
-	hosts = json_node_get_object (node);
-	node = json_object_get_member (hosts, GA_GH_HOST);
+	node = json_object_get_member (json_node_get_object (node), GA_GH_HOST);
 	if (node == NULL)
-		return NULL;
+		return g_steal_pointer (&accounts);
 	if (!JSON_NODE_HOLDS_ARRAY (node)) {
 		g_set_error_literal (error, GA_ERROR, GA_ERROR_PARSE, _("GitHub CLI answered with something unexpected."));
 		return NULL;
@@ -204,26 +210,34 @@ ga_gh_parse_status (const char *json,
 	for (guint i = 0; i < json_array_get_length (entries); i++) {
 		JsonNode *element = json_array_get_element (entries, i);
 		JsonObject *entry;
-		JsonNode *active;
+		GaAccount *account;
 
 		if (!JSON_NODE_HOLDS_OBJECT (element))
 			continue;
 		entry = json_node_get_object (element);
 		if (get_text (entry, "login") == NULL)
 			continue;
-		if (chosen == NULL)
-			chosen = entry;
-		active = json_object_get_member (entry, "active");
-		if (active != NULL && JSON_NODE_HOLDS_VALUE (active) &&
-		    json_node_get_value_type (active) == G_TYPE_BOOLEAN && json_node_get_boolean (active)) {
-			chosen = entry;
-			break;
-		}
+		account = account_from (entry);
+		account->active = is_true (entry, "active");
+		g_ptr_array_add (accounts, account);
 	}
-	if (chosen == NULL)
+	return g_steal_pointer (&accounts);
+}
+
+GaAccount *
+ga_gh_parse_status (const char *json,
+		    gboolean *found,
+		    GError **error)
+{
+	g_autoptr(GPtrArray) accounts = ga_gh_parse_accounts (json, error);
+	const GaAccount *chosen;
+
+	*found = FALSE;
+	if (accounts == NULL)
 		return NULL;
-	*found = TRUE;
-	return account_from (chosen);
+	chosen = ga_accounts_get_active (accounts);
+	*found = chosen != NULL;
+	return ga_account_copy (chosen);
 }
 
 GaUser *

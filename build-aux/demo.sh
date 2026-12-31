@@ -11,6 +11,7 @@
 #            "" is login-slow, a sign-in that shows its code for ten seconds
 #            and then succeeds
 #   ACCOUNT  the login that gh starts signed in with; "" starts signed out
+# The first sign-in is the account octo, and each one after it hubot.
 set -eu
 
 [ $# -ge 3 ] || {
@@ -32,6 +33,9 @@ mkdir -p "$dir/home/.config/gh" "$dir/bin" "$dir/fake"
 ln -s "$here/../tests/fake-gh.sh" "$dir/bin/gh"
 printf '%s' "$mode" >"$dir/fake/mode"
 [ -z "$account" ] || printf '%s' "$account" >"$dir/fake/account"
+# "Add Profile…" has a second account to sign in, as the browser would have.
+printf 'hubot' >"$dir/fake/login-second"
+printf '{"login":"hubot","id":480938,"name":"Hubot","email":null}\n' >"$dir/fake/user-hubot.json"
 
 echo "demo: the stand-in gh behaves as '$mode', and the home is $dir/home"
 env -u GIT_CONFIG_GLOBAL -u GH_TOKEN -u GITHUB_TOKEN \

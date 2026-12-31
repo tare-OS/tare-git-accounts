@@ -231,6 +231,74 @@ test_user (void)
 }
 
 static void
+test_accounts_several (void)
+{
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GPtrArray) accounts = ga_gh_parse_accounts (STATUS (ACCOUNT ("first", "false", "error", "keyring") ","
+									      "17,"
+									      "{\"active\":true},"
+									      ACCOUNT ("Second", "true", "success", "keyring")),
+							      &error);
+	GaAccount *first;
+	GaAccount *second;
+
+	g_assert_no_error (error);
+	/* In gh's order, and what is not an account is passed over. */
+	g_assert_cmpuint (accounts->len, ==, 2);
+	first = g_ptr_array_index (accounts, 0);
+	second = g_ptr_array_index (accounts, 1);
+	g_assert_cmpstr (first->login, ==, "first");
+	g_assert_false (first->active);
+	g_assert_false (first->valid);
+	g_assert_cmpstr (second->login, ==, "Second");
+	g_assert_true (second->active);
+	g_assert_true (second->valid);
+	g_assert_true (second->in_keyring);
+
+	g_assert_true (ga_accounts_get_active (accounts) == second);
+	g_assert_true (ga_accounts_find (accounts, "second") == second);
+	g_assert_true (ga_accounts_find (accounts, "FIRST") == first);
+	g_assert_null (ga_accounts_find (accounts, "third"));
+	g_assert_null (ga_accounts_find (accounts, NULL));
+	/* None says it is the active one: the first is. */
+	second->active = FALSE;
+	g_assert_true (ga_accounts_get_active (accounts) == first);
+}
+
+static void
+test_accounts_none (void)
+{
+	const char *texts[] = {
+		"{\"hosts\":{}}",
+		"{\"hosts\":{\"github.com\":[]}}",
+		"{\"hosts\":{\"example.com\":[{\"active\":true,\"login\":\"octo\"}]}}",
+	};
+
+	for (gsize i = 0; i < G_N_ELEMENTS (texts); i++) {
+		g_autoptr(GError) error = NULL;
+		g_autoptr(GPtrArray) accounts = ga_gh_parse_accounts (texts[i], &error);
+
+		g_assert_no_error (error);
+		g_assert_nonnull (accounts);
+		g_assert_cmpuint (accounts->len, ==, 0);
+		g_assert_null (ga_accounts_get_active (accounts));
+	}
+}
+
+static void
+test_accounts_broken (void)
+{
+	const char *texts[] = { "", "nothing of gh's", "[]", "{}", "{\"hosts\":[]}", "{\"hosts\":{\"github.com\":{}}}" };
+
+	for (gsize i = 0; i < G_N_ELEMENTS (texts); i++) {
+		g_autoptr(GError) error = NULL;
+
+		g_assert_null (ga_gh_parse_accounts (texts[i], &error));
+		g_assert_error (error, GA_ERROR, GA_ERROR_PARSE);
+	}
+}
+
+static void
 test_copies (void)
 {
 	g_autoptr(GError) error = NULL;
@@ -296,6 +364,9 @@ main (int argc,
 	g_test_add_func ("/parse/status/signed-out", test_status_signed_out);
 	g_test_add_func ("/parse/status/two", test_status_two);
 	g_test_add_func ("/parse/status/bad", test_status_bad);
+	g_test_add_func ("/parse/accounts/several", test_accounts_several);
+	g_test_add_func ("/parse/accounts/none", test_accounts_none);
+	g_test_add_func ("/parse/accounts/broken", test_accounts_broken);
 	g_test_add_func ("/parse/user", test_user);
 	g_test_add_func ("/parse/copies", test_copies);
 	g_test_add_func ("/parse/avatar-uri", test_avatar_uri);

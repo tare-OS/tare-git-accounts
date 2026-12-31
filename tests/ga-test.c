@@ -137,6 +137,18 @@ ga_test_git_get (const char *key)
 	return out;
 }
 
+char *
+ga_test_git_get_all (const char *key)
+{
+	const char *argv[] = { g_getenv ("GA_REAL_GIT"), "config", "--global", "--get-all", key, NULL };
+	g_autoptr(GError) error = NULL;
+	char *out = NULL;
+
+	g_spawn_sync (NULL, (char **) argv, NULL, G_SPAWN_STDERR_TO_DEV_NULL, NULL, NULL, &out, NULL, NULL, &error);
+	g_assert_no_error (error);
+	return out;
+}
+
 void
 ga_test_git_set (const char *key,
 		 const char *value)
@@ -148,6 +160,30 @@ ga_test_git_set (const char *key,
 	g_spawn_sync (NULL, (char **) argv, NULL, 0, NULL, NULL, NULL, NULL, &status, &error);
 	g_assert_no_error (error);
 	g_assert_cmpint (status, ==, 0);
+}
+
+void
+ga_test_git_in (const char *folder,
+		...)
+{
+	g_autoptr(GStrvBuilder) builder = g_strv_builder_new ();
+	g_auto(GStrv) argv = NULL;
+	g_autoptr(GError) error = NULL;
+	g_autofree char *err = NULL;
+	const char *arg;
+	va_list args;
+	int status;
+
+	g_strv_builder_add_many (builder, g_getenv ("GA_REAL_GIT"), "-C", folder, NULL);
+	va_start (args, folder);
+	while ((arg = va_arg (args, const char *)) != NULL)
+		g_strv_builder_add (builder, arg);
+	va_end (args);
+	argv = g_strv_builder_end (builder);
+	g_spawn_sync (NULL, argv, NULL, G_SPAWN_STDOUT_TO_DEV_NULL, NULL, NULL, NULL, &err, &status, &error);
+	g_assert_no_error (error);
+	if (status != 0)
+		g_error ("git %s: %s", argv[3], err);
 }
 
 static gboolean

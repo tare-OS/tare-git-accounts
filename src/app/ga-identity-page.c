@@ -10,9 +10,15 @@ struct _GaIdentityPage {
 	GaSession	*session;
 	GaIdentityOffer	*offer;
 
-	GtkCheckButton	*keep_name;	/* NULL when git has no name */
+	/* What can be kept: what git has, or, for a profile that is not in
+	 * use, what the profile has. The session keeps git's when it is given
+	 * nothing; the profile's is given to it as it is. */
+	char		*kept_name;
+	char		*kept_email;
+	gboolean	 kept_is_gits;
+	GtkCheckButton	*keep_name;	/* NULL when there is no name to keep */
 	AdwEntryRow	*name_entry;
-	GtkCheckButton	*keep_email;	/* NULL when git has no email */
+	GtkCheckButton	*keep_email;	/* NULL when there is no email to keep */
 	GPtrArray	*offer_checks;	/* GtkCheckButton, one for each of the offer's emails that is shown */
 	GPtrArray	*offer_emails;	/* the email of each */
 	GtkCheckButton	*other_check;
@@ -27,7 +33,7 @@ static const char *
 chosen_name (GaIdentityPage *self)
 {
 	if (self->keep_name != NULL && gtk_check_button_get_active (self->keep_name))
-		return NULL;
+		return self->kept_is_gits ? NULL : self->kept_name;
 	return gtk_editable_get_text (GTK_EDITABLE (self->name_entry));
 }
 
@@ -36,7 +42,7 @@ static const char *
 chosen_email (GaIdentityPage *self)
 {
 	if (self->keep_email != NULL && gtk_check_button_get_active (self->keep_email))
-		return NULL;
+		return self->kept_is_gits ? NULL : self->kept_email;
 	for (guint i = 0; i < self->offer_checks->len; i++)
 		if (gtk_check_button_get_active (g_ptr_array_index (self->offer_checks, i)))
 			return g_ptr_array_index (self->offer_emails, i);
@@ -137,6 +143,8 @@ build (GaIdentityPage *self)
 {
 	const GaUser *user = ga_session_get_user (self->session);
 	const GaIdentity *git = ga_session_get_identity (self->session);
+	const GaProfile *profile = ga_profile_store_find_login (ga_session_get_store (self->session), user->login);
+	const char *keep_text = _("Keep what git has now");
 	GtkWidget *page = adw_preferences_page_new ();
 	GtkWidget *intro = adw_preferences_group_new ();
 	GtkWidget *names = adw_preferences_group_new ();
@@ -151,21 +159,41 @@ build (GaIdentityPage *self)
 
 	self->offer = ga_identity_offer (user);
 
-	/* Translators: %s is the login of a GitHub account. */
-	intro_text = g_strdup_printf (_("Signed in as %s. Git writes this name and email in every commit you make."),
-				      user->login);
+	if (ga_session_can_keep_identity (self->session)) {
+		/* What git has is this profile's, or nobody's yet. */
+		self->kept_name = g_strdup (git->name);
+		self->kept_email = g_strdup (git->email);
+		self->kept_is_gits = TRUE;
+	} else if (profile != NULL) {
+		/* A profile that is not in use: git has another's. */
+		self->kept_name = g_strdup (profile->name);
+		self->kept_email = g_strdup (profile->email);
+		keep_text = _("Keep what the profile has now");
+	}
+	/* Else one more profile: what git has stays in the profile in use,
+	 * and there is nothing to keep. */
+
+	if (!self->kept_is_gits && profile != NULL)
+		/* Translators: %s is the login of a GitHub account. */
+		intro_text = g_strdup_printf (_("The name and email of %s. Git writes them in every commit you make "
+						"once you switch to this profile."),
+					      user->login);
+	else
+		/* Translators: %s is the login of a GitHub account. */
+		intro_text = g_strdup_printf (_("Signed in as %s. Git writes this name and email in every commit "
+						"you make."),
+					      user->login);
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (intro), _("Your Git Identity"));
 	/* A group's description is read as markup, and the login is not ours. */
 	intro_markup = g_markup_escape_text (intro_text, -1);
 	adw_preferences_group_set_description (ADW_PREFERENCES_GROUP (intro), intro_markup);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (intro));
 
-	/* The name: what git has is kept unless the person chooses the other. */
+	/* The name: what there is is kept unless the person chooses the other. */
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (names), _("Name"));
 	self->name_entry = ADW_ENTRY_ROW (adw_entry_row_new ());
-	if (git->name != NULL) {
-		self->keep_name = add_choice (ADW_PREFERENCES_GROUP (names), NULL, git->name,
-					      _("Keep what git has now"), self);
+	if (self->kept_name != NULL) {
+		self->keep_name = add_choice (ADW_PREFERENCES_GROUP (names), NULL, self->kept_name, keep_text, self);
 		name_check = radio_new (self->keep_name, self);
 		adw_entry_row_add_prefix (self->name_entry, GTK_WIDGET (name_check));
 		g_object_set_data (G_OBJECT (self->name_entry), "check", name_check);
@@ -181,16 +209,16 @@ build (GaIdentityPage *self)
 	/* The email: git's, then GitHub's private address, then the public
 	 * one, then any other. */
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (emails), _("Email"));
-	if (git->email != NULL) {
-		self->keep_email = add_choice (ADW_PREFERENCES_GROUP (emails), NULL, git->email,
-					       _("Keep what git has now"), self);
+	if (self->kept_email != NULL) {
+		self->keep_email = add_choice (ADW_PREFERENCES_GROUP (emails), NULL, self->kept_email, keep_text,
+					       self);
 		first_email = self->keep_email;
 	}
 	for (guint i = 0; self->offer->emails[i] != NULL; i++) {
 		GtkCheckButton *check;
 
-		/* What git has already is offered once, as the one to keep. */
-		if (git->email != NULL && g_ascii_strcasecmp (git->email, self->offer->emails[i]) == 0)
+		/* What there is already is offered once, as the one to keep. */
+		if (self->kept_email != NULL && g_ascii_strcasecmp (self->kept_email, self->offer->emails[i]) == 0)
 			continue;
 		check = add_choice (ADW_PREFERENCES_GROUP (emails), first_email, self->offer->emails[i],
 				    i == 0 ? _("From GitHub, and keeps your own address private")
@@ -209,8 +237,8 @@ build (GaIdentityPage *self)
 	adw_entry_row_add_prefix (self->other_entry, GTK_WIDGET (self->other_check));
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (emails), GTK_WIDGET (self->other_entry));
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (emails));
-	/* The first of them is chosen: git's own when it has one, and else
-	 * GitHub's private address. */
+	/* The first of them is chosen: the one to keep when there is one, and
+	 * else GitHub's private address. */
 	gtk_check_button_set_active (first_email != NULL ? first_email : self->other_check, TRUE);
 
 	self->apply_button = gtk_button_new_with_mnemonic (_("_Apply"));
@@ -251,6 +279,8 @@ ga_identity_page_finalize (GObject *object)
 	g_ptr_array_unref (self->offer_checks);
 	g_ptr_array_unref (self->offer_emails);
 	ga_identity_offer_free (self->offer);
+	g_free (self->kept_name);
+	g_free (self->kept_email);
 	G_OBJECT_CLASS (ga_identity_page_parent_class)->finalize (object);
 }
 

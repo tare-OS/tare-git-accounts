@@ -18,11 +18,38 @@ ga_account_copy (const GaAccount *account)
 		return NULL;
 	copy = g_new0 (GaAccount, 1);
 	copy->login = g_strdup (account->login);
+	copy->active = account->active;
 	copy->valid = account->valid;
 	copy->scopes = g_strdupv (account->scopes);
 	copy->token_source = g_strdup (account->token_source);
 	copy->in_keyring = account->in_keyring;
 	return copy;
+}
+
+const GaAccount *
+ga_accounts_get_active (GPtrArray *accounts)
+{
+	for (guint i = 0; accounts != NULL && i < accounts->len; i++) {
+		const GaAccount *account = g_ptr_array_index (accounts, i);
+
+		if (account->active)
+			return account;
+	}
+	return accounts != NULL && accounts->len > 0 ? g_ptr_array_index (accounts, 0) : NULL;
+}
+
+const GaAccount *
+ga_accounts_find (GPtrArray *accounts,
+		  const char *login)
+{
+	for (guint i = 0; accounts != NULL && login != NULL && i < accounts->len; i++) {
+		const GaAccount *account = g_ptr_array_index (accounts, i);
+
+		/* GitHub takes a login in any capitals. */
+		if (g_ascii_strcasecmp (account->login, login) == 0)
+			return account;
+	}
+	return NULL;
 }
 
 void
@@ -122,33 +149,55 @@ ga_github_get_version_finish (GaGithub *self,
 }
 
 void
-ga_github_get_account_async (GaGithub *self,
-			     GCancellable *cancellable,
-			     GAsyncReadyCallback callback,
-			     gpointer user_data)
+ga_github_get_accounts_async (GaGithub *self,
+			      GCancellable *cancellable,
+			      GAsyncReadyCallback callback,
+			      gpointer user_data)
 {
 	g_return_if_fail (GA_IS_GITHUB (self));
-	GA_GITHUB_GET_IFACE (self)->get_account_async (self, cancellable, callback, user_data);
+	GA_GITHUB_GET_IFACE (self)->get_accounts_async (self, cancellable, callback, user_data);
 }
 
 gboolean
-ga_github_get_account_finish (GaGithub *self,
-			      GAsyncResult *result,
-			      GaAccount **account,
-			      GError **error)
+ga_github_get_accounts_finish (GaGithub *self,
+			       GAsyncResult *result,
+			       GPtrArray **accounts,
+			       GError **error)
 {
 	g_return_val_if_fail (GA_IS_GITHUB (self), FALSE);
-	return GA_GITHUB_GET_IFACE (self)->get_account_finish (self, result, account, error);
+	return GA_GITHUB_GET_IFACE (self)->get_accounts_finish (self, result, accounts, error);
+}
+
+void
+ga_github_switch_async (GaGithub *self,
+			const char *login,
+			GCancellable *cancellable,
+			GAsyncReadyCallback callback,
+			gpointer user_data)
+{
+	g_return_if_fail (GA_IS_GITHUB (self));
+	g_return_if_fail (login != NULL);
+	GA_GITHUB_GET_IFACE (self)->switch_async (self, login, cancellable, callback, user_data);
+}
+
+gboolean
+ga_github_switch_finish (GaGithub *self,
+			 GAsyncResult *result,
+			 GError **error)
+{
+	g_return_val_if_fail (GA_IS_GITHUB (self), FALSE);
+	return GA_GITHUB_GET_IFACE (self)->switch_finish (self, result, error);
 }
 
 void
 ga_github_get_user_async (GaGithub *self,
+			  const char *login,
 			  GCancellable *cancellable,
 			  GAsyncReadyCallback callback,
 			  gpointer user_data)
 {
 	g_return_if_fail (GA_IS_GITHUB (self));
-	GA_GITHUB_GET_IFACE (self)->get_user_async (self, cancellable, callback, user_data);
+	GA_GITHUB_GET_IFACE (self)->get_user_async (self, login, cancellable, callback, user_data);
 }
 
 GaUser *

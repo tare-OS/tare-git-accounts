@@ -213,6 +213,66 @@ ga_git_set_identity_finish (GAsyncResult *result,
 	return TRUE;
 }
 
+/* On the task of a put: which of its commands take a value out. */
+#define PUT_UNSETS_KEY "ga-git-put-unsets"
+
+void
+ga_git_put_identity_async (const GaIdentity *identity,
+			   GCancellable *cancellable,
+			   GAsyncReadyCallback callback,
+			   gpointer user_data)
+{
+	GTask *task = sequence_new (cancellable, callback, user_data);
+	g_autofree char *git = ga_run_find ("git");
+	const char *program = git != NULL ? git : "git";
+
+	guint unsets = 0;
+
+	g_return_if_fail (identity != NULL);
+
+	/* One value in the place of all there are: a file can have a key
+	 * twice, and git then refuses to set one over them. */
+	if (identity->name != NULL)
+		add_command (task, program, "--replace-all", "--", "user.name", identity->name, NULL);
+	else
+		add_command (task, program, "--unset-all", "user.name", NULL);
+	if (identity->email != NULL)
+		add_command (task, program, "--replace-all", "--", "user.email", identity->email, NULL);
+	else
+		add_command (task, program, "--unset-all", "user.email", NULL);
+	if (identity->name == NULL)
+		unsets |= 1u << 0;
+	if (identity->email == NULL)
+		unsets |= 1u << 1;
+	g_object_set_data (G_OBJECT (task), PUT_UNSETS_KEY, GUINT_TO_POINTER (unsets));
+	sequence_start (task, git);
+}
+
+gboolean
+ga_git_put_identity_finish (GAsyncResult *result,
+			    GError **error)
+{
+	guint unsets = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (result), PUT_UNSETS_KEY));
+	g_autoptr(GPtrArray) results = sequence_finish (result, error);
+
+	if (results == NULL)
+		return FALSE;
+	for (guint i = 0; i < results->len; i++) {
+		GaRunResult *ran = g_ptr_array_index (results, i);
+		/* git ends with 5 when it is to take out what it does not have,
+		 * which is no failure. From a value it was to set, 5 is one. */
+		gboolean nothing_to_unset = ran->status == 5 && (unsets & (1u << i)) != 0;
+
+		if (ran->status != 0 && !nothing_to_unset) {
+			g_autofree char *line = ga_run_last_line (ran->err);
+
+			g_set_error_literal (error, GA_ERROR, GA_ERROR_FAILED, *line != '\0' ? line : _("git failed."));
+			return FALSE;
+		}
+	}
+	return TRUE;
+}
+
 void
 ga_git_uses_gh_async (GCancellable *cancellable,
 		      GAsyncReadyCallback callback,

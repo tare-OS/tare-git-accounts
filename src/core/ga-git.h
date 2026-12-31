@@ -25,6 +25,14 @@ void		 ga_git_set_identity_async	(const char		*name,
 gboolean	 ga_git_set_identity_finish	(GAsyncResult		*result,
 						 GError		       **error);
 
+/* Makes the global name and email what is given, and nothing else: a field
+ * that is NULL is taken out of git. */
+void		 ga_git_put_identity_async	(const GaIdentity	*identity,
+						 GCancellable		*cancellable,
+						 GAsyncReadyCallback	 callback,
+						 gpointer		 user_data);
+gboolean	 ga_git_put_identity_finish	(GAsyncResult		*result,
+						 GError		       **error);
 /* Whether git asks gh for the password of github.com. */
 void		 ga_git_uses_gh_async		(GCancellable		*cancellable,
 						 GAsyncReadyCallback	 callback,

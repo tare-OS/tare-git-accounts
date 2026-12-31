@@ -26,6 +26,7 @@ struct _GaApplication {
 	gboolean	 was_registered;	/* the icon has been in a bar since the app started */
 	guint		 waiting;	/* the timer of a start at login, while it waits */
 	gboolean	 holding;	/* the app keeps itself running without a window */
+	char		*menu_switch;	/* the profile a click in the menu asked for */
 };
 
 G_DEFINE_FINAL_TYPE (GaApplication, ga_application, ADW_TYPE_APPLICATION)
@@ -73,14 +74,16 @@ update_hold (GaApplication *self)
 		g_application_release (G_APPLICATION (self));
 }
 
-/* The menu of the icon: the profiles, of which the active one is marked, or
- * the way to sign in; then the window and the way out. */
+/* The menu of the icon: the profiles, of which the one in use is marked, or
+ * the way to sign in; then the window and the way out. No profile is marked
+ * while git has one's name and email and gh uses the account of another. */
 static void
 update_menu (GaApplication *self)
 {
 	GaProfileStore *store = ga_session_get_store (self->session);
 	GPtrArray *profiles = ga_profile_store_get_profiles (store);
-	const GaProfile *active = ga_profile_store_get_active (store);
+	const GaProfile *active = ga_session_is_out_of_step (self->session) ? NULL :
+								       ga_profile_store_get_active (store);
 	g_autoptr(GArray) entries = g_array_new (FALSE, TRUE, sizeof (GaMenuEntry));
 	g_autoptr(GPtrArray) strings = g_ptr_array_new_with_free_func (g_free);
 	GaMenuEntry entry;
@@ -130,6 +133,25 @@ show_window_from_bar (GaApplication *self)
 	show_window (self, token);
 }
 
+/* A switch asked from the menu has nobody looking at a window: one that did
+ * not end on the profile asked for shows the window, which says why. */
+static void
+menu_switch_ended (GaApplication *self)
+{
+	GaState state = ga_session_get_state (self->session);
+	const GaProfile *in_use;
+	gboolean switched;
+
+	if (self->menu_switch == NULL || state == GA_STATE_LOADING || state == GA_STATE_SWITCHING)
+		return;
+	in_use = ga_session_get_profile_in_use (self->session);
+	switched = state == GA_STATE_SIGNED_IN && in_use != NULL && g_str_equal (in_use->id, self->menu_switch) &&
+		   !ga_session_is_out_of_step (self->session) && ga_session_get_error (self->session) == NULL;
+	g_clear_pointer (&self->menu_switch, g_free);
+	if (!switched)
+		show_window_from_bar (self);
+}
+
 static void
 menu_activated_cb (GaDbusMenu *menu,
 		   const char *action,
@@ -139,7 +161,28 @@ menu_activated_cb (GaDbusMenu *menu,
 		g_application_quit (G_APPLICATION (self));
 	else if (g_str_equal (action, "open") || g_str_equal (action, "sign-in"))
 		show_window_from_bar (self);
-	/* A profile: with one profile there is nothing to switch to. */
+	else if (g_str_has_prefix (action, "profile:")) {
+		const char *id = action + strlen ("profile:");
+		GaState state = ga_session_get_state (self->session);
+		const GaProfile *in_use = ga_session_get_profile_in_use (self->session);
+
+		/* The one in use already: there is nothing to do, and nothing
+		 * to show. */
+		if (state == GA_STATE_SIGNED_IN && in_use != NULL && g_str_equal (in_use->id, id) &&
+		    !ga_session_is_out_of_step (self->session))
+			return;
+		/* Something else is going on, or nothing can switch: the window
+		 * says what. */
+		if (state != GA_STATE_LOADING && state != GA_STATE_SIGNED_IN && state != GA_STATE_FOUND_ACCOUNT) {
+			show_window_from_bar (self);
+			return;
+		}
+		g_free (self->menu_switch);
+		self->menu_switch = g_strdup (id);
+		ga_session_switch (self->session, id);
+		/* A switch that did not start has ended. */
+		menu_switch_ended (self);
+	}
 }
 
 static void
@@ -190,6 +233,7 @@ session_changed_cb (GaSession *session,
 {
 	update_menu (self);
 	update_hold (self);
+	menu_switch_ended (self);
 }
 
 static void

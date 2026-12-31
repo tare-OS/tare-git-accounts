@@ -14,6 +14,7 @@ core_tests = [
   'identity',
   'profile',
   'git',
+  'repository',
   'gh',
   'session',
 ]

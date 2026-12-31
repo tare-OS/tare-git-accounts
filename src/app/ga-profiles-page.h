@@ -16,4 +16,9 @@ G_DECLARE_FINAL_TYPE (GaProfilesPage, ga_profiles_page, GA, PROFILES_PAGE, AdwBi
 
 GtkWidget	*ga_profiles_page_new	(GaSession	*session);
 
+/* What is said when gh uses one account and git has the name and email of
+ * another: "Commits use NAME <EMAIL>, which is not LOGIN's." To free. NULL
+ * when that is not so. */
+char		*ga_out_of_step_text		(GaSession	*session);
+
 G_END_DECLS
