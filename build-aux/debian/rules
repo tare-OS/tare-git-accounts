@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# One package has everything the build installs, so there are no lists of
+# files: dh installs into the package's own directory. The tests run in the
+# build; each makes a home of its own and none needs a network.
+%:
+	dh $@ --buildsystem=meson

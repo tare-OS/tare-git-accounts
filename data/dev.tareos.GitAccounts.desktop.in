@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Git Accounts
+GenericName=GitHub Sign-In
+Comment=Sign in to GitHub and set up git
+# Translators: search terms to find this app. Do not translate or localize the semicolons. The list must end with a semicolon.
+Keywords=git;github;gh;account;identity;sign in;login;commit;
+Exec=tare-git-accounts
+Icon=dev.tareos.GitAccounts
+Terminal=false
+StartupNotify=true
+DBusActivatable=false
+Categories=GNOME;GTK;Development;RevisionControl;

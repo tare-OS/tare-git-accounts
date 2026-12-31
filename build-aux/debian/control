@@ -1,0 +1,40 @@
+Source: tare-git-accounts
+Standards-Version: 4.7.4
+Maintainer: Miguel Mariz <mordilloSan@users.noreply.github.com>
+Section: gnome
+Priority: optional
+Build-Depends:
+ debhelper-compat (= 14),
+ dbus-daemon <!nocheck>,
+ desktop-file-utils,
+ gettext,
+ git <!nocheck>,
+ libadwaita-1-dev (>= 1.6),
+ libglib2.0-dev (>= 2.80),
+ libgtk-4-bin,
+ libgtk-4-dev (>= 4.14),
+ libjson-glib-dev,
+ libsoup-3.0-dev,
+ meson,
+ pkgconf,
+Rules-Requires-Root: no
+Vcs-Browser: https://github.com/tare-OS/tare-git-accounts
+Vcs-Git: https://github.com/tare-OS/tare-git-accounts.git
+Homepage: https://github.com/tare-OS/tare-git-accounts
+
+Package: tare-git-accounts
+Architecture: linux-any
+Depends:
+ gh,
+ git,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Recommends:
+ gnome-keyring,
+Description: Sign in to GitHub and set git up to use the account
+ Git Accounts signs you in to GitHub in the browser and leaves git and the
+ GitHub CLI ready to use: git pushes over HTTPS without asking for a
+ password, and commits carry your name and email.
+ .
+ It keeps no token itself. The GitHub CLI stores it, in the keyring when
+ there is one. An icon in the top bar shows the account that is in use.
