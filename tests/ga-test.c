@@ -197,9 +197,23 @@ gboolean
 ga_test_pid_alive (const char *pid_text)
 {
 	gint64 pid = g_ascii_strtoll (pid_text, NULL, 10);
+	g_autofree char *path = NULL;
+	g_autofree char *stat = NULL;
+	const char *state;
 
 	g_assert_cmpint (pid, >, 1);
-	return kill ((pid_t) pid, 0) == 0;
+	if (kill ((pid_t) pid, 0) != 0)
+		return FALSE;
+	/* A process that ended and that nobody has waited for yet still takes a
+	 * signal. Where the tests run in a container, its first process adopts
+	 * what the app leaves behind and never waits, so such a process stays
+	 * for good: it has ended all the same. Its state is what follows the
+	 * name, which ends at the last parenthesis. */
+	path = g_strdup_printf ("/proc/%" G_GINT64_FORMAT "/stat", pid);
+	if (!g_file_get_contents (path, &stat, NULL, NULL))
+		return FALSE;
+	state = strrchr (stat, ')');
+	return state == NULL || strncmp (state, ") Z", 3) != 0;
 }
 
 static GDBusConnection *
