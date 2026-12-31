@@ -15,8 +15,10 @@ G_BEGIN_DECLS
 #define GA_TYPE_STATUS_ITEM (ga_status_item_get_type ())
 G_DECLARE_FINAL_TYPE (GaStatusItem, ga_status_item, GA, STATUS_ITEM, GObject)
 
-/* icon_theme_path is the folder of icon themes that has the icon, for a bar
- * that does not look there itself; NULL when it is one of the system's. */
+/* icon_theme_path is a folder that has the icon's file in it, ICON_NAME.svg:
+ * a bar that is given one looks there and nowhere else, and finds a file in
+ * a theme's subfolders only when the theme's index is there too. NULL when
+ * the icon is in the system's icon theme. */
 GaStatusItem	*ga_status_item_new		    (GDBusConnection *connection,
 						     const char	     *id,
 						     const char	     *icon_name,

@@ -191,7 +191,7 @@ The setting is a GSettings key, `status-icon`, true by default, shown as a switc
 - **A watcher that is late, or leaves**: started at login, the app waits 30 seconds for a watcher, since the shell's extensions can come after it, and quits if none came. Once it has shown its icon it stays when the watcher leaves, as when the shell restarts, and registers again when one is back.
 - **At login no gh is run**: the menu comes from the profiles file. gh and git are asked when the window opens.
 
-The menu's entries get new numbers each time the menu changes, so a click on a menu that the bar drew before the change is refused, not taken for another entry. A `_` in a name is sent as `__`, since the bar reads one as a mnemonic. `IconThemePath` names where the icon is installed, for an install outside the system's folders.
+The menu's entries get new numbers each time the menu changes, so a click on a menu that the bar drew before the change is refused, not taken for another entry. A `_` in a name is sent as `__`, since the bar reads one as a mnemonic. `IconThemePath` names the app's own folder, `/usr/share/tare-git-accounts/icons`, which has the one icon file in it. The bar then looks in that folder alone, and with no icon theme there it finds only a file that lies in the folder itself; a folder laid out as a theme, as `share/icons` is, gave the bar's three-dot placeholder when the app ran from the tree.
 
 ## The profiles file
 
@@ -289,4 +289,5 @@ Made while writing this, for the owner to overrule:
 - `libayatana-appindicator-glib2` 2.0.3 exports its menu with `g_dbus_connection_export_menu_model` and has no dbusmenu in it. Its own example, run in a Tare session: the top bar showed the icon, asked its menu for `com.canonical.dbusmenu.GetLayout`, and was answered "No such interface". Ubuntu's extension, which the top bar copies at its latest commit, has an open request for that support, #597.
 - Tare Topbar's tray is Ubuntu's AppIndicator extension. It reads `IconName`, `IconThemePath` and `Menu`, loads symbolic icons as symbolic, and has the interface files of the watcher, the item and `com.canonical.dbusmenu` alone. It calls `ProvideXdgActivationToken` before `Activate` and before a menu click. It stays on at the lock screen, so its watcher does not leave when the screen locks.
 - Tare Topbar hides an item whose `Status` is `Passive`, and reads the status again on `NewStatus`. It drops an item when the name that registered it leaves the bus, or when a call to it fails; an item that only left its path keeps its icon until something makes the bar call it.
+- The bar's lookup, run outside the shell with the shell's own `St.IconTheme`: a folder that has only `hicolor/symbolic/apps/NAME.svg` and no `index.theme` gives nothing; a folder that has `NAME.svg` itself gives the file, as symbolic.
 - Debian testing has git 2.53, gh 2.108.0, GTK 4.24, libadwaita 1.10, libsoup 3.8 and meson 1.12.

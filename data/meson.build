@@ -29,6 +29,10 @@ install_data('icons/hicolor/scalable/apps' / app_id + '.svg',
   install_dir : datadir / 'icons' / 'hicolor' / 'scalable' / 'apps')
 install_data('icons/hicolor/symbolic/apps' / app_id + '-symbolic.svg',
   install_dir : datadir / 'icons' / 'hicolor' / 'symbolic' / 'apps')
+# Once more for the top bar, which is told of this folder (ICONDIR): an install
+# outside the system's folders, as make dev's, has no icon theme it could read.
+install_data('icons/hicolor/symbolic/apps' / app_id + '-symbolic.svg',
+  install_dir : datadir / meson.project_name() / 'icons')
 
 # For an install by hand, as make dev does. A package's own triggers do this.
 gnome.post_install(
