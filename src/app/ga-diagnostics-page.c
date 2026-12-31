@@ -233,8 +233,6 @@ ga_diagnostics_page_new (GaSession *session)
 	self->session = g_object_ref (session);
 
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (tools), _("Tools"));
-	adw_preferences_group_set_description (ADW_PREFERENCES_GROUP (tools),
-					       _("Git Accounts runs git and the GitHub CLI, and shows what they say."));
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (again), "win.refresh");
 	gtk_widget_add_css_class (again, "flat");
 	gtk_widget_set_valign (again, GTK_ALIGN_CENTER);

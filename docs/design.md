@@ -98,7 +98,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  ┌ Git Accounts      ≡ ┬──────────────── Profiles ───────────────── – □ × ┐
  │ ▸ Profiles          │  Active Account                                  │
  │   Diagnostics       │  ┌──────────────────────────────────────────┐    │
- │                     │  │ (AL)  Ada Lovelace              [Active] │    │
+ │   Settings          │  │ (AL)  Ada Lovelace              [Active] │    │
  │                     │  │       ada-lovelace                       │    │
  │                     │  └──────────────────────────────────────────┘    │
  │                     │  Profiles                                        │
@@ -106,7 +106,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  │                     │  │ Profile        Commits as         Status │    │
  │                     │  │ (AL) Ada L…    Ada Lovelace     [Active] ⋮    │
  │                     │  │      ada-lo…   12345+ada-lovel…          │    │
- │   Settings          │  └──────────────────────────────────────────┘    │
+ │                     │  └──────────────────────────────────────────┘    │
  └─────────────────────┴──────────────────────────────────────────────────┘
 ```
 

@@ -22,7 +22,6 @@ struct _GaWindow {
 	AdwNavigationSplitView	*split;
 	AdwNavigationPage	*content;
 	GtkListBox		*pages_list;
-	GtkListBox		*settings_list;
 	GtkStack		*stack;
 	AdwBanner		*banner;
 	AdwDialog		*dialog;	/* over the window while the session is in a sign-in */
@@ -185,13 +184,10 @@ row_selected_cb (GtkListBox *list,
 		 GtkListBoxRow *row,
 		 GaWindow *self)
 {
-	GtkListBox *other = list == self->pages_list ? self->settings_list : self->pages_list;
 	const char *page;
 
 	if (row == NULL)
 		return;
-	/* The two lists are one choice. */
-	gtk_list_box_unselect_all (other);
 	page = g_object_get_data (G_OBJECT (row), PAGE_KEY);
 	gtk_stack_set_visible_child_name (self->stack, page);
 	adw_navigation_page_set_title (self->content,
@@ -264,14 +260,10 @@ build_sidebar (GaWindow *self)
 	adw_header_bar_pack_end (ADW_HEADER_BAR (header), menu_button);
 
 	self->pages_list = build_list (self);
-	self->settings_list = build_list (self);
 	gtk_widget_set_vexpand (GTK_WIDGET (self->pages_list), TRUE);
 	gtk_accessible_update_property (GTK_ACCESSIBLE (self->pages_list), GTK_ACCESSIBLE_PROPERTY_LABEL,
 					_("Pages"), -1);
-	gtk_accessible_update_property (GTK_ACCESSIBLE (self->settings_list), GTK_ACCESSIBLE_PROPERTY_LABEL,
-					_("Settings"), -1);
 	gtk_box_append (GTK_BOX (box), GTK_WIDGET (self->pages_list));
-	gtk_box_append (GTK_BOX (box), GTK_WIDGET (self->settings_list));
 
 	adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (view), header);
 	adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (view), box);
@@ -316,7 +308,7 @@ build (GaWindow *self,
 			  ga_profiles_page_new (self->session));
 	add_page (self, self->pages_list, "diagnostics", _("Diagnostics"), "checkbox-checked-symbolic",
 		  ga_diagnostics_page_new (self->session));
-	add_page (self, self->settings_list, "settings", _("Settings"), "preferences-system-symbolic",
+	add_page (self, self->pages_list, "settings", _("Settings"), "preferences-system-symbolic",
 		  ga_settings_page_new (settings, item));
 	gtk_list_box_select_row (self->pages_list, first);
 	/* A narrow window starts on the page, not on the list. */
