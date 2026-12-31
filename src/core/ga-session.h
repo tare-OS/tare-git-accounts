@@ -77,6 +77,10 @@ void		  ga_session_apply_identity	(GaSession	*self,
 						 const char	*email);
 /* Leaves a sign-in, a setup or the choice of the identity. */
 void		  ga_session_cancel		(GaSession	*self);
-void		  ga_session_sign_out		(GaSession	*self);
+/* Signs out the account that is signed in, if LOGIN is its login. Whoever asks
+ * says which account they mean: what the user agreed to may be a moment old,
+ * and another account can have taken its place since. */
+void		  ga_session_sign_out		(GaSession	*self,
+						 const char	*login);
 
 G_END_DECLS

@@ -13,6 +13,7 @@
 #include "ga-sign-in-dialog.h"
 
 #define PAGE_KEY "ga-window-page"
+#define SIGN_OUT_LOGIN_KEY "ga-window-sign-out-login"
 
 struct _GaWindow {
 	AdwApplicationWindow parent_instance;
@@ -109,8 +110,10 @@ sign_out_response_cb (GObject *source,
 	g_autoptr(GaWindow) self = user_data;
 	const char *response = adw_alert_dialog_choose_finish (ADW_ALERT_DIALOG (source), result);
 
+	/* The account the question named, not the one that is there now: the
+	 * window refreshes while the question is open. */
 	if (g_strcmp0 (response, "sign-out") == 0)
-		ga_session_sign_out (self->session);
+		ga_session_sign_out (self->session, g_object_get_data (source, SIGN_OUT_LOGIN_KEY));
 }
 
 static void
@@ -130,6 +133,7 @@ sign_out_cb (GSimpleAction *action,
 				      _("%s is signed out of GitHub CLI on this computer and its token is revoked. "
 					"Your name and email stay in git."),
 				      account->login);
+	g_object_set_data_full (G_OBJECT (dialog), SIGN_OUT_LOGIN_KEY, g_strdup (account->login), g_free);
 	adw_alert_dialog_add_responses (dialog, "cancel", _("_Cancel"), "sign-out", _("_Sign Out"), NULL);
 	adw_alert_dialog_set_response_appearance (dialog, "sign-out", ADW_RESPONSE_DESTRUCTIVE);
 	adw_alert_dialog_set_default_response (dialog, "cancel");

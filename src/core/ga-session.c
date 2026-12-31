@@ -677,13 +677,17 @@ sign_out_cb (GObject *source,
 }
 
 void
-ga_session_sign_out (GaSession *self)
+ga_session_sign_out (GaSession *self,
+		     const char *login)
 {
 	GCancellable *operation;
 
 	g_return_if_fail (GA_IS_SESSION (self));
+	g_return_if_fail (login != NULL);
 
 	if ((self->state != GA_STATE_SIGNED_IN && self->state != GA_STATE_FOUND_ACCOUNT) || self->account == NULL)
+		return;
+	if (g_strcmp0 (self->account->login, login) != 0)
 		return;
 	operation = start_operation (self);
 	self->state = GA_STATE_LOADING;

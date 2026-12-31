@@ -501,9 +501,17 @@ test_sign_out (void)
 	wait_state (f, GA_STATE_SIGNED_IN);
 	g_assert_cmpstr (ga_session_get_account (f->session)->login, ==, "octo");
 
+	/* A sign-out that was asked for another account does nothing: gh is not
+	 * run, so the account that is here keeps its sign-in. */
+	ga_session_sign_out (f->session, "someone-else");
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_SIGNED_IN);
+	log = calls (f);
+	g_assert_null (strstr (log, "auth logout"));
+	g_clear_pointer (&log, g_free);
+
 	/* A sign-out that fails changes nothing. */
 	ga_test_set_fake (f->home, "mode", "logout-fail");
-	ga_session_sign_out (f->session);
+	ga_session_sign_out (f->session, "octo");
 	g_assert_cmpint (ga_session_get_state (f->session), !=, GA_STATE_SIGNED_IN);
 	wait_state (f, GA_STATE_SIGNED_IN);
 	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
@@ -511,7 +519,7 @@ test_sign_out (void)
 	g_clear_object (&saved);
 
 	ga_test_set_fake (f->home, "mode", NULL);
-	ga_session_sign_out (f->session);
+	ga_session_sign_out (f->session, "octo");
 	wait_state (f, GA_STATE_SIGNED_OUT);
 	g_assert_null (ga_session_get_error (f->session));
 	g_assert_null (ga_session_get_account (f->session));
@@ -645,7 +653,7 @@ test_ignored_calls (void)
 	ga_session_cancel (f->session);
 	ga_session_use_account (f->session);
 	ga_session_change_identity (f->session);
-	ga_session_sign_out (f->session);
+	ga_session_sign_out (f->session, "octo");
 	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_LOADING);
 	ga_session_refresh (f->session);
 	ga_session_refresh (f->session);
