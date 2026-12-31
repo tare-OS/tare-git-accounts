@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Git Accounts
+Comment=Show the Git Accounts icon in the top bar
+# The app quits at once unless its icon is turned on and somebody is signed in.
+Exec=tare-git-accounts --background
+Icon=dev.tareos.GitAccounts
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

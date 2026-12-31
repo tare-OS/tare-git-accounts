@@ -1,5 +1,8 @@
-# Runs make check and make test. The main ruleset requires this job's check,
-# reported as "check", so keep the job id and add no job name.
+# Runs make check, make test and make deb. The main ruleset requires this
+# job's check, reported as "check", so keep the job id and add no job name.
+#
+# The job runs in a container of Debian testing: the app is built against the
+# libraries that Tare ships, which the runner's own system does not have.
 
 name: Check
 
@@ -18,12 +21,33 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    container: debian:testing
+    timeout-minutes: 20
     steps:
+      - name: Install what the checkout needs
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git make
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Let git read the checkout
+        # The container's user is not the owner of the folder the runner made.
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install the build's packages and the lint tools
+        run: |
+          # The packaging names what the build needs, and apt reads it from a
+          # folder that has it as debian/.
+          mkdir -p /tmp/build-deps
+          cp -r build-aux/debian /tmp/build-deps/debian
+          apt-get build-dep -y --no-install-recommends /tmp/build-deps
+          apt-get install -y --no-install-recommends \
+            appstream desktop-file-utils lintian shellcheck shfmt xz-utils
       - name: Check syntax and style
         run: make check
       - name: Test behavior
         run: make test
+      - name: Build the package
+        run: make deb
+      - name: Check the package
+        run: lintian --allow-root dist/*.deb

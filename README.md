@@ -1,0 +1,52 @@
+# Git Accounts
+
+A GNOME app that signs you in to GitHub and leaves git and the GitHub CLI (`gh`) set up to use the account. It is part of [Tare](https://github.com/tare-OS/tare).
+
+After signing in from the window:
+
+- `gh auth status` shows the account.
+- `git push` over HTTPS works without a prompt, because git asks `gh` for the credential.
+- `git config --global user.name` and `user.email` are set. The app offers GitHub's noreply address first and never replaces a name or email without asking.
+
+The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An icon in the top bar shows the account in use and keeps the app in the background; a switch turns that off.
+
+The window has three pages: Profiles, with the account that is signed in and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order; and Settings.
+
+Version 1 handles one GitHub account on github.com. The design, and what versions 2 and 3 add, is in [docs/design.md](docs/design.md).
+
+## Build and run
+
+The app is written in C with GTK 4, libadwaita and libsoup, and builds with meson against the libraries of Debian testing. [build-aux/debian/control](build-aux/debian/control) lists the packages the build needs.
+
+| Command | What it does |
+|---|---|
+| `make dev` | Builds the app and runs it in your session with your own git and `gh`. Sign Out there signs you out of `gh`. |
+| `make demo` | Runs the same app with a stand-in `gh` in a throwaway home. Nothing reaches GitHub, the keyring or `~/.gitconfig`, and the accounts show initials in place of pictures. |
+| `make test` | Builds everything and runs the tests. They need git and `dbus-daemon`, and no network. |
+| `make check` | Lints the scripts, the metainfo, the desktop files and the settings schema. |
+| `make deb` | Builds the Debian package of the tree as it is into `dist/`. |
+
+`make demo MODE=login-fail` makes the stand-in `gh` fail in a chosen way, and `make demo ACCOUNT=octo` starts with `gh` already signed in. [tests/fake-gh.sh](tests/fake-gh.sh) lists the modes.
+
+`make dev` and `make demo` install into `install/`, which they empty first.
+
+## Layout
+
+| Folder | What is in it |
+|---|---|
+| `src/core` | Runs git and `gh` and holds the state. No GTK. |
+| `src/tray` | The top-bar icon: a StatusNotifierItem and its `com.canonical.dbusmenu` menu, on D-Bus. |
+| `src/app` | The application, its window and pages, and the loader of the accounts' pictures, the one thing the app itself asks of the network. |
+| `data` | The desktop files, the metainfo, the settings schema and the icons. |
+| `tests` | The tests, and the stand-in `gh` they use. |
+| `build-aux` | The Debian packaging and the scripts behind `make deb` and `make demo`. |
+
+## Releases
+
+A release is a pull request from a branch named `dev/vVERSION`, made with [gh-release-flow](https://github.com/mordilloSan/gh-release-flow). `make check` fails on such a branch unless `meson.build` has the same version. When the pull request is merged, the Release workflow tags the merge, builds `tare-git-accounts-VERSION.tar.xz` with `make dist` and attaches it to the release.
+
+Tare builds its package from that archive, pinned by version and SHA-256 in Tare's `packages/sources.conf`. The archive has the packaging in `build-aux/debian`, which makes the one package `tare-git-accounts`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

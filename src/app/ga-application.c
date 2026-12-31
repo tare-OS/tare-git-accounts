@@ -1,0 +1,366 @@
+/* SPDX-License-Identifier: MIT */
+
+#include "config.h"
+
+#include "ga-application.h"
+
+#include <glib/gi18n.h>
+
+#include "ga-gh.h"
+#include "ga-session.h"
+#include "ga-status-item.h"
+#include "ga-window.h"
+
+/* How long a start at login waits for something that shows icons: the
+ * shell's extensions can come after the apps it starts. */
+#define WATCHER_WAIT_SECONDS 30
+
+struct _GaApplication {
+	AdwApplication parent_instance;
+
+	GSettings	*settings;
+	GaSession	*session;
+	GaWindow	*window;
+
+	GaStatusItem	*item;		/* the icon in the top bar; NULL without a session bus */
+	gboolean	 was_registered;	/* the icon has been in a bar since the app started */
+	guint		 waiting;	/* the timer of a start at login, while it waits */
+	gboolean	 holding;	/* the app keeps itself running without a window */
+};
+
+G_DEFINE_FINAL_TYPE (GaApplication, ga_application, ADW_TYPE_APPLICATION)
+
+/* Shows the window, making it when there is none. The token is the one a
+ * click in the top bar came with: with it the window may come to the front. */
+static void
+show_window (GaApplication *self,
+	     const char *token)
+{
+	if (self->window == NULL) {
+		self->window = ga_window_new (GTK_APPLICATION (self), self->session, self->settings, self->item);
+		g_object_add_weak_pointer (G_OBJECT (self->window), (gpointer *) &self->window);
+		ga_session_refresh (self->session);
+	}
+	if (token != NULL)
+		gtk_window_set_startup_id (GTK_WINDOW (self->window), token);
+	gtk_window_present (GTK_WINDOW (self->window));
+}
+
+static gboolean
+has_profile (GaApplication *self)
+{
+	return ga_profile_store_get_profiles (ga_session_get_store (self->session))->len > 0;
+}
+
+/* The app stays without a window exactly while the icon is wanted, there is
+ * a profile for it to show, and the icon is in a bar, was in one, or is given
+ * the time to get there. With the icon gone for a moment, as when the shell
+ * restarts, the app is to be there when the bar is back. */
+static void
+update_hold (GaApplication *self)
+{
+	gboolean shown = self->item != NULL &&
+			 (self->was_registered || ga_status_item_get_registered (self->item));
+	gboolean wanted = g_settings_get_boolean (self->settings, "status-icon") && has_profile (self) &&
+			  (shown || self->waiting != 0);
+
+	if (wanted == self->holding)
+		return;
+	self->holding = wanted;
+	if (wanted)
+		g_application_hold (G_APPLICATION (self));
+	else
+		g_application_release (G_APPLICATION (self));
+}
+
+/* The menu of the icon: the profiles, of which the active one is marked, or
+ * the way to sign in; then the window and the way out. */
+static void
+update_menu (GaApplication *self)
+{
+	GaProfileStore *store = ga_session_get_store (self->session);
+	GPtrArray *profiles = ga_profile_store_get_profiles (store);
+	const GaProfile *active = ga_profile_store_get_active (store);
+	g_autoptr(GArray) entries = g_array_new (FALSE, TRUE, sizeof (GaMenuEntry));
+	g_autoptr(GPtrArray) strings = g_ptr_array_new_with_free_func (g_free);
+	GaMenuEntry entry;
+
+	if (self->item == NULL)
+		return;
+
+	for (guint i = 0; i < profiles->len; i++) {
+		const GaProfile *profile = profiles->pdata[i];
+		const char *name = profile->name != NULL ? profile->name :
+				   profile->github_login != NULL ? profile->github_login : profile->id;
+		char *action = g_strconcat ("profile:", profile->id, NULL);
+		char *label = profile->github_login != NULL && !g_str_equal (name, profile->github_login) ?
+				      /* Translators: an entry of the top-bar menu: a person's name, then their GitHub login. */
+				      g_strdup_printf (_("%s (%s)"), name, profile->github_login) :
+				      g_strdup (name);
+
+		g_ptr_array_add (strings, action);
+		g_ptr_array_add (strings, label);
+		entry = (GaMenuEntry) {
+			action, label, TRUE,
+			active != NULL && g_str_equal (active->id, profile->id) ? GA_MENU_MARK_ON : GA_MENU_MARK_OFF,
+		};
+		g_array_append_val (entries, entry);
+	}
+	if (profiles->len == 0) {
+		entry = (GaMenuEntry) { "sign-in", _("Sign In…"), TRUE, GA_MENU_MARK_NONE };
+		g_array_append_val (entries, entry);
+	}
+	entry = (GaMenuEntry) { NULL, NULL, TRUE, GA_MENU_MARK_NONE };
+	g_array_append_val (entries, entry);
+	entry = (GaMenuEntry) { "open", _("Open Git Accounts"), TRUE, GA_MENU_MARK_NONE };
+	g_array_append_val (entries, entry);
+	entry = (GaMenuEntry) { "quit", _("Quit"), TRUE, GA_MENU_MARK_NONE };
+	g_array_append_val (entries, entry);
+
+	ga_dbus_menu_set_entries (ga_status_item_get_menu (self->item), (const GaMenuEntry *) entries->data,
+				  entries->len);
+}
+
+/* From the icon: the bar gave what lets the window come to the front. */
+static void
+show_window_from_bar (GaApplication *self)
+{
+	g_autofree char *token = ga_status_item_take_token (self->item);
+
+	show_window (self, token);
+}
+
+static void
+menu_activated_cb (GaDbusMenu *menu,
+		   const char *action,
+		   GaApplication *self)
+{
+	if (g_str_equal (action, "quit"))
+		g_application_quit (G_APPLICATION (self));
+	else if (g_str_equal (action, "open") || g_str_equal (action, "sign-in"))
+		show_window_from_bar (self);
+	/* A profile: with one profile there is nothing to switch to. */
+}
+
+static void
+stop_waiting (GaApplication *self)
+{
+	if (self->waiting != 0) {
+		g_source_remove (self->waiting);
+		self->waiting = 0;
+	}
+}
+
+static void
+registered_cb (GaStatusItem *item,
+	       GParamSpec *pspec,
+	       GaApplication *self)
+{
+	if (ga_status_item_get_registered (item)) {
+		self->was_registered = TRUE;
+		stop_waiting (self);
+	}
+	update_hold (self);
+}
+
+static gboolean
+waited_cb (gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	/* Nothing shows icons here: without one the app is not to stay. */
+	self->waiting = 0;
+	update_hold (self);
+	return G_SOURCE_REMOVE;
+}
+
+static void
+status_icon_changed_cb (GSettings *settings,
+			const char *key,
+			GaApplication *self)
+{
+	if (self->item != NULL)
+		ga_status_item_set_enabled (self->item, g_settings_get_boolean (settings, key));
+	update_hold (self);
+}
+
+static void
+session_changed_cb (GaSession *session,
+		    GaApplication *self)
+{
+	update_menu (self);
+	update_hold (self);
+}
+
+static void
+about_cb (GSimpleAction *action,
+	  GVariant *parameter,
+	  gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	adw_show_about_dialog (GTK_WIDGET (self->window),
+			       "application-name", _("Git Accounts"),
+			       "application-icon", APP_ID,
+			       "version", VERSION,
+			       "developer-name", "Tare",
+			       "copyright", "© 2026 Miguel Mariz",
+			       "license-type", GTK_LICENSE_MIT_X11,
+			       "website", "https://github.com/tare-OS/tare-git-accounts",
+			       "issue-url", "https://github.com/tare-OS/tare-git-accounts/issues",
+			       NULL);
+}
+
+static void
+quit_cb (GSimpleAction *action,
+	 GVariant *parameter,
+	 gpointer user_data)
+{
+	g_application_quit (G_APPLICATION (user_data));
+}
+
+/* The little that libadwaita has no class for. The colours are the
+ * system's, so light, dark and the accent are followed. */
+static void
+load_style (void)
+{
+	static const char css[] =
+		".ga-card { padding: 16px; }"
+		".ga-code { font-family: monospace; font-size: 2.2em; font-weight: 800; letter-spacing: 0.06em; }"
+		".ga-notice { background-color: alpha(@warning_color, 0.12); }"
+		".ga-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.85em; font-weight: 700; }"
+		".ga-pill.success { color: @success_color; background-color: alpha(@success_color, 0.15); }"
+		".ga-pill.warning { color: @warning_color; background-color: alpha(@warning_color, 0.15); }"
+		".ga-pill.neutral { background-color: alpha(currentColor, 0.1); }";
+	g_autoptr(GtkCssProvider) provider = gtk_css_provider_new ();
+	GdkDisplay *display = gdk_display_get_default ();
+
+	if (display == NULL)
+		return;
+	gtk_css_provider_load_from_string (provider, css);
+	gtk_style_context_add_provider_for_display (display, GTK_STYLE_PROVIDER (provider),
+						    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+}
+
+static const GActionEntry actions[] = {
+	{ "about", about_cb },
+	{ "quit", quit_cb },
+};
+
+static void
+ga_application_startup (GApplication *application)
+{
+	GaApplication *self = GA_APPLICATION (application);
+	g_autoptr(GaGh) gh = ga_gh_new ();
+	g_autoptr(GaProfileStore) store = ga_profile_store_new (NULL);
+	const char *const quit_accels[] = { "<Control>q", NULL };
+	GDBusConnection *connection;
+
+	G_APPLICATION_CLASS (ga_application_parent_class)->startup (application);
+
+	g_set_application_name (_("Git Accounts"));
+	load_style ();
+	gtk_window_set_default_icon_name (APP_ID);
+	self->settings = g_settings_new (APP_ID);
+	self->session = ga_session_new (GA_GITHUB (gh), store);
+	g_action_map_add_action_entries (G_ACTION_MAP (self), actions, G_N_ELEMENTS (actions), self);
+	gtk_application_set_accels_for_action (GTK_APPLICATION (self), "app.quit", quit_accels);
+	g_signal_connect (self->session, "changed", G_CALLBACK (session_changed_cb), self);
+	g_signal_connect (self->settings, "changed::status-icon", G_CALLBACK (status_icon_changed_cb), self);
+
+	/* The icon is on the connection that has the app's name. */
+	connection = g_application_get_dbus_connection (application);
+	if (connection != NULL) {
+		self->item = ga_status_item_new (connection, APP_ID, APP_ID "-symbolic", ICONDIR, _("Git Accounts"));
+		g_signal_connect (ga_status_item_get_menu (self->item), "activated",
+				  G_CALLBACK (menu_activated_cb), self);
+		g_signal_connect_swapped (self->item, "activate", G_CALLBACK (show_window_from_bar), self);
+		g_signal_connect (self->item, "notify::registered", G_CALLBACK (registered_cb), self);
+		update_menu (self);
+		ga_status_item_set_enabled (self->item, g_settings_get_boolean (self->settings, "status-icon"));
+	}
+}
+
+static void
+ga_application_activate (GApplication *application)
+{
+	show_window (GA_APPLICATION (application), NULL);
+}
+
+static int
+ga_application_command_line (GApplication *application,
+			     GApplicationCommandLine *command_line)
+{
+	GaApplication *self = GA_APPLICATION (application);
+	GVariantDict *options = g_application_command_line_get_options_dict (command_line);
+
+	if (!g_variant_dict_contains (options, "background")) {
+		show_window (self, NULL);
+		return 0;
+	}
+
+	/* The start at login. An app that is running already has nothing to do;
+	 * one that has no icon to show, or nobody to show it for, ends here,
+	 * since nothing holds it. It has run neither git nor gh. */
+	if (g_application_command_line_get_is_remote (command_line))
+		return 0;
+	if (self->item == NULL || !g_settings_get_boolean (self->settings, "status-icon") || !has_profile (self))
+		return 0;
+	if (!ga_status_item_get_registered (self->item) && self->waiting == 0)
+		self->waiting = g_timeout_add_seconds (WATCHER_WAIT_SECONDS, waited_cb, self);
+	update_hold (self);
+	/* No gh at login: the menu comes from the profiles file, and the
+	 * window asks gh when it opens. */
+	return 0;
+}
+
+static void
+ga_application_shutdown (GApplication *application)
+{
+	GaApplication *self = GA_APPLICATION (application);
+
+	stop_waiting (self);
+	if (self->item != NULL) {
+		g_signal_handlers_disconnect_by_data (ga_status_item_get_menu (self->item), self);
+		g_signal_handlers_disconnect_by_data (self->item, self);
+	}
+	g_clear_object (&self->item);
+	g_signal_handlers_disconnect_by_data (self->session, self);
+	g_signal_handlers_disconnect_by_data (self->settings, self);
+	/* Ends a sign-in that is waiting for GitHub. */
+	g_clear_object (&self->session);
+	g_clear_object (&self->settings);
+	G_APPLICATION_CLASS (ga_application_parent_class)->shutdown (application);
+}
+
+static void
+ga_application_class_init (GaApplicationClass *klass)
+{
+	GApplicationClass *application_class = G_APPLICATION_CLASS (klass);
+
+	application_class->startup = ga_application_startup;
+	application_class->activate = ga_application_activate;
+	application_class->command_line = ga_application_command_line;
+	application_class->shutdown = ga_application_shutdown;
+}
+
+static void
+ga_application_init (GaApplication *self)
+{
+	const GOptionEntry options[] = {
+		{ "background", 0, 0, G_OPTION_ARG_NONE, NULL,
+		  N_("Start without a window, for the icon in the top bar"), NULL },
+		{ NULL }
+	};
+
+	g_application_add_main_option_entries (G_APPLICATION (self), options);
+}
+
+GaApplication *
+ga_application_new (void)
+{
+	return g_object_new (GA_TYPE_APPLICATION,
+			     "application-id", APP_ID,
+			     "flags", G_APPLICATION_HANDLES_COMMAND_LINE,
+			     NULL);
+}

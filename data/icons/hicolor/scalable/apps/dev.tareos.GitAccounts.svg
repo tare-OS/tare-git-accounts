@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3584e4"/>
+      <stop offset="1" stop-color="#1a5fb4"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="12" width="112" height="108" rx="24" fill="#134a8e"/>
+  <rect x="8" y="8" width="112" height="108" rx="24" fill="url(#bg)"/>
+  <!-- A history with a branch: the trunk, and a branch that leaves it. -->
+  <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round">
+    <path d="M44 40v44"/>
+    <path d="M44 70c0-14 40-8 40-26"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="44" cy="34" r="12"/>
+    <circle cx="44" cy="90" r="12"/>
+    <circle cx="84" cy="38" r="12"/>
+  </g>
+  <g fill="#1a5fb4">
+    <circle cx="44" cy="34" r="5"/>
+    <circle cx="44" cy="90" r="5"/>
+  </g>
+  <!-- The branch's end is a person: an account. -->
+  <circle cx="84" cy="35.5" r="3.6" fill="#1a5fb4"/>
+  <path d="M77.5 44.5a6.5 5 0 0 1 13 0z" fill="#1a5fb4"/>
+</svg>

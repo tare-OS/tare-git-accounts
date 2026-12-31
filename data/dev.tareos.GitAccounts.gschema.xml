@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="tare-git-accounts">
+  <schema id="dev.tareos.GitAccounts" path="/dev/tareos/GitAccounts/">
+    <key name="status-icon" type="b">
+      <default>true</default>
+      <summary>Show an icon in the top bar</summary>
+      <description>With the icon, Git Accounts keeps running in the background when its window is closed, and starts when the person logs in. Without it, closing the window quits.</description>
+    </key>
+  </schema>
+</schemalist>
