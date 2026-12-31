@@ -127,8 +127,20 @@ deb: ## Build the Debian package of this tree into dist/
 # architecture. --reinstall is for a tree whose version is installed already,
 # which apt would otherwise leave as it is. A copy of the app that is running
 # keeps the old code until it quits.
+#
+# apt reads a package as the user _apt, who cannot look into a home, and says
+# so each time before it reads as root instead. So apt gets a copy that _apt
+# can read: in /tmp itself and not in TMPDIR, which can be in a home too. The
+# copy is deleted when apt ends, however it ends.
 install: deb ## Build the Debian package and install it with apt, as root
-	$(SUDO) apt-get install --reinstall "./dist/tare-git-accounts_$$(dpkg-parsechangelog -l build-aux/debian/changelog -S Version)_$$(dpkg --print-architecture).deb"
+	@set -e; \
+	package="dist/tare-git-accounts_$$(dpkg-parsechangelog -l build-aux/debian/changelog -S Version)_$$(dpkg --print-architecture).deb"; \
+	copy=$$(mktemp /tmp/tare-git-accounts-XXXXXX.deb); \
+	trap 'rm -f -- "$$copy"' EXIT INT TERM; \
+	cp -- "$$package" "$$copy"; \
+	chmod 644 -- "$$copy"; \
+	echo "$(SUDO) apt-get install --reinstall $$package (as $$copy)"; \
+	$(SUDO) apt-get install --reinstall "$$copy"
 
 # A purge, since the file that starts the app at login is in /etc, where a
 # plain remove would leave it. The profiles and the settings are in the home of
