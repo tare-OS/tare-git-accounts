@@ -225,7 +225,7 @@ ga_diagnostics_page_new (GaSession *session)
 	GtkWidget *page = adw_preferences_page_new ();
 	GtkWidget *tools = adw_preferences_group_new ();
 	GtkWidget *account = adw_preferences_group_new ();
-	GtkWidget *again = gtk_button_new_with_mnemonic (_("_Check Again"));
+	GtkWidget *again = gtk_button_new_from_icon_name ("view-refresh-symbolic");
 
 	g_return_val_if_fail (GA_IS_SESSION (session), NULL);
 
@@ -233,6 +233,7 @@ ga_diagnostics_page_new (GaSession *session)
 	self->session = g_object_ref (session);
 
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (tools), _("Tools"));
+	gtk_widget_set_tooltip_text (again, _("Check Again"));
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (again), "win.refresh");
 	gtk_widget_add_css_class (again, "flat");
 	gtk_widget_set_valign (again, GTK_ALIGN_CENTER);
