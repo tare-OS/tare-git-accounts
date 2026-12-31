@@ -241,6 +241,7 @@ build_list (GaWindow *self)
 
 	gtk_list_box_set_selection_mode (list, GTK_SELECTION_SINGLE);
 	gtk_widget_add_css_class (GTK_WIDGET (list), "navigation-sidebar");
+	gtk_widget_add_css_class (GTK_WIDGET (list), "ga-pages");
 	g_signal_connect (list, "row-selected", G_CALLBACK (row_selected_cb), self);
 	g_signal_connect_swapped (list, "row-activated", G_CALLBACK (row_activated_cb), self);
 	return list;

@@ -106,6 +106,11 @@ update_account (GaProfilesPage *self)
 	gboolean expired = account != NULL && set_up && !account->valid;
 
 	ga_avatars_show (self->avatar, account != NULL ? account->login : NULL);
+	/* The ring is for the account whose commits these are, and for no other. */
+	if (account != NULL && set_up && !expired)
+		gtk_widget_add_css_class (GTK_WIDGET (self->avatar), "ga-current");
+	else
+		gtk_widget_remove_css_class (GTK_WIDGET (self->avatar), "ga-current");
 	if (account == NULL) {
 		gtk_label_set_label (self->name_label, _("No account is signed in"));
 		gtk_label_set_label (self->detail_label,

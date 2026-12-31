@@ -230,13 +230,20 @@ quit_cb (GSimpleAction *action,
 }
 
 /* The little that libadwaita has no class for. The colours are the
- * system's, so light, dark and the accent are followed. */
+ * system's, so light, dark and the accent are followed. The accent is in
+ * three places and no more: around the picture of the account in use, on
+ * the code of a sign-in, and beside the page that is open. */
 static void
 load_style (void)
 {
 	static const char css[] =
 		".ga-card { padding: 16px; }"
-		".ga-code { font-family: monospace; font-size: 2.2em; font-weight: 800; letter-spacing: 0.06em; }"
+		".ga-code { font-family: monospace; font-size: 2.2em; font-weight: 800; letter-spacing: 0.06em;"
+		" color: @accent_color; }"
+		".ga-current > avatar { outline: 2px solid @accent_color; outline-offset: 2px; }"
+		".ga-pages row:selected { background-image: linear-gradient(@accent_color, @accent_color);"
+		" background-repeat: no-repeat; background-size: 3px 50%; background-position: left center; }"
+		".ga-pages row:selected:dir(rtl) { background-position: right center; }"
 		".ga-notice { background-color: alpha(@warning_color, 0.12); }"
 		".ga-pill { padding: 3px 10px; border-radius: 999px; font-size: 0.85em; font-weight: 700; }"
 		".ga-pill.success { color: @success_color; background-color: alpha(@success_color, 0.15); }"

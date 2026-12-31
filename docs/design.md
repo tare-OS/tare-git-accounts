@@ -92,7 +92,7 @@ The app is single-instance. It runs with or without a window: `--background` sta
 
 ## The window
 
-A sidebar and a page, in libadwaita's own widgets and colours, so light, dark and the accent are the system's. The look is Git Identity Manager's, cut down to what version 1 has. A narrow window shows the sidebar and the page in turn.
+A sidebar and a page, in libadwaita's own widgets and colours, so light, dark and the accent are the system's. Beyond libadwaita's own buttons the accent is in three places: a ring around the picture of the account in use, the code of a sign-in, and a short bar beside the sidebar's open page. The look is Git Identity Manager's, cut down to what version 1 has. A narrow window shows the sidebar and the page in turn.
 
 ```
  ┌ Git Accounts      ≡ ┬──────────────── Profiles ───────────────── – □ × ┐
