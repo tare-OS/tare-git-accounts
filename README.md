@@ -50,3 +50,5 @@ Tare builds its package from that archive, pinned by version and SHA-256 in Tare
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The icon in the top bar is the [Git logo](https://git-scm.com/community/logos) by Jason Long, in one colour, licensed under the [Creative Commons Attribution 3.0 Unported License](https://creativecommons.org/licenses/by/3.0/). Git and the Git logo are trademarks of Software Freedom Conservancy, held for the Git project. Git Accounts is not part of the Git project and is not endorsed by it.

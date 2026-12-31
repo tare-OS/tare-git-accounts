@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <!-- One colour, which the top bar and GTK replace with the text's. -->
-  <g fill="none" stroke="#222222" stroke-width="1.5" stroke-linecap="round">
-    <path d="M4.5 5v6"/>
-    <path d="M4.5 9.5c0-2.5 7-1.5 7-4.5"/>
-  </g>
-  <g fill="#222222">
-    <circle cx="4.5" cy="3.5" r="2"/>
-    <circle cx="4.5" cy="12.5" r="2"/>
-    <circle cx="11.5" cy="3.5" r="2"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 78 78">
+  <!--
+    Git Logo by Jason Long, licensed under the Creative Commons Attribution 3.0
+    Unported License: https://creativecommons.org/licenses/by/3.0/
+    From https://git-scm.com/community/logos, the one-colour logomark
+    (Git-Icon-Black.svg). Changed here: the size, and the colour, which the top
+    bar and GTK replace with the text's.
+    This comment stays inside the svg element: with it ahead of the element,
+    the top bar did not load the file.
+  -->
+  <path fill="#222222" transform="translate(10 10) rotate(-45 29 29)" d="M5,58c-2.76142,0 -5,-2.23858 -5,-5v-48c0,-2.76142 2.23858,-5 5,-5h33v12.54404c-2.06553,0.94801 -3.5,3.03446 -3.5,5.45596c0,0.73514 0.13221,1.43941 0.37415,2.09031l-15.28384,15.28384c-0.6509,-0.24194 -1.35517,-0.37415 -2.09031,-0.37415c-3.31371,0 -6,2.68629 -6,6c0,3.31371 2.68629,6 6,6c3.31371,0 6,-2.68629 6,-6c0,-0.73514 -0.13221,-1.43941 -0.37415,-2.09031l14.87415,-14.87415l0,11.50851c-2.06553,0.94801 -3.5,3.03446 -3.5,5.45596c0,3.31371 2.68629,6 6,6c3.31371,0 6,-2.68629 6,-6c0,-2.42149 -1.43447,-4.50795 -3.5,-5.45596l0,-12.08808c2.06553,-0.94801 3.5,-3.03446 3.5,-5.45596c0,-2.42149 -1.43447,-4.50795 -3.5,-5.45596l0,-12.54404h10c2.76142,0 5,2.23858 5,5v48c0,2.76142 -2.23858,5 -5,5z"/>
 </svg>

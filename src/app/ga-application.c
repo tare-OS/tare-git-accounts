@@ -198,17 +198,27 @@ about_cb (GSimpleAction *action,
 	  gpointer user_data)
 {
 	GaApplication *self = user_data;
+	AdwAboutDialog *about = g_object_new (ADW_TYPE_ABOUT_DIALOG,
+					      "application-name", _("Git Accounts"),
+					      "application-icon", APP_ID,
+					      "version", VERSION,
+					      "developer-name", "Tare",
+					      "copyright", "© 2026 Miguel Mariz",
+					      "license-type", GTK_LICENSE_MIT_X11,
+					      "website", "https://github.com/tare-OS/tare-git-accounts",
+					      "issue-url", "https://github.com/tare-OS/tare-git-accounts/issues",
+					      NULL);
 
-	adw_show_about_dialog (GTK_WIDGET (self->window),
-			       "application-name", _("Git Accounts"),
-			       "application-icon", APP_ID,
-			       "version", VERSION,
-			       "developer-name", "Tare",
-			       "copyright", "© 2026 Miguel Mariz",
-			       "license-type", GTK_LICENSE_MIT_X11,
-			       "website", "https://github.com/tare-OS/tare-git-accounts",
-			       "issue-url", "https://github.com/tare-OS/tare-git-accounts/issues",
-			       NULL);
+	/* The icon in the top bar is Git's logo: its licence asks that its
+	 * author is named, and its owners that nobody is led to think that
+	 * this is their app. */
+	adw_about_dialog_add_legal_section (about, _("Top-Bar Icon"), "Git Logo by Jason Long", GTK_LICENSE_CUSTOM,
+					    _("Licensed under the Creative Commons Attribution 3.0 Unported License: "
+					      "https://creativecommons.org/licenses/by/3.0/\n\n"
+					      "Shown in one colour. Git and the Git logo are trademarks of Software "
+					      "Freedom Conservancy, held for the Git project. Git Accounts is not part "
+					      "of the Git project and is not endorsed by it."));
+	adw_dialog_present (ADW_DIALOG (about), GTK_WIDGET (self->window));
 }
 
 static void

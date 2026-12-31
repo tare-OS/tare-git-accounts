@@ -10,6 +10,14 @@ Files: data/dev.tareos.GitAccounts.metainfo.xml.in
 Copyright: 2026 Miguel Mariz
 License: CC0-1.0
 
+Files: data/icons/hicolor/symbolic/apps/dev.tareos.GitAccounts-symbolic.svg
+Copyright: Jason Long
+License: CC-BY-3.0
+Comment:
+ The Git logo, from https://git-scm.com/community/logos, in one colour. Git
+ and the Git logo are trademarks of Software Freedom Conservancy, held for
+ the Git project.
+
 License: Expat
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal
@@ -36,3 +44,12 @@ License: CC0-1.0
  .
  On Debian systems, the complete text of the CC0 1.0 Universal license can be
  found in "/usr/share/common-licenses/CC0-1.0".
+
+License: CC-BY-3.0
+ Git Logo by Jason Long is licensed under the Creative Commons Attribution
+ 3.0 Unported License. You are free to share and to adapt the work, for any
+ purpose, as long as you give appropriate credit, give a link to the
+ license, and say whether changes were made.
+ .
+ The complete text of the license is at
+ https://creativecommons.org/licenses/by/3.0/legalcode

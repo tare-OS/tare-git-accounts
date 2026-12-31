@@ -172,7 +172,7 @@ gh says who is signed in; the file never does. When the app starts, or the windo
 
 ## The top-bar icon
 
-The app owns an `org.kde.StatusNotifierItem` object, registers it with `org.kde.StatusNotifierWatcher`, and gives a `com.canonical.dbusmenu` menu. The icon is named, `dev.tareos.GitAccounts-symbolic`, and installed in the icon theme, so the bar colours it.
+The app owns an `org.kde.StatusNotifierItem` object, registers it with `org.kde.StatusNotifierWatcher`, and gives a `com.canonical.dbusmenu` menu. The icon is named, `dev.tareos.GitAccounts-symbolic`, and is a symbolic icon, so the bar colours it. It is Git's logo, the one-colour logomark as git-scm.com gives it, by Jason Long under CC BY 3.0; About, the README and the package's copyright file name him and the licence, and say that the app is not the Git project's.
 
 ```
  ● Miguel Mariz (mordilloSan)      one entry for each profile; ● is the active one
@@ -251,6 +251,8 @@ Made by the owner on 2026-12-31: the application ID, `dev.tareos.GitAccounts`; t
 
 Made by the owner on 2026-12-31, after seeing the first window and three mock-ups: the window is a sidebar in GNOME's own look, with two sections on the Profiles page, and a Diagnostics page in version 1. The first release is 1.0.0, from the branch `dev/v1.0.0`.
 
+Made by the owner on 2026-12-31, on seeing the bar: the top-bar icon is Git's logo. The app's own icon, in the app grid, is as it was.
+
 Made while writing this, for the owner to overrule:
 
 - The Check job runs in a container of Debian testing and also builds the package.
@@ -276,6 +278,7 @@ Made while writing this, for the owner to overrule:
 - gh has one active account for the whole computer. In version 2 a folder's profile will set the name and email of a commit there, but a push is made by gh's active account, whichever folder it is from. Version 2 has to say so, or find a way round it.
 - gh's wording can change. The code is found by its shape and the address has a default, but a gh that prints no code at all ends in the 30-second message.
 - The app sees a watcher, not a top bar. A watcher that draws nothing gives an app that runs with no icon; the window still opens from the app grid.
+- Git's trademark policy, read on 2026-12-31, has no clause for the logo as another program's icon. It allows the marks to refer to Git, and forbids a use that is "likely to cause confusion as to the identity of the Git Project" or "indicates a greater degree of association between you and the Git Project than actually exists". The app says in About that it is not the project's; whether that is enough is Software Freedom Conservancy's to say, at trademark@sfconservancy.org.
 - A bar may show a passive item in a list of hidden ones, as Plasma's does, where Tare's shows nothing. The icon is gone from every bar when the app quits.
 - The picture is of whoever has the login on github.com. An account of GitHub Enterprise Managed Users has none there, and keeps its initial.
 
@@ -290,4 +293,5 @@ Made while writing this, for the owner to overrule:
 - Tare Topbar's tray is Ubuntu's AppIndicator extension. It reads `IconName`, `IconThemePath` and `Menu`, loads symbolic icons as symbolic, and has the interface files of the watcher, the item and `com.canonical.dbusmenu` alone. It calls `ProvideXdgActivationToken` before `Activate` and before a menu click. It stays on at the lock screen, so its watcher does not leave when the screen locks.
 - Tare Topbar hides an item whose `Status` is `Passive`, and reads the status again on `NewStatus`. It drops an item when the name that registered it leaves the bus, or when a call to it fails; an item that only left its path keeps its icon until something makes the bar call it.
 - The bar's lookup, run outside the shell with the shell's own `St.IconTheme`: a folder that has only `hicolor/symbolic/apps/NAME.svg` and no `index.theme` gives nothing; a folder that has `NAME.svg` itself gives the file, as symbolic.
+- The bar's loading of the icon, with the shell's own `load_symbolic` in white: the file loads and every opaque pixel comes out white. A first version of the file, with its comment ahead of the `svg` element, did not load ("Unrecognized image file format"), so the comment is inside the element.
 - Debian testing has git 2.53, gh 2.108.0, GTK 4.24, libadwaita 1.10, libsoup 3.8 and meson 1.12.
