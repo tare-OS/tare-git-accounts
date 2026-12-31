@@ -1,4 +1,4 @@
-.PHONY: help check test dev demo dev-install dist deb
+.PHONY: help check test dev demo dev-install dist deb install uninstall
 .DEFAULT_GOAL := help
 
 # Read here, before any include, so it names this file even when MAKEFILES loads others.
@@ -32,8 +32,12 @@ LS_FILES := git ls-files --cached --others --exclude-standard
 # writes over.
 DESKTOP_COPIES := $(or $(TMPDIR),/tmp)/tare-git-accounts-check
 
+# What make install and make uninstall become root with. SUDO= is for a shell
+# that is root already, as in a container.
+SUDO ?= sudo
+
 help: ## List the targets
-	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf " %-6s %s\n", $$1, $$2}' $(THIS_MAKEFILE)
+	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf " %-9s %s\n", $$1, $$2}' $(THIS_MAKEFILE)
 	@echo ' make demo MODE=login-fail ACCOUNT=octo: how the stand-in gh behaves (see tests/fake-gh.sh), and who it starts signed in as.'
 
 check: ## Lint the scripts, the metainfo, the desktop files and the settings schema
@@ -115,3 +119,25 @@ dist: ## Write the source archive, dist/tare-git-accounts-VERSION.tar.xz
 # Tare builds its own from the release's archive, with Tare's version added.
 deb: ## Build the Debian package of this tree into dist/
 	build-aux/deb.sh
+
+# On this computer as Tare has it: the package, which apt installs with what it
+# depends on, and whose triggers compile the schema and renew the caches. The
+# package is built again each time, so it is this tree's, and its name is the
+# one dpkg gives it: the version of the changelog and this computer's
+# architecture. --reinstall is for a tree whose version is installed already,
+# which apt would otherwise leave as it is. A copy of the app that is running
+# keeps the old code until it quits.
+install: deb ## Build the Debian package and install it with apt, as root
+	$(SUDO) apt-get install --reinstall "./dist/tare-git-accounts_$$(dpkg-parsechangelog -l build-aux/debian/changelog -S Version)_$$(dpkg --print-architecture).deb"
+
+# A purge, since the file that starts the app at login is in /etc, where a
+# plain remove would leave it. The profiles and the settings are in the home of
+# whoever used the app, and stay there. apt fails on a name it has never heard
+# of, so it is asked only for a package that dpkg has.
+uninstall: ## Remove the installed package with apt, as root
+	@if dpkg-query -W tare-git-accounts >/dev/null 2>&1; then \
+		echo '$(SUDO) apt-get purge tare-git-accounts'; \
+		$(SUDO) apt-get purge tare-git-accounts; \
+	else \
+		echo ' Git Accounts is not installed as a package.'; \
+	fi

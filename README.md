@@ -25,6 +25,8 @@ The app is written in C with GTK 4, libadwaita and libsoup, and builds with meso
 | `make test` | Builds everything and runs the tests. They need git and `dbus-daemon`, and no network. |
 | `make check` | Lints the scripts, the metainfo, the desktop files and the settings schema. |
 | `make deb` | Builds the Debian package of the tree as it is into `dist/`. |
+| `make install` | Builds that package and installs it with `sudo apt-get`, so the app is on this computer as Tare has it. A copy that is running keeps the old code until it quits. |
+| `make uninstall` | Purges the installed package with `sudo apt-get`, the file that starts the app at login included. Your profiles and settings stay in your home. |
 
 `make demo MODE=login-fail` makes the stand-in `gh` fail in a chosen way, and `make demo ACCOUNT=octo` starts with `gh` already signed in. [tests/fake-gh.sh](tests/fake-gh.sh) lists the modes.
 
