@@ -14,4 +14,5 @@ src/core/ga-gh-parse.c
 src/core/ga-git.c
 src/core/ga-identity.c
 src/core/ga-profile.c
+src/core/ga-repository.c
 src/core/ga-session.c

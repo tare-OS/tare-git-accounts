@@ -42,6 +42,7 @@
           <li>A full reset signs out every GitHub account, removes the profiles and takes your name and email out of git.</li>
           <li>You can choose between GitHub’s private address and your own email for your commits, also when yours is not public. Signing in now asks GitHub for permission to read your email addresses.</li>
           <li>The window opens tall enough for the Diagnostics page.</li>
+          <li>Git Accounts is available in European Portuguese.</li>
         </ul>
       </description>
     </release>

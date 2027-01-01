@@ -24,7 +24,7 @@ For version 1:
 - A profile for a folder or for an organization, the list of organizations and single sign-on. "Rules by folder and by organization" has what is known of them.
 - SSH keys, commit signing, hosts other than github.com, an Online Accounts provider, self-updating, administering organizations.
 - Tare's side: the pin in `packages/sources.conf`, a build script like `packages/store.sh`, the image and `install.sh`. That is a change in Tare, after the first release here.
-- Translations. The strings are marked for gettext; version 1 ships English alone.
+- Translations other than European Portuguese, which came with 1.1.0: a file `po/LANGUAGE.po`, and its line in `po/LINGUAS`. A Brazilian system gets the Portuguese one.
 
 ## It has failed if
 

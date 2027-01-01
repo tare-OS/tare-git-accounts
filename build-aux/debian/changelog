@@ -11,6 +11,7 @@ tare-git-accounts (1.1.0-1) unstable; urgency=medium
   * The choice of email has the account's own beside GitHub's noreply address,
     also when it is not public. The sign-in asks for the permission to read it.
   * The window opens tall enough for the Diagnostics page.
+  * A translation to European Portuguese.
 
  -- Miguel Mariz <mordilloSan@users.noreply.github.com>  Fri, 01 Jan 2027 12:00:00 +0000
 
