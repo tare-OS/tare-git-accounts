@@ -28,6 +28,10 @@ static const char one_profile[] = "[git-accounts]\nversion=1\nactive=personal\n\
 				  "[profile personal]\nname=Octo\nemail=octo@example.com\n"
 				  "github-login=octo\ngithub-id=1\n";
 
+#define LOGIN_ON "start-at-login=true\n"
+#define GIT_IDENTITY "[user]\n\tname = Octo\n\temail = octo@example.com\n"
+#define GIT_HELPER "[credential \"https://github.com\"]\n\thelper = !/usr/bin/gh auth git-credential\n"
+
 /* Where the display is, which the test's own bus takes out of the environment. */
 static const char *const display_names[] = { "WAYLAND_DISPLAY", "DISPLAY", "XDG_RUNTIME_DIR" };
 static char *display_values[G_N_ELEMENTS (display_names)];
@@ -42,16 +46,20 @@ typedef struct {
 	guint owned;		/* of the two names */
 	guint registrations;
 	guint notifications;
+	char *action;		/* what a click on the last one does */
 	GSubprocess *app;
 	gboolean ended;
 } Fixture;
 
-/* What a start is given, and whether the app is to stay. */
+/* What a start is given, whether the app is to stay, and what the notification
+ * it sends is to do on a click: NULL when it is to send none. */
 typedef struct {
 	const char *settings;	/* lines of the app's settings that are not the default */
 	const char *profiles;	/* the profiles file; NULL when there is none */
+	const char *git_config;	/* ~/.gitconfig; NULL when there is none */
+	gboolean no_git;
 	gboolean stays;
-	gboolean asks;
+	const char *notifies;
 } Start;
 
 static void
@@ -72,15 +80,18 @@ desktop_call (GDBusConnection *connection,
 		g_autoptr(GVariant) notification = g_variant_get_child_value (parameters, 2);
 		g_autoptr(GVariant) buttons =
 			g_variant_lookup_value (notification, "buttons", G_VARIANT_TYPE ("aa{sv}"));
-		g_autoptr(GVariant) button = NULL;
-		const char *button_action = NULL;
 
-		/* One button, which does what a click on the notification does. */
-		g_assert_nonnull (buttons);
-		g_assert_cmpuint (g_variant_n_children (buttons), ==, 1);
-		button = g_variant_get_child_value (buttons, 0);
-		g_assert_true (g_variant_lookup (button, "action", "&s", &button_action));
-		g_assert_cmpstr (button_action, ==, "app.set-up");
+		/* It opens the window by a button, or by itself. */
+		g_clear_pointer (&f->action, g_free);
+		if (buttons != NULL) {
+			g_autoptr(GVariant) button = NULL;
+
+			g_assert_cmpuint (g_variant_n_children (buttons), ==, 1);
+			button = g_variant_get_child_value (buttons, 0);
+			g_assert_true (g_variant_lookup (button, "action", "s", &f->action));
+		} else {
+			g_assert_true (g_variant_lookup (notification, "default-action", "s", &f->action));
+		}
 		f->notifications++;
 	}
 	g_dbus_method_invocation_return_value (invocation, NULL);
@@ -125,7 +136,7 @@ set_up (Fixture *f,
 	/* The bus first: the home has a PATH with no dbus-daemon in it. */
 	f->path = g_strdup (g_getenv ("PATH"));
 	f->bus = ga_test_bus_new ();
-	f->home = ga_test_home_new (FALSE, FALSE);
+	f->home = ga_test_home_new (TRUE, FALSE);
 	f->info = g_dbus_node_info_new_for_xml (desktop_xml, &error);
 	g_assert_no_error (error);
 	for (guint i = 0; i < 2; i++) {
@@ -159,6 +170,12 @@ has_ended (gpointer data)
 }
 
 static gboolean
+has_notified_or_ended (gpointer data)
+{
+	return ((Fixture *) data)->notifications > 0 || has_ended (data);
+}
+
+static gboolean
 has_registered_or_ended (gpointer data)
 {
 	return ((Fixture *) data)->registrations > 0 || has_ended (data);
@@ -182,6 +199,7 @@ tear_down (Fixture *f,
 	ga_test_home_free (f->home);
 	g_setenv ("PATH", f->path, TRUE);
 	g_free (f->path);
+	g_free (f->action);
 }
 
 static void
@@ -216,14 +234,30 @@ test_start (Fixture *f,
 	}
 	if (start->profiles != NULL)
 		write_config ("tare-git-accounts", "profiles.conf", start->profiles);
+	if (start->git_config != NULL) {
+		g_autofree char *path = g_build_filename (f->home->home, ".gitconfig", NULL);
+		g_autoptr(GError) error = NULL;
+
+		g_file_set_contents (path, start->git_config, -1, &error);
+		g_assert_no_error (error);
+	}
+	if (start->no_git) {
+		g_autofree char *git = g_build_filename (f->home->bin, "git", NULL);
+
+		g_assert_cmpint (g_unlink (git), ==, 0);
+	}
 
 	start_app (f);
 	if (start->stays) {
 		g_assert_true (ga_test_wait (has_registered_or_ended, f, 20000));
-		/* Long enough to end, for an app that nothing holds. */
+		if (start->notifies != NULL)
+			g_assert_true (ga_test_wait (has_notified_or_ended, f, 20000));
+		/* Long enough to end, for an app that nothing holds, and for git
+		 * to be looked at. */
 		g_assert_false (ga_test_wait (has_ended, f, 1000));
 		g_assert_cmpuint (f->registrations, ==, 1);
-		g_assert_cmpuint (f->notifications, ==, 0);
+		g_assert_cmpuint (f->notifications, ==, start->notifies != NULL ? 1 : 0);
+		g_assert_cmpstr (f->action, ==, start->notifies);
 		return;
 	}
 
@@ -234,7 +268,8 @@ test_start (Fixture *f,
 		g_assert_true (ga_test_wait (has_ended, f, 20000));
 		g_assert_true (g_subprocess_get_successful (f->app));
 		ga_test_bus_settle (f->bus);
-		g_assert_cmpuint (f->notifications, ==, start->asks ? 1 : 0);
+		g_assert_cmpuint (f->notifications, ==, start->notifies != NULL ? 1 : 0);
+		g_assert_cmpstr (f->action, ==, start->notifies);
 	}
 }
 
@@ -242,16 +277,38 @@ int
 main (int argc,
       char **argv)
 {
-	/* Nobody has said yes yet. */
-	static const Start by_default = { NULL, one_profile, FALSE, FALSE };
-	static const Start login_on = { "start-at-login=true\n", one_profile, TRUE, FALSE };
-	static const Start icon_off = { "status-icon=false\nstart-at-login=true\n", one_profile, FALSE, FALSE };
-	static const Start login_on_nobody = { "start-at-login=true\n", NULL, FALSE, TRUE };
-	static const Start nobody = { NULL, NULL, FALSE, TRUE };
-	static const Start nobody_all_off = { "status-icon=false\nstart-at-login=false\n", NULL, FALSE, TRUE };
-	static const Start question_off = { "setup-reminder=false\n", NULL, FALSE, FALSE };
-	/* Of a newer Git Accounts: somebody may well be set up. */
-	static const Start unusable = { NULL, "[git-accounts]\nversion=2\n", FALSE, FALSE };
+	static const Start starts[] = {
+		/* Nobody has said yes yet. */
+		{ .profiles = one_profile },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IDENTITY GIT_HELPER, .stays = TRUE },
+		{ .settings = LOGIN_ON "status-icon=false\n", .profiles = one_profile },
+		{ .notifies = "app.set-up" },
+		{ .settings = LOGIN_ON, .notifies = "app.set-up" },
+		{ .settings = "status-icon=false\nstart-at-login=false\n", .notifies = "app.set-up" },
+		{ .settings = "setup-reminder=false\n" },
+		/* Of a newer Git Accounts: somebody may well be set up. */
+		{ .profiles = "[git-accounts]\nversion=2\n" },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .no_git = TRUE, .stays = TRUE, .notifies = "app.diagnostics" },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_HELPER, .stays = TRUE, .notifies = "app.diagnostics" },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IDENTITY, .stays = TRUE, .notifies = "app.diagnostics" },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = "[user\n", .stays = TRUE, .notifies = "app.diagnostics" },
+		{ .settings = LOGIN_ON "check-git=false\n", .profiles = one_profile, .no_git = TRUE, .stays = TRUE },
+	};
+	static const char *const names[] = {
+		"default",
+		"login-on",
+		"icon-off",
+		"no-profile",
+		"no-profile/login-on",
+		"no-profile/others-off",
+		"no-profile/question-off",
+		"unusable-file",
+		"check/no-git",
+		"check/no-identity",
+		"check/no-helper",
+		"check/broken-config",
+		"check/off",
+	};
 	int status;
 
 	g_test_init (&argc, &argv, NULL);
@@ -262,16 +319,12 @@ main (int argc,
 	for (guint i = 0; i < G_N_ELEMENTS (display_names); i++)
 		display_values[i] = g_strdup (g_getenv (display_names[i]));
 
-#define ADD(path, start) g_test_add (path, Fixture, start, set_up, test_start, tear_down)
-	ADD ("/login-start/default", &by_default);
-	ADD ("/login-start/login-on", &login_on);
-	ADD ("/login-start/icon-off", &icon_off);
-	ADD ("/login-start/no-profile", &nobody);
-	ADD ("/login-start/no-profile/login-on", &login_on_nobody);
-	ADD ("/login-start/no-profile/others-off", &nobody_all_off);
-	ADD ("/login-start/no-profile/question-off", &question_off);
-	ADD ("/login-start/unusable-file", &unusable);
-#undef ADD
+	G_STATIC_ASSERT (G_N_ELEMENTS (starts) == G_N_ELEMENTS (names));
+	for (guint i = 0; i < G_N_ELEMENTS (starts); i++) {
+		g_autofree char *path = g_strconcat ("/login-start/", names[i], NULL);
+
+		g_test_add (path, Fixture, &starts[i], set_up, test_start, tear_down);
+	}
 	status = g_test_run ();
 	for (guint i = 0; i < G_N_ELEMENTS (display_names); i++)
 		g_free (display_values[i]);

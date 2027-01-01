@@ -2,6 +2,8 @@ tare-git-accounts (1.1.0-1) unstable; urgency=medium
 
   * The app starts at login only for whoever says yes: it asks once an account
     is set up, and Settings has a switch for it.
+  * When it starts at login, it looks at git and sends a notification if
+    something is wrong. Settings has a switch for it.
   * A new user is asked once, with a notification at login, whether to set up
     git and GitHub.
   * A full reset in Settings signs out every GitHub account, removes the

@@ -124,7 +124,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
 
 - **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
 - **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
-- **Settings**: the switches of the top-bar icon and of the start at login, and the full reset. About is in the main menu alone.
+- **Settings**: the switches of the top-bar icon, of the start at login and of the check of git then, and the full reset. About is in the main menu alone.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
 - git or gh missing takes the Profiles page, with which package to install and "Try Again".
@@ -185,7 +185,7 @@ The bin beside "Full Reset", on the Settings page, takes away all that the app a
 
 Unlike in Git Identity Manager, a sign-out that fails stops it short of steps 2 to 4: gh keeps a token that it could not revoke, as with no network. The other accounts are signed out all the same, the banner names the ones that are left and gives gh's reason, and their profiles stay, so that the reset can be asked again. When gh does not say who is signed in, nothing is taken away. When git fails, the file still goes, since its accounts have gone.
 
-Accounts of other hosts, the credential helper in git's configuration and the settings of the top-bar icon, of the start at login and of the question to a new user stay as they are.
+Accounts of other hosts, the credential helper in git's configuration and the settings of the top-bar icon, of the start at login, of the check of git and of the question to a new user stay as they are.
 
 ## Several profiles
 
@@ -257,9 +257,15 @@ The icon has two settings, each a GSettings key shown as a switch under "Backgro
 - **The question**: the window asks "Start at Login?" once, with "Not Now" and "Start at Login", when an account has a profile, which for a new user is right after the first sign-in. Closing the question is a no. It is not asked while the icon is off or nothing shows icons, nor when the key has a value of the person's own, which a no writes too, or a default of true from an override. 1.0.0 started at login without asking: whoever comes from it is asked at the next window, and until then the app does not start at login.
 - **No watcher on the bus**: the app runs as with the icon off. Neither switch can be changed, and the icon's says "Nothing on this computer shows status icons." The app watches the bus name, so the icon appears when a watcher does.
 - **A watcher that is late, or leaves**: started at login, the app waits 30 seconds for a watcher, since the shell's extensions can come after it, and quits if none came. Once it has shown its icon it stays when the watcher leaves, as when the shell restarts, and registers again when one is back.
-- **At login no gh is run**: the menu comes from the profiles file. gh and git are asked when the window opens.
+- **At login no gh is run**: the menu comes from the profiles file. gh is asked when the window opens, and git too, but for the check below.
 
 The menu's entries get new numbers each time the menu changes, so a click on a menu that the bar drew before the change is refused, not taken for another entry. A `_` in a name is sent as `__`, since the bar reads one as a mnemonic. `IconThemePath` names the app's own folder, `/usr/share/tare-git-accounts/icons`, which has the one icon file in it. The bar then looks in that folder alone, and with no icon theme there it finds only a file that lies in the folder itself; a folder laid out as a theme, as `share/icons` is, gave the bar's three-dot placeholder when the app ran from the tree.
+
+## The check of git at login
+
+An app that starts at login, and stays, looks at git once: whether it is installed, whether its global settings can be read and have a name and an email, and whether it uses gh for github.com. When all is in order it says nothing. Otherwise it sends one notification, "Git needs attention", with the first of these that does not hold, and a click opens Diagnostics. It is sent again at each login until it is put right.
+
+Its setting is the GSettings key `check-git`, true by default, shown as a switch under the one of the start at login. It is on by default since it is only for people who said yes to the start at login; while that is off, this switch cannot be changed. Whether GitHub still takes the sign-in is not looked at: that takes gh and the network, which may not be up yet.
 
 ## The question to a new user
 
@@ -362,7 +368,7 @@ No code is taken from Git Identity Manager, so its notice is not needed. If that
   - Several accounts, the same way, with a stand-in `gh` that has several and switches: a second account added; the same account signed in again, and an add left at the identity, each with gh back where it was; "Sign In Again" of an account that is not the active one; a switch, and git's name and email after it; a switch to a profile with no email; a switch whose second step fails half way, and git and gh back where they were; a switch asked before gh was read; a switch to an account GitHub no longer takes; a name changed in git, taken into the profile in use and into no other, and a name taken out of git, which empties none; gh switched from outside, nothing written, then finished, and then brought back; a switch made in full outside, found by its name and email; the account in use signed out with another left; a profile whose account gh no longer has.
   - A repository, with the real `git` in temporary folders: no repository; a name of the repository's own; no email; each kind of remote and none; a push address that is not the fetch one; an address with a name and a token in it, shown without them and with no word of who pushes.
   - The tray, on a private bus with a stand-in watcher: registered, the menu's layout, a click, a click on a menu that has changed, the watcher leaving and coming back, no watcher, the icon switched off and on.
-  - The start at login, with the app itself on a private bus and a stand-in watcher: it stays with the start at login on, and ends by default, with the icon off and with no profile. The question to a new user, on a stand-in for the desktop's notifications: sent with its button when there is no profile, whatever the two other settings say, and not again at the next login; not sent when it is off, when there is a profile, or when the file cannot be used. GTK needs a display, so without one, as in the Check job, this test is skipped.
+  - The start at login, with the app itself on a private bus and a stand-in watcher: it stays with the start at login on, and ends by default, with the icon off and with no profile. The question to a new user, on a stand-in for the desktop's notifications: sent with its button when there is no profile, whatever the two other settings say, and not again at the next login; not sent when it is off, when there is a profile, or when the file cannot be used. The check of git, with the real git: nothing said when all is in order or the check is off; a notification that opens Diagnostics with git missing, with no name and email, with no gh as the helper, and with settings git cannot read. GTK needs a display, so without one, as in the Check job, this test is skipped.
   - gh ending when the app does, with the test run once more as the app that ends.
 - The window itself has no automated test. The owner's list under Done is its test.
 
@@ -378,7 +384,7 @@ Made by the owner on 2026-12-31, on seeing the bar: the top-bar icon is Git's lo
 
 Made by the owner on 2026-12-31, once the first release was checked: several profiles with switching, as Git Identity Manager has them, and the repository check are in 1.0.0, which is not released before them. No rule by folder or by organization.
 
-Made by the owner on 2027-01-01: the start at login has a setting of its own. The icon and staying in the background stay one. A new user is asked once, at login, whether to set git and GitHub up, without a look at git. That question has no switch on the Settings page. The app starts at login only for a person who said yes: a new user who ignores the first question has nothing started, and one who sets an account up is asked in the window.
+Made by the owner on 2027-01-01: the start at login has a setting of its own. The icon and staying in the background stay one. A new user is asked once, at login, whether to set git and GitHub up, without a look at git. That question has no switch on the Settings page. The app starts at login only for a person who said yes: a new user who ignores the first question has nothing started, and one who sets an account up is asked in the window. An app that starts at login also looks at git, which has a switch.
 
 Made while writing the part of several profiles, for the owner to overrule:
 

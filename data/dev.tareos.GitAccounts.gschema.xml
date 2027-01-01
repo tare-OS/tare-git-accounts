@@ -11,6 +11,11 @@
       <summary>Start when the person logs in</summary>
       <description>Git Accounts starts in the background, with its icon in the top bar and no window. This has no effect without the icon, or while no account is set up. While nobody has set it, the window asks once an account is set up.</description>
     </key>
+    <key name="check-git" type="b">
+      <default>true</default>
+      <summary>Check git when starting at login</summary>
+      <description>Git Accounts sends a notification if git is not installed, has no name or email, or does not use GitHub CLI for github.com. This has no effect unless it starts at login.</description>
+    </key>
     <key name="setup-reminder" type="b">
       <default>true</default>
       <summary>Ask a new user whether to set up git and GitHub</summary>

@@ -7,6 +7,7 @@
 #include <glib/gi18n.h>
 
 #include "ga-gh.h"
+#include "ga-git.h"
 #include "ga-session.h"
 #include "ga-status-item.h"
 #include "ga-window.h"
@@ -17,6 +18,8 @@
 
 /* The notification that asks a new user whether to set git up. */
 #define QUESTION_ID "set-up"
+/* The one that says what the check of git at login found. */
+#define CHECK_ID "check-git"
 
 struct _GaApplication {
 	AdwApplication parent_instance;
@@ -28,6 +31,7 @@ struct _GaApplication {
 	GaStatusItem	*item;		/* the icon in the top bar; NULL without a session bus */
 	gboolean	 was_registered;	/* the icon has been in a bar since the app started */
 	guint		 waiting;	/* the timer of a start at login, while it waits */
+	GCancellable	*checking;	/* git is looked at, after a start at login */
 	gboolean	 holding;	/* the app keeps itself running without a window */
 	char		*menu_switch;	/* the profile a click in the menu asked for */
 };
@@ -44,8 +48,9 @@ show_window (GaApplication *self,
 		self->window = ga_window_new (GTK_APPLICATION (self), self->session, self->settings, self->item);
 		g_object_add_weak_pointer (G_OBJECT (self->window), (gpointer *) &self->window);
 		ga_session_refresh (self->session);
-		/* The window has the answer to the question. */
+		/* The window has what they are about. */
 		g_application_withdraw_notification (G_APPLICATION (self), QUESTION_ID);
+		g_application_withdraw_notification (G_APPLICATION (self), CHECK_ID);
 	}
 	if (token != NULL)
 		gtk_window_set_startup_id (GTK_WINDOW (self->window), token);
@@ -287,6 +292,18 @@ set_up_cb (GSimpleAction *action,
 	show_window (GA_APPLICATION (user_data), NULL);
 }
 
+/* A click on what the check of git found. */
+static void
+diagnostics_cb (GSimpleAction *action,
+		GVariant *parameter,
+		gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	show_window (self, NULL);
+	ga_window_show_diagnostics (self->window);
+}
+
 /* The little that libadwaita has no class for. The colours are the
  * system's, so light, dark and the accent are followed. The accent is in
  * three places and no more: around the picture of the account in use, on
@@ -323,6 +340,7 @@ static const GActionEntry actions[] = {
 	{ "about", about_cb },
 	{ "quit", quit_cb },
 	{ "set-up", set_up_cb },
+	{ "diagnostics", diagnostics_cb },
 };
 
 static void
@@ -387,6 +405,75 @@ ask_once (GaApplication *self)
 	g_settings_sync ();
 }
 
+/* The end of the check of git. What is in order is not said. */
+static void
+check_ended (GaApplication *self,
+	     const char *problem)
+{
+	g_autoptr(GNotification) notification = NULL;
+
+	g_clear_object (&self->checking);
+	if (problem == NULL) {
+		/* One of a login before can still be there. */
+		g_application_withdraw_notification (G_APPLICATION (self), CHECK_ID);
+		return;
+	}
+	notification = g_notification_new (_("Git needs attention"));
+	g_notification_set_body (notification, problem);
+	g_notification_set_default_action (notification, "app.diagnostics");
+	g_application_send_notification (G_APPLICATION (self), CHECK_ID, notification);
+}
+
+static void
+check_uses_gh_cb (GObject *source,
+		  GAsyncResult *result,
+		  gpointer user_data)
+{
+	g_autoptr(GError) error = NULL;
+	gboolean uses = FALSE;
+
+	ga_git_uses_gh_finish (result, &uses, &error);
+	/* Only the end of the app cancels: there is no app to tell then. */
+	if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		return;
+	check_ended (user_data, error != NULL ? error->message :
+				uses ? NULL :
+				       _("It does not use GitHub CLI for github.com, so a push may ask for a password."));
+}
+
+static void
+check_identity_cb (GObject *source,
+		   GAsyncResult *result,
+		   gpointer user_data)
+{
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GaIdentity) identity = ga_git_get_identity_finish (result, &error);
+	GaApplication *self;
+
+	if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		return;
+	self = user_data;
+	if (identity == NULL)
+		check_ended (self, error->message);
+	else if (identity->name == NULL || identity->email == NULL)
+		check_ended (self, identity->name != NULL ? _("It has no email for your commits.") :
+				   identity->email != NULL ? _("It has no name for your commits.") :
+							     _("It has no name and no email for your commits."));
+	else
+		ga_git_uses_gh_async (self->checking, check_uses_gh_cb, self);
+}
+
+/* Looks at git's settings, and at nothing that needs gh or the network, which
+ * may not be up yet. */
+static void
+check_git (GaApplication *self)
+{
+	if (self->checking != NULL || !g_settings_get_boolean (self->settings, "check-git"))
+		return;
+	self->checking = g_cancellable_new ();
+	ga_git_get_identity_async (self->checking, check_identity_cb, self);
+}
+
 static int
 ga_application_command_line (GApplication *application,
 			     GApplicationCommandLine *command_line)
@@ -414,6 +501,7 @@ ga_application_command_line (GApplication *application,
 	update_hold (self);
 	/* No gh at login: the menu comes from the profiles file, and the
 	 * window asks gh when it opens. */
+	check_git (self);
 	return 0;
 }
 
@@ -423,6 +511,8 @@ ga_application_shutdown (GApplication *application)
 	GaApplication *self = GA_APPLICATION (application);
 
 	stop_waiting (self);
+	g_cancellable_cancel (self->checking);
+	g_clear_object (&self->checking);
 	if (self->item != NULL) {
 		g_signal_handlers_disconnect_by_data (ga_status_item_get_menu (self->item), self);
 		g_signal_handlers_disconnect_by_data (self->item, self);

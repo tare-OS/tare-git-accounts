@@ -21,5 +21,6 @@ GaWindow	*ga_window_new	(GtkApplication	*application,
 				 GaSession	*session,
 				 GSettings	*settings,
 				 GaStatusItem	*item);
+void		 ga_window_show_diagnostics	(GaWindow	*self);
 
 G_END_DECLS

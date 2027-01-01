@@ -26,6 +26,7 @@ struct _GaWindow {
 	AdwNavigationSplitView	*split;
 	AdwNavigationPage	*content;
 	GtkListBox		*pages_list;
+	GtkListBoxRow		*diagnostics_row;
 	GtkStack		*stack;
 	AdwBanner		*banner;
 	AdwDialog		*dialog;	/* over the window while the session is in a sign-in */
@@ -490,8 +491,8 @@ build (GaWindow *self,
 
 	first = add_page (self, self->pages_list, "profiles", _("Profiles"), "system-users-symbolic",
 			  ga_profiles_page_new (self->session));
-	add_page (self, self->pages_list, "diagnostics", _("Diagnostics"), "checkbox-checked-symbolic",
-		  ga_diagnostics_page_new (self->session));
+	self->diagnostics_row = add_page (self, self->pages_list, "diagnostics", _("Diagnostics"),
+					  "checkbox-checked-symbolic", ga_diagnostics_page_new (self->session));
 	add_page (self, self->pages_list, "settings", _("Settings"), "preferences-system-symbolic",
 		  ga_settings_page_new (settings, item));
 	gtk_list_box_select_row (self->pages_list, first);
@@ -560,4 +561,13 @@ ga_window_new (GtkApplication *application,
 	g_signal_connect (self, "close-request", G_CALLBACK (close_request_cb), NULL);
 	update (self);
 	return self;
+}
+
+void
+ga_window_show_diagnostics (GaWindow *self)
+{
+	g_return_if_fail (GA_IS_WINDOW (self));
+
+	gtk_list_box_select_row (self->pages_list, self->diagnostics_row);
+	adw_navigation_split_view_set_show_content (self->split, TRUE);
 }
