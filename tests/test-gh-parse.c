@@ -293,6 +293,39 @@ test_accounts_several (void)
 	g_assert_true (ga_accounts_get_active (accounts) == first);
 }
 
+/* gh says "error" both of a token that GitHub refused and of a GitHub that it
+ * did not reach. Only the first is a sign-in that is over. */
+static void
+test_accounts_rejected (void)
+{
+	static const struct {
+		const char *state;
+		gboolean rejected;
+	} cases[] = {
+		{ "\"state\":\"error\",\"error\":\"non-200 OK status code: 401 Unauthorized body: \\\"{}\\\"\"", TRUE },
+		{ "\"state\":\"error\",\"error\":\"HTTP 401: Bad credentials (https://api.github.com/)\"", TRUE },
+		{ "\"state\":\"error\",\"error\":\"Post \\\"https://api.github.com/graphql\\\": dial tcp: lookup "
+		  "api.github.com: no such host\"", FALSE },
+		{ "\"state\":\"error\",\"error\":\"non-200 OK status code: 503 Service Unavailable body: \\\"401\\\"\"", FALSE },
+		{ "\"state\":\"timeout\"", FALSE },
+		{ "\"state\":\"error\"", FALSE },
+		{ "\"state\":\"success\"", FALSE },
+	};
+
+	for (gsize i = 0; i < G_N_ELEMENTS (cases); i++) {
+		g_autofree char *json = g_strdup_printf ("{\"hosts\":{\"github.com\":[{\"login\":\"octo\",%s}]}}",
+							 cases[i].state);
+		g_autoptr(GError) error = NULL;
+		g_autoptr(GPtrArray) accounts = ga_gh_parse_accounts (json, &error);
+		g_autoptr(GaAccount) copy = NULL;
+
+		g_assert_no_error (error);
+		g_assert_cmpuint (accounts->len, ==, 1);
+		copy = ga_account_copy (accounts->pdata[0]);
+		g_assert_cmpint (copy->rejected, ==, cases[i].rejected);
+	}
+}
+
 static void
 test_accounts_none (void)
 {
@@ -396,6 +429,7 @@ main (int argc,
 	g_test_add_func ("/parse/status/two", test_status_two);
 	g_test_add_func ("/parse/status/bad", test_status_bad);
 	g_test_add_func ("/parse/accounts/several", test_accounts_several);
+	g_test_add_func ("/parse/accounts/rejected", test_accounts_rejected);
 	g_test_add_func ("/parse/accounts/none", test_accounts_none);
 	g_test_add_func ("/parse/accounts/broken", test_accounts_broken);
 	g_test_add_func ("/parse/user", test_user);

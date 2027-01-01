@@ -32,6 +32,11 @@ static const char one_profile[] = "[git-accounts]\nversion=1\nactive=personal\n\
 #define GIT_IDENTITY "[user]\n\tname = Octo\n\temail = octo@example.com\n"
 #define GIT_HELPER "[credential \"https://github.com\"]\n\thelper = !/usr/bin/gh auth git-credential\n"
 
+#define GIT_IN_ORDER GIT_IDENTITY GIT_HELPER
+#define ACCOUNTS(login, state) "{\"hosts\":{\"github.com\":[{\"active\":true,\"login\":\"" login "\"," state "}]}}"
+#define REJECTED "\"state\":\"error\",\"error\":\"non-200 OK status code: 401 Unauthorized\""
+#define NOT_REACHED "\"state\":\"error\",\"error\":\"dial tcp: lookup api.github.com: no such host\""
+
 /* Where the display is, which the test's own bus takes out of the environment. */
 static const char *const display_names[] = { "WAYLAND_DISPLAY", "DISPLAY", "XDG_RUNTIME_DIR" };
 static char *display_values[G_N_ELEMENTS (display_names)];
@@ -58,6 +63,8 @@ typedef struct {
 	const char *profiles;	/* the profiles file; NULL when there is none */
 	const char *git_config;	/* ~/.gitconfig; NULL when there is none */
 	gboolean no_git;
+	const char *accounts;	/* what gh says of its accounts; NULL when there is no gh */
+	gboolean asks_gh;
 	gboolean stays;
 	const char *notifies;
 } Start;
@@ -131,12 +138,15 @@ static void
 set_up (Fixture *f,
 	gconstpointer data)
 {
+	const Start *start = data;
 	g_autoptr(GError) error = NULL;
 
 	/* The bus first: the home has a PATH with no dbus-daemon in it. */
 	f->path = g_strdup (g_getenv ("PATH"));
 	f->bus = ga_test_bus_new ();
-	f->home = ga_test_home_new (TRUE, FALSE);
+	f->home = ga_test_home_new (TRUE, start->accounts != NULL);
+	if (start->accounts != NULL)
+		ga_test_set_fake (f->home, "status.json", start->accounts);
 	f->info = g_dbus_node_info_new_for_xml (desktop_xml, &error);
 	g_assert_no_error (error);
 	for (guint i = 0; i < 2; i++) {
@@ -258,6 +268,11 @@ test_start (Fixture *f,
 		g_assert_cmpuint (f->registrations, ==, 1);
 		g_assert_cmpuint (f->notifications, ==, start->notifies != NULL ? 1 : 0);
 		g_assert_cmpstr (f->action, ==, start->notifies);
+		if (start->accounts != NULL) {
+			g_autofree char *calls = ga_test_get_fake (f->home, "calls");
+
+			g_assert_cmpstr (calls, ==, start->asks_gh ? "auth status --json hosts\n" : NULL);
+		}
 		return;
 	}
 
@@ -293,6 +308,12 @@ main (int argc,
 		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IDENTITY, .stays = TRUE, .notifies = "app.diagnostics" },
 		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = "[user\n", .stays = TRUE, .notifies = "app.diagnostics" },
 		{ .settings = LOGIN_ON "check-git=false\n", .profiles = one_profile, .no_git = TRUE, .stays = TRUE },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IN_ORDER, .accounts = ACCOUNTS ("octo", REJECTED), .asks_gh = TRUE, .stays = TRUE, .notifies = "app.profiles" },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IN_ORDER, .accounts = ACCOUNTS ("octo", "\"state\":\"success\""), .asks_gh = TRUE, .stays = TRUE },
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IN_ORDER, .accounts = ACCOUNTS ("octo", NOT_REACHED), .asks_gh = TRUE, .stays = TRUE },
+		/* An account of gh that is not set up here. */
+		{ .settings = LOGIN_ON, .profiles = one_profile, .git_config = GIT_IN_ORDER, .accounts = ACCOUNTS ("hubot", REJECTED), .asks_gh = TRUE, .stays = TRUE },
+		{ .settings = LOGIN_ON "check-sign-in=false\n", .profiles = one_profile, .git_config = GIT_IN_ORDER, .accounts = ACCOUNTS ("octo", REJECTED), .stays = TRUE },
 	};
 	static const char *const names[] = {
 		"default",
@@ -308,6 +329,11 @@ main (int argc,
 		"check/no-helper",
 		"check/broken-config",
 		"check/off",
+		"sign-in/rejected",
+		"sign-in/valid",
+		"sign-in/not-reached",
+		"sign-in/no-profile",
+		"sign-in/off",
 	};
 	int status;
 

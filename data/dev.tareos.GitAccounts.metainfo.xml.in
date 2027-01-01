@@ -38,6 +38,7 @@
         <ul>
           <li>Git Accounts starts at login only if you say yes. It asks once an account is set up, and Settings has a switch for it.</li>
           <li>When it starts at login, it checks git and notifies you if something needs attention. You can turn that off in Settings.</li>
+          <li>While it runs in the background, it notifies you if a GitHub sign-in expires. You can turn that off in Settings.</li>
           <li>If no account is set up, a notification at login asks once whether to set up git and GitHub.</li>
           <li>A full reset signs out every GitHub account, removes the profiles and takes your name and email out of git.</li>
           <li>You can choose between GitHub’s private address and your own email for your commits, also when yours is not public. Signing in now asks GitHub for permission to read your email addresses.</li>

@@ -11,6 +11,7 @@ typedef struct {
 	char	 *login;
 	gboolean  active;	/* the one that is used, of those signed in */
 	gboolean  valid;	/* GitHub still takes its token */
+	gboolean  rejected;	/* GitHub said that it does not: not valid can also be not reached */
 	char	**scopes;	/* what the token may do, such as "repo" */
 	char	 *token_source;	/* where the token is kept, in gh's own word */
 	gboolean  in_keyring;

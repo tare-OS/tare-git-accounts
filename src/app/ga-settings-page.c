@@ -13,6 +13,7 @@ struct _GaSettingsPage {
 	AdwActionRow	*icon_row;
 	GtkWidget	*login_row;
 	GtkWidget	*check_row;
+	GtkWidget	*sign_in_row;
 };
 
 G_DEFINE_FINAL_TYPE (GaSettingsPage, ga_settings_page, ADW_TYPE_BIN)
@@ -30,6 +31,8 @@ update (GaSettingsPage *self)
 	/* Without the icon the app would start and end at once. */
 	gtk_widget_set_sensitive (self->login_row,
 				  shown && adw_switch_row_get_active (ADW_SWITCH_ROW (self->icon_row)));
+	/* Without the icon the app is not there to warn. */
+	gtk_widget_set_sensitive (self->sign_in_row, gtk_widget_get_sensitive (self->login_row));
 	/* git is looked at by the start at login alone. */
 	gtk_widget_set_sensitive (self->check_row,
 				  gtk_widget_get_sensitive (self->login_row) &&
@@ -66,6 +69,7 @@ ga_settings_page_new (GSettings *settings,
 	GtkWidget *icon_row = adw_switch_row_new ();
 	GtkWidget *login_row = adw_switch_row_new ();
 	GtkWidget *check_row = adw_switch_row_new ();
+	GtkWidget *sign_in_row = adw_switch_row_new ();
 	GtkWidget *last = adw_preferences_group_new ();
 	GtkWidget *reset_row = adw_action_row_new ();
 	GtkWidget *reset_button = gtk_button_new_from_icon_name ("user-trash-symbolic");
@@ -78,6 +82,7 @@ ga_settings_page_new (GSettings *settings,
 	self->icon_row = ADW_ACTION_ROW (icon_row);
 	self->login_row = login_row;
 	self->check_row = check_row;
+	self->sign_in_row = sign_in_row;
 
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (background), _("Background"));
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (icon_row), _("_Show Icon in the Top Bar"));
@@ -100,6 +105,13 @@ ga_settings_page_new (GSettings *settings,
 	g_settings_bind (settings, "check-git", check_row, "active",
 			 G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_NO_SENSITIVITY);
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (background), check_row);
+
+	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (sign_in_row), _("Warn When a Sign-In _Expires"));
+	adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (sign_in_row), TRUE);
+	adw_action_row_set_subtitle (ADW_ACTION_ROW (sign_in_row), _("Checks with GitHub once an hour"));
+	g_settings_bind (settings, "check-sign-in", sign_in_row, "active",
+			 G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_NO_SENSITIVITY);
+	adw_preferences_group_add (ADW_PREFERENCES_GROUP (background), sign_in_row);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (background));
 
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (reset_row), _("Full Reset"));

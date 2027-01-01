@@ -20,11 +20,19 @@
 #define QUESTION_ID "set-up"
 /* The one that says what the check of git at login found. */
 #define CHECK_ID "check-git"
+/* The one that says which sign-ins GitHub no longer takes. */
+#define SIGN_IN_ID "sign-in-expired"
+
+/* How often GitHub is asked about the sign-ins, and how soon again when it
+ * did not answer, as at a login before the network is up. */
+#define SIGN_IN_CHECK_SECONDS (60 * 60)
+#define SIGN_IN_RETRY_SECONDS (5 * 60)
 
 struct _GaApplication {
 	AdwApplication parent_instance;
 
 	GSettings	*settings;
+	GaGithub	*github;
 	GaSession	*session;
 	GaWindow	*window;
 
@@ -32,6 +40,9 @@ struct _GaApplication {
 	gboolean	 was_registered;	/* the icon has been in a bar since the app started */
 	guint		 waiting;	/* the timer of a start at login, while it waits */
 	GCancellable	*checking;	/* git is looked at, after a start at login */
+	guint		 sign_in_timer;	/* until GitHub is asked about the sign-ins again */
+	GCancellable	*asking;	/* GitHub is being asked about them */
+	GHashTable	*expired;	/* the logins that were warned of: a set */
 	gboolean	 holding;	/* the app keeps itself running without a window */
 	char		*menu_switch;	/* the profile a click in the menu asked for */
 };
@@ -51,6 +62,7 @@ show_window (GaApplication *self,
 		/* The window has what they are about. */
 		g_application_withdraw_notification (G_APPLICATION (self), QUESTION_ID);
 		g_application_withdraw_notification (G_APPLICATION (self), CHECK_ID);
+		g_application_withdraw_notification (G_APPLICATION (self), SIGN_IN_ID);
 	}
 	if (token != NULL)
 		gtk_window_set_startup_id (GTK_WINDOW (self->window), token);
@@ -61,6 +73,117 @@ static gboolean
 has_profile (GaApplication *self)
 {
 	return ga_profile_store_get_profiles (ga_session_get_store (self->session))->len > 0;
+}
+
+static void
+stop_sign_in_check (GaApplication *self)
+{
+	g_clear_handle_id (&self->sign_in_timer, g_source_remove);
+	g_cancellable_cancel (self->asking);
+	g_clear_object (&self->asking);
+}
+
+/* Says which sign-ins of the profiles are over, once for each: again only
+ * when it was put right in between, or after the next login. FALSE when
+ * GitHub was not reached for one of them. */
+static gboolean
+warn_of_expired (GaApplication *self,
+		 GPtrArray *accounts)
+{
+	GaProfileStore *store = ga_session_get_store (self->session);
+	GHashTable *expired = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+	g_autoptr(GString) logins = g_string_new (NULL);
+	gboolean reached = TRUE;
+	gboolean news = FALSE;
+
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *account = accounts->pdata[i];
+		gboolean known = g_hash_table_contains (self->expired, account->login);
+
+		if (ga_profile_store_find_login (store, account->login) == NULL)
+			continue;
+		if (!account->valid && !account->rejected)
+			reached = FALSE;
+		/* What was so stays so until GitHub says otherwise. */
+		if (account->valid || (!account->rejected && !known))
+			continue;
+		g_hash_table_add (expired, g_strdup (account->login));
+		g_string_append_printf (logins, "%s%s", logins->len > 0 ? ", " : "", account->login);
+		if (!known)
+			news = TRUE;
+	}
+	g_hash_table_unref (self->expired);
+	self->expired = expired;
+
+	if (logins->len == 0) {
+		/* One of a login before can still be there. */
+		if (reached)
+			g_application_withdraw_notification (G_APPLICATION (self), SIGN_IN_ID);
+	} else if (news) {
+		g_autoptr(GNotification) notification = g_notification_new (_("GitHub sign-in expired"));
+		/* Translators: %s is the login of a GitHub account, or several with commas between them. */
+		g_autofree char *body = g_strdup_printf (_("GitHub no longer takes the sign-in of %s. Sign in again to push and pull."),
+							 logins->str);
+
+		g_notification_set_body (notification, body);
+		g_notification_set_default_action (notification, "app.profiles");
+		g_application_send_notification (G_APPLICATION (self), SIGN_IN_ID, notification);
+	}
+	return reached;
+}
+
+static void plan_sign_in_check (GaApplication *self, guint seconds);
+
+static void
+sign_ins_cb (GObject *source,
+	     GAsyncResult *result,
+	     gpointer user_data)
+{
+	g_autoptr(GPtrArray) accounts = NULL;
+	g_autoptr(GError) error = NULL;
+	gboolean answered = ga_github_get_accounts_finish (GA_GITHUB (source), result, &accounts, &error);
+	GaApplication *self;
+
+	/* The check was stopped, and the app may have ended. */
+	if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		return;
+	self = user_data;
+	g_clear_object (&self->asking);
+	/* A gh that fails is not a sign-in that is over: the window says it. */
+	answered = answered && warn_of_expired (self, accounts);
+	plan_sign_in_check (self, answered ? SIGN_IN_CHECK_SECONDS : SIGN_IN_RETRY_SECONDS);
+}
+
+static gboolean
+sign_in_timer_cb (gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	self->sign_in_timer = 0;
+	self->asking = g_cancellable_new ();
+	/* Not through the session: it only reads, and the window and the menu
+	 * are to go on as they are. */
+	ga_github_get_accounts_async (self->github, self->asking, sign_ins_cb, self);
+	return G_SOURCE_REMOVE;
+}
+
+/* Asks GitHub about the sign-ins in so many seconds, in place of what was
+ * planned, while the app keeps itself running. */
+static void
+plan_sign_in_check (GaApplication *self,
+		    guint seconds)
+{
+	stop_sign_in_check (self);
+	if (self->holding && g_settings_get_boolean (self->settings, "check-sign-in"))
+		self->sign_in_timer = g_timeout_add_seconds (seconds, sign_in_timer_cb, self);
+}
+
+static void
+check_sign_in_changed_cb (GSettings *settings,
+			  const char *key,
+			  GaApplication *self)
+{
+	plan_sign_in_check (self, SIGN_IN_CHECK_SECONDS);
 }
 
 /* The app stays without a window exactly while the icon is wanted, there is
@@ -78,6 +201,7 @@ update_hold (GaApplication *self)
 	if (wanted == self->holding)
 		return;
 	self->holding = wanted;
+	plan_sign_in_check (self, SIGN_IN_CHECK_SECONDS);
 	if (wanted)
 		g_application_hold (G_APPLICATION (self));
 	else
@@ -292,6 +416,18 @@ set_up_cb (GSimpleAction *action,
 	show_window (GA_APPLICATION (user_data), NULL);
 }
 
+/* A click on the word of a sign-in that is over: the page has "Sign In Again". */
+static void
+profiles_cb (GSimpleAction *action,
+	     GVariant *parameter,
+	     gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	show_window (self, NULL);
+	ga_window_show_profiles (self->window);
+}
+
 /* A click on what the check of git found. */
 static void
 diagnostics_cb (GSimpleAction *action,
@@ -340,6 +476,7 @@ static const GActionEntry actions[] = {
 	{ "about", about_cb },
 	{ "quit", quit_cb },
 	{ "set-up", set_up_cb },
+	{ "profiles", profiles_cb },
 	{ "diagnostics", diagnostics_cb },
 };
 
@@ -358,11 +495,13 @@ ga_application_startup (GApplication *application)
 	load_style ();
 	gtk_window_set_default_icon_name (APP_ID);
 	self->settings = g_settings_new (APP_ID);
-	self->session = ga_session_new (GA_GITHUB (gh), store);
+	self->github = GA_GITHUB (g_object_ref (gh));
+	self->session = ga_session_new (self->github, store);
 	g_action_map_add_action_entries (G_ACTION_MAP (self), actions, G_N_ELEMENTS (actions), self);
 	gtk_application_set_accels_for_action (GTK_APPLICATION (self), "app.quit", quit_accels);
 	g_signal_connect (self->session, "changed", G_CALLBACK (session_changed_cb), self);
 	g_signal_connect (self->settings, "changed::status-icon", G_CALLBACK (status_icon_changed_cb), self);
+	g_signal_connect (self->settings, "changed::check-sign-in", G_CALLBACK (check_sign_in_changed_cb), self);
 
 	/* The icon is on the connection that has the app's name. */
 	connection = g_application_get_dbus_connection (application);
@@ -499,9 +638,10 @@ ga_application_command_line (GApplication *application,
 	if (!ga_status_item_get_registered (self->item) && self->waiting == 0)
 		self->waiting = g_timeout_add_seconds (WATCHER_WAIT_SECONDS, waited_cb, self);
 	update_hold (self);
-	/* No gh at login: the menu comes from the profiles file, and the
-	 * window asks gh when it opens. */
+	/* The menu comes from the profiles file, and the window asks gh when
+	 * it opens. At login gh is run only to look at the sign-ins. */
 	check_git (self);
+	plan_sign_in_check (self, 0);
 	return 0;
 }
 
@@ -511,6 +651,7 @@ ga_application_shutdown (GApplication *application)
 	GaApplication *self = GA_APPLICATION (application);
 
 	stop_waiting (self);
+	stop_sign_in_check (self);
 	g_cancellable_cancel (self->checking);
 	g_clear_object (&self->checking);
 	if (self->item != NULL) {
@@ -522,7 +663,9 @@ ga_application_shutdown (GApplication *application)
 	g_signal_handlers_disconnect_by_data (self->settings, self);
 	/* Ends a sign-in that is waiting for GitHub. */
 	g_clear_object (&self->session);
+	g_clear_object (&self->github);
 	g_clear_object (&self->settings);
+	g_clear_pointer (&self->expired, g_hash_table_unref);
 	G_APPLICATION_CLASS (ga_application_parent_class)->shutdown (application);
 }
 
@@ -546,6 +689,7 @@ ga_application_init (GaApplication *self)
 		{ NULL }
 	};
 
+	self->expired = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	g_application_add_main_option_entries (G_APPLICATION (self), options);
 }
 

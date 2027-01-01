@@ -20,6 +20,7 @@ ga_account_copy (const GaAccount *account)
 	copy->login = g_strdup (account->login);
 	copy->active = account->active;
 	copy->valid = account->valid;
+	copy->rejected = account->rejected;
 	copy->scopes = g_strdupv (account->scopes);
 	copy->token_source = g_strdup (account->token_source);
 	copy->in_keyring = account->in_keyring;

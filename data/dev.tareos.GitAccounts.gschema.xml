@@ -16,6 +16,11 @@
       <summary>Check git when starting at login</summary>
       <description>Git Accounts sends a notification if git is not installed, has no name or email, or does not use GitHub CLI for github.com. This has no effect unless it starts at login.</description>
     </key>
+    <key name="check-sign-in" type="b">
+      <default>true</default>
+      <summary>Warn when a GitHub sign-in expires</summary>
+      <description>While Git Accounts runs in the background, it asks GitHub once an hour whether it still takes the sign-in of each profile, and sends a notification if not. This has no effect without the icon.</description>
+    </key>
     <key name="setup-reminder" type="b">
       <default>true</default>
       <summary>Ask a new user whether to set up git and GitHub</summary>

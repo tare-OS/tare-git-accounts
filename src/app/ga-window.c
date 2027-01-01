@@ -564,6 +564,15 @@ ga_window_new (GtkApplication *application,
 }
 
 void
+ga_window_show_profiles (GaWindow *self)
+{
+	g_return_if_fail (GA_IS_WINDOW (self));
+
+	gtk_list_box_select_row (self->pages_list, gtk_list_box_get_row_at_index (self->pages_list, 0));
+	adw_navigation_split_view_set_show_content (self->split, TRUE);
+}
+
+void
 ga_window_show_diagnostics (GaWindow *self)
 {
 	g_return_if_fail (GA_IS_WINDOW (self));
