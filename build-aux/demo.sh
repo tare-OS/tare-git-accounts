@@ -36,6 +36,10 @@ printf '%s' "$mode" >"$dir/fake/mode"
 # The "+" of the Profiles page has a second account to sign in, as the browser would have.
 printf 'hubot' >"$dir/fake/login-second"
 printf '{"login":"hubot","id":480938,"name":"Hubot","email":null}\n' >"$dir/fake/user-hubot.json"
+# Each has an email of its own that is not public, as most accounts do.
+for login in octo hubot; do
+	printf '[{"email":"%s@example.org","primary":true,"verified":true,"visibility":"private"}]\n' "$login" >"$dir/fake/emails-$login.json"
+done
 
 echo "demo: the stand-in gh behaves as '$mode', and the home is $dir/home"
 env -u GIT_CONFIG_GLOBAL -u GH_TOKEN -u GITHUB_TOKEN \

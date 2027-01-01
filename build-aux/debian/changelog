@@ -8,6 +8,8 @@ tare-git-accounts (1.1.0-1) unstable; urgency=medium
     git and GitHub.
   * A full reset in Settings signs out every GitHub account, removes the
     profiles and takes the name and email out of git.
+  * The choice of email has the account's own beside GitHub's noreply address,
+    also when it is not public. The sign-in asks for the permission to read it.
   * The window opens tall enough for the Diagnostics page.
 
  -- Miguel Mariz <mordilloSan@users.noreply.github.com>  Fri, 01 Jan 2027 12:00:00 +0000

@@ -21,7 +21,7 @@ G_DEFINE_AUTOPTR_CLEANUP_FUNC (GaIdentity, ga_identity_free)
 /* What a GitHub account offers for an identity. */
 typedef struct {
 	char	 *name;		/* the account's name, or its login when it has none */
-	char	**emails;	/* the noreply address first, then the public one if any */
+	char	**emails;	/* the noreply address, then the account's own and the public one, if any */
 } GaIdentityOffer;
 
 /* The address GitHub gives every account, which hides the real one:

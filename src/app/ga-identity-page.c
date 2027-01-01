@@ -138,6 +138,19 @@ add_choice (AdwPreferencesGroup *group,
 	return check;
 }
 
+/* What an email of the offer is, by its place in it. */
+static const char *
+about_email (const GaUser *user,
+	     const char *email,
+	     guint place)
+{
+	if (place == 0)
+		return _("From GitHub, and keeps your own address private");
+	if (user->email != NULL && g_ascii_strcasecmp (user->email, email) == 0)
+		return _("Your public email on GitHub");
+	return _("Your own email on GitHub, which anyone can then see in your commits");
+}
+
 static void
 build (GaIdentityPage *self)
 {
@@ -206,8 +219,8 @@ build (GaIdentityPage *self)
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (names), GTK_WIDGET (self->name_entry));
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (names));
 
-	/* The email: git's, then GitHub's private address, then the public
-	 * one, then any other. */
+	/* The email: git's, then GitHub's private address, then the account's
+	 * own, then the public one, then any other. */
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (emails), _("Email"));
 	if (self->kept_email != NULL) {
 		self->keep_email = add_choice (ADW_PREFERENCES_GROUP (emails), NULL, self->kept_email, keep_text,
@@ -221,9 +234,7 @@ build (GaIdentityPage *self)
 		if (self->kept_email != NULL && g_ascii_strcasecmp (self->kept_email, self->offer->emails[i]) == 0)
 			continue;
 		check = add_choice (ADW_PREFERENCES_GROUP (emails), first_email, self->offer->emails[i],
-				    i == 0 ? _("From GitHub, and keeps your own address private")
-					   : _("Your public email on GitHub"),
-				    self);
+				    about_email (user, self->offer->emails[i], i), self);
 		if (first_email == NULL)
 			first_email = check;
 		g_ptr_array_add (self->offer_checks, check);

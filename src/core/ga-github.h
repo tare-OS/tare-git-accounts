@@ -22,6 +22,7 @@ typedef struct {
 	char	*login;
 	char	*name;		/* NULL when the account has none */
 	char	*email;		/* the public one; NULL when there is none */
+	char	*primary_email;	/* the account's own, public or not; NULL when GitHub does not tell it */
 } GaUser;
 
 GaAccount	*ga_account_copy	(const GaAccount	*account);
@@ -163,7 +164,8 @@ char		*ga_github_get_version_finish	(GaGithub		*self,
 						 GError		       **error);
 
 /* The details of an account, from GitHub: it needs a network. A NULL login
- * is the active account. */
+ * is the active account, the only one whose primary email can be had, and
+ * only when its sign-in was given the permission to read it. */
 void		 ga_github_get_user_async	(GaGithub		*self,
 						 const char		*login,
 						 GCancellable		*cancellable,

@@ -252,6 +252,52 @@ ga_gh_switch_finish (GaGithub *github,
 	return run_gh_finish_succeeded (GA_GH (github), result, error);
 }
 
+/* The emails are an extra: a sign-in without the permission to read them, or
+ * any other failure, leaves the account's details without one. */
+static void
+user_emails_cb (GObject *source,
+		GAsyncResult *res,
+		gpointer user_data)
+{
+	g_autoptr(GTask) task = user_data;
+	GaRunResult *ran = run_gh_finish (GA_GH (source), res, NULL);
+	GaUser *user = g_task_get_task_data (task);
+
+	if (ran != NULL && ran->status == 0)
+		user->primary_email = ga_gh_parse_primary_email (ran->out);
+	ga_run_result_free (ran);
+	g_task_return_pointer (task, ga_user_copy (user), (GDestroyNotify) ga_user_free);
+}
+
+static void
+user_details_cb (GObject *source,
+		 GAsyncResult *res,
+		 gpointer user_data)
+{
+	g_autoptr(GTask) task = user_data;
+	GError *error = NULL;
+	GaRunResult *ran = run_gh_finish (GA_GH (source), res, &error);
+	GaUser *user = NULL;
+
+	if (ran != NULL && ran->status != 0)
+		set_failure (&error, ran);
+	else if (ran != NULL)
+		user = ga_gh_parse_user (ran->out, &error);
+	ga_run_result_free (ran);
+	if (user == NULL) {
+		g_task_return_error (task, error);
+		return;
+	}
+	/* GitHub tells the emails of the account that asks, and of no other. */
+	if (!GPOINTER_TO_INT (g_object_get_data (G_OBJECT (task), "is-active"))) {
+		g_task_return_pointer (task, user, (GDestroyNotify) ga_user_free);
+		return;
+	}
+	g_task_set_task_data (task, user, (GDestroyNotify) ga_user_free);
+	run_gh (GA_GH (source), g_task_get_cancellable (task), user_emails_cb, g_object_ref (task),
+		"api", "user/emails", NULL);
+}
+
 static void
 ga_gh_get_user_async (GaGithub *github,
 		      const char *login,
@@ -259,10 +305,13 @@ ga_gh_get_user_async (GaGithub *github,
 		      GAsyncReadyCallback callback,
 		      gpointer user_data)
 {
+	GTask *task = g_task_new (github, cancellable, callback, user_data);
 	g_autofree char *of_login = login != NULL ? g_strconcat ("users/", login, NULL) : NULL;
 
-	/* GitHub says the same of any account as of the one that asks. */
-	run_gh (GA_GH (github), cancellable, callback, user_data, "api", of_login != NULL ? of_login : "user", NULL);
+	g_object_set_data (G_OBJECT (task), "is-active", GINT_TO_POINTER (login == NULL));
+	/* Apart from the emails, GitHub says the same of any account as of the
+	 * one that asks. */
+	run_gh (GA_GH (github), cancellable, user_details_cb, task, "api", of_login != NULL ? of_login : "user", NULL);
 }
 
 static GaUser *
@@ -270,17 +319,8 @@ ga_gh_get_user_finish (GaGithub *github,
 		       GAsyncResult *result,
 		       GError **error)
 {
-	GaRunResult *ran = run_gh_finish (GA_GH (github), result, error);
-	GaUser *user = NULL;
-
-	if (ran == NULL)
-		return NULL;
-	if (ran->status != 0)
-		set_failure (error, ran);
-	else
-		user = ga_gh_parse_user (ran->out, error);
-	ga_run_result_free (ran);
-	return user;
+	g_return_val_if_fail (g_task_is_valid (result, github), NULL);
+	return g_task_propagate_pointer (G_TASK (result), error);
 }
 
 static void
@@ -525,8 +565,10 @@ ga_gh_sign_in_async (GaGithub *github,
 							"--web",
 							/* The window has its own button to copy the code. */
 							"--clipboard=false",
-							/* Without it GitHub refuses a push that changes a workflow. */
-							"--scopes", "workflow",
+							/* Without the first GitHub refuses a push that changes a
+							 * workflow, and without the second it does not tell the
+							 * account's own email, to offer beside the noreply one. */
+							"--scopes", "workflow,user:email",
 							NULL);
 	if (data->subprocess == NULL) {
 		g_task_return_error (task, error);

@@ -133,9 +133,11 @@ The picture of an account is asked of `https://github.com/LOGIN.png`, by the log
 
 ## Signing in
 
-The core runs `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --scopes workflow`, with no standard input and without colours. gh prints the code and the address on standard error and then waits for GitHub. The core finds the code by its shape, `XXXX-XXXX`, not by gh's wording.
+The core runs `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --scopes workflow,user:email`, with no standard input and without colours. gh prints the code and the address on standard error and then waits for GitHub. The core finds the code by its shape, `XXXX-XXXX`, not by gh's wording.
 
-`--scopes workflow` is not in the brief. At a terminal gh adds that scope when it sets git up itself; without a terminal it does not, and GitHub then refuses a push that changes a file in `.github/workflows`. Git Identity Manager asks for it too.
+The two scopes are not in the brief. The first is `workflow`. At a terminal gh adds that scope when it sets git up itself; without a terminal it does not, and GitHub then refuses a push that changes a file in `.github/workflows`. Git Identity Manager asks for it too.
+
+The second, `user:email`, lets the app read the account's email addresses, and change nothing. Without it GitHub tells only an email that the account made public, and most have none. Chosen by the owner on 2027-01-01, over having the user type the address. Its cost is one more line on GitHub's page of permissions.
 
 ```
  ┌───────────── Sign In to GitHub ───────── × ─┐
@@ -153,14 +155,16 @@ The core runs `gh auth login --hostname github.com --git-protocol https --web --
 - gh opens no browser without a terminal, so the app does, on the button: the code is seen and copied before the browser covers it.
 - No code within 30 seconds: the sign-in is stopped and the window says GitHub could not be reached. gh ends by itself when the code expires, after 15 minutes: the window says the sign-in ran out of time. Cancel stops gh, and so does closing the dialog or the window. Any other failure shows gh's own last line.
 - gh does not outlive the app: the kernel ends it when the app quits or is killed while gh waits (`PR_SET_PDEATHSIG`).
-- When gh ends well, the core runs `gh auth setup-git --hostname github.com`, then `gh api user`, and the window goes on to the identity. The profile is written when the identity is settled, with the name and email that git was left with.
+- When gh ends well, the core runs `gh auth setup-git --hostname github.com`, then `gh api user` and `gh api user/emails`, and the window goes on to the identity. The profile is written when the identity is settled, with the name and email that git was left with.
 
 ## The identity
 
-From `gh api user` come the name, the login, the number and the public email. The window offers:
+From `gh api user` come the name, the login, the number and the public email, and from `gh api user/emails` the primary one, when GitHub has verified it. The window offers:
 
 - **Name**: GitHub's name, or the login when the account has none.
-- **Email**: `ID+LOGIN@users.noreply.github.com`, selected. Then the public email, when there is one, and a field for another.
+- **Email**: `ID+LOGIN@users.noreply.github.com`, selected. Then the account's own email, its primary one, with a note that anyone can see it in the commits; the public email, when it is another; and a field for any other.
+
+The primary email is an extra: when it cannot be read, the window offers the rest and says nothing. That is so for an account signed in without `user:email`, by an earlier version or in a terminal, until `gh auth refresh -h github.com -s user:email` is run for it. GitHub can also be set to refuse a push that exposes a private email; the app does not read that setting.
 
 When git has neither a name nor an email, one button writes both with `git config --global`. When it has either, the window shows what git has beside what GitHub offers, with "Keep" selected, and replaces only what the user switches to "Replace". git is read and written only through `git config --global`, which follows `GIT_CONFIG_GLOBAL` and `~/.config/git/config`.
 
@@ -217,7 +221,7 @@ A profile whose sign-in GitHub no longer takes has "Sign In Again" where "Switch
 
 **An account with no profile.** "Use This Account" makes it gh's active account when it is not, and goes on as after a sign-in: `setup-git`, the account's details, the identity.
 
-**Changing the name and email.** Of the profile in use, as before: the dialog, then git and the profile. Of another, the dialog writes the profile alone, and git gets it at the next switch; it offers what the profile has, with "Keep what the profile has now" selected, beside GitHub's values. The details of an account that is not the active one come from `gh api users/LOGIN`, which has the same fields.
+**Changing the name and email.** Of the profile in use, as before: the dialog, then git and the profile. Of another, the dialog writes the profile alone, and git gets it at the next switch; it offers what the profile has, with "Keep what the profile has now" selected, beside GitHub's values. The details of an account that is not the active one come from `gh api users/LOGIN`, which has the same fields. Its primary email is not offered, since GitHub tells that of the active account alone.
 
 **Out of step.** A terminal can run `gh auth switch`, or sign an account in or out. gh's active account is then not the account of the profile in use, and may have no profile at all. The app changes nothing by itself. The card of the active account says "Commits use NAME <EMAIL>, which is not LOGIN's". When the account has a profile the card has "Use LOGIN's Name and Email", which finishes the switch; when it has none, "Use This Account". Diagnostics has the same sentence and button, in place of its line of the name and email, under "Git and GitHub CLI are not on the same account". No line says "Active" then, the menu has no ●, and each profile has "Switch": on the profile of gh's account it finishes the switch, and on the one in use it brings gh back.
 
@@ -361,7 +365,7 @@ No code is taken from Git Identity Manager, so its notice is not needed. If that
 
 - **`make check`**: shellcheck and shfmt on the scripts, `appstreamcli validate --no-net` on the metainfo, `desktop-file-validate`, the schema compiled strictly, and, on a release branch, the version of `meson.build` against the branch's.
 - **`make test`**: builds everything with warnings as errors and runs `meson test`.
-  - What gh prints: the code and address, among other lines and without them; the status, signed in and out, with one account and with several; the account's details, with and without a name or a public email.
+  - What gh prints: the code and address, among other lines and without them; the status, signed in and out, with one account and with several; the account's details, with and without a name or a public email; its primary email, and none that is not verified.
   - The identity: nothing set, one set, both set, kept and replaced.
   - The profiles file: written, read back, an unknown version, a broken file, several profiles, none in use, two of one account.
   - Whole flows, with a stand-in `gh` that is a script and the real `git`, in a temporary home: a sign-in to its end, no code, a failure, running out of time, cancelling, signing out, git missing, gh missing.
@@ -406,7 +410,7 @@ Made while writing this, for the owner to overrule:
 - The Check job runs in a container of Debian testing and also builds the package.
 - The start at login is a file of the package, and the app quits at once when it has nothing to show.
 - The app stays in the background, and starts at login, only when the file has a profile. A user who never signed in has no icon, and signing out removes the profile.
-- The sign-in asks for the `workflow` scope, which the brief's command does not.
+- The sign-in asks for the `workflow` and `user:email` scopes, which the brief's command does not.
 - An account that gh already has is taken only on a click, "Use This Account".
 - Signing out leaves the credential helper in git's configuration.
 - Started at login, the app waits 30 seconds for a watcher.

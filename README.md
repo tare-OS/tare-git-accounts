@@ -6,7 +6,7 @@ After signing in from the window:
 
 - `gh auth status` shows the account.
 - `git push` over HTTPS works without a prompt, because git asks `gh` for the credential.
-- `git config --global user.name` and `user.email` are set. The app offers GitHub's noreply address first and never replaces a name or email without asking.
+- `git config --global user.name` and `user.email` are set. The app offers GitHub's noreply address first, then your own email on GitHub, and never replaces a name or email without asking.
 
 You can sign in more than one account, such as a personal and a work one. Each has a profile: its name and email. One profile is in use at a time, for the whole computer, and "Switch" puts another in use: `gh` changes to its account, and git gets its name and email. Nothing is set by folder or by organization.
 

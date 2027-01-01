@@ -75,6 +75,7 @@ ga_user_copy (const GaUser *user)
 	copy->login = g_strdup (user->login);
 	copy->name = g_strdup (user->name);
 	copy->email = g_strdup (user->email);
+	copy->primary_email = g_strdup (user->primary_email);
 	return copy;
 }
 
@@ -86,6 +87,7 @@ ga_user_free (GaUser *user)
 	g_free (user->login);
 	g_free (user->name);
 	g_free (user->email);
+	g_free (user->primary_email);
 	g_free (user);
 }
 

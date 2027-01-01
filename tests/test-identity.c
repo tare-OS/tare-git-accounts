@@ -35,6 +35,29 @@ test_offer (void)
 	offer = ga_identity_offer (&user);
 	g_assert_cmpuint (g_strv_length (offer->emails), ==, 1);
 	ga_identity_offer_free (offer);
+
+	/* The account's own email, which is not public. */
+	user.email = NULL;
+	user.primary_email = "octo@private.example";
+	offer = ga_identity_offer (&user);
+	g_assert_cmpuint (g_strv_length (offer->emails), ==, 2);
+	g_assert_cmpstr (offer->emails[0], ==, "583231+octo@users.noreply.github.com");
+	g_assert_cmpstr (offer->emails[1], ==, "octo@private.example");
+	ga_identity_offer_free (offer);
+
+	/* Another one is public. */
+	user.email = "octo@example.org";
+	offer = ga_identity_offer (&user);
+	g_assert_cmpuint (g_strv_length (offer->emails), ==, 3);
+	g_assert_cmpstr (offer->emails[1], ==, "octo@private.example");
+	g_assert_cmpstr (offer->emails[2], ==, "octo@example.org");
+	ga_identity_offer_free (offer);
+
+	/* One that is both is offered once. */
+	user.email = "Octo@Private.example";
+	offer = ga_identity_offer (&user);
+	g_assert_cmpuint (g_strv_length (offer->emails), ==, 2);
+	ga_identity_offer_free (offer);
 }
 
 static void

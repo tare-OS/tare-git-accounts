@@ -40,6 +40,13 @@ ga_identity_noreply (gint64 id,
 	return g_strdup_printf ("%" G_GINT64_FORMAT "+%s@users.noreply.github.com", id, login);
 }
 
+static gboolean
+same_email (const char *a,
+	    const char *b)
+{
+	return a != NULL && b != NULL && g_ascii_strcasecmp (a, b) == 0;
+}
+
 GaIdentityOffer *
 ga_identity_offer (const GaUser *user)
 {
@@ -49,7 +56,9 @@ ga_identity_offer (const GaUser *user)
 
 	offer->name = g_strdup (user->name != NULL ? user->name : user->login);
 	g_strv_builder_add (emails, noreply);
-	if (user->email != NULL && g_ascii_strcasecmp (user->email, noreply) != 0)
+	if (user->primary_email != NULL && !same_email (user->primary_email, noreply))
+		g_strv_builder_add (emails, user->primary_email);
+	if (user->email != NULL && !same_email (user->email, noreply) && !same_email (user->email, user->primary_email))
 		g_strv_builder_add (emails, user->email);
 	offer->emails = g_strv_builder_end (emails);
 	return offer;

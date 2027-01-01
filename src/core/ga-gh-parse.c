@@ -266,6 +266,30 @@ ga_gh_parse_user (const char *json,
 }
 
 char *
+ga_gh_parse_primary_email (const char *json)
+{
+	g_autoptr(JsonParser) parser = json_parser_new ();
+	JsonNode *root;
+	JsonArray *entries;
+
+	if (json == NULL || !json_parser_load_from_data (parser, json, -1, NULL) ||
+	    (root = json_parser_get_root (parser)) == NULL || !JSON_NODE_HOLDS_ARRAY (root))
+		return NULL;
+	entries = json_node_get_array (root);
+	for (guint i = 0; i < json_array_get_length (entries); i++) {
+		JsonNode *element = json_array_get_element (entries, i);
+		JsonObject *entry;
+
+		if (!JSON_NODE_HOLDS_OBJECT (element))
+			continue;
+		entry = json_node_get_object (element);
+		if (is_true (entry, "primary") && is_true (entry, "verified"))
+			return g_strdup (get_text (entry, "email"));
+	}
+	return NULL;
+}
+
+char *
 ga_gh_avatar_uri (const char *login)
 {
 	gsize length;

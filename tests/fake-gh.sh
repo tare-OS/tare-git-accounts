@@ -15,6 +15,9 @@
 #   status.json  what "auth status" prints, in place of what "account" gives
 #   user.json    what "api user" prints, in place of the Octocat
 #   user-LOGIN.json  the same for one account, also for "api users/LOGIN"
+#   emails.json  what "api user/emails" prints; absent for a sign-in without
+#                the permission to read them
+#   emails-LOGIN.json  the same for one account
 PATH=/usr/bin:/bin
 dir=${GA_FAKE_DIR:?}
 git=${GA_REAL_GIT:-git}
@@ -174,6 +177,17 @@ case "$1 $2" in
 		exit 1
 	fi
 	user_of "$account"
+	;;
+'api user/emails')
+	if [ -n "$account" ] && [ -r "$dir/emails-$account.json" ]; then
+		cat "$dir/emails-$account.json"
+	elif [ -n "$account" ] && [ -r "$dir/emails.json" ]; then
+		cat "$dir/emails.json"
+	else
+		echo 'gh: Not Found (HTTP 404)' >&2
+		echo 'gh: This API operation needs the "user:email" scope. To request it, run:  gh auth refresh -h github.com -s user:email' >&2
+		exit 1
+	fi
 	;;
 'api users/'*)
 	if [ -z "$account" ]; then
