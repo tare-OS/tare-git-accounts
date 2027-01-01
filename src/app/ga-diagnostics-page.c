@@ -577,8 +577,15 @@ ga_diagnostics_page_new (GaSession *session)
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (account));
 
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (repository), _("Repository"));
-	self->choose_button = gtk_button_new_with_mnemonic (_("Check a _Repository…"));
+	self->choose_button = gtk_button_new_from_icon_name ("folder-symbolic");
+	gtk_widget_add_css_class (self->choose_button, "flat");
+	gtk_widget_add_css_class (self->choose_button, "ga-header-icon");
 	gtk_widget_set_valign (self->choose_button, GTK_ALIGN_CENTER);
+	/* As far in from the edge as the "+" of the Profiles page. */
+	gtk_widget_set_margin_end (self->choose_button, 15);
+	gtk_widget_set_tooltip_text (self->choose_button, _("Check a Repository"));
+	gtk_accessible_update_property (GTK_ACCESSIBLE (self->choose_button), GTK_ACCESSIBLE_PROPERTY_LABEL,
+					_("Check a Repository"), -1);
 	g_signal_connect_swapped (self->choose_button, "clicked", G_CALLBACK (choose_cb), self);
 	adw_preferences_group_set_header_suffix (ADW_PREFERENCES_GROUP (repository), self->choose_button);
 	add_line (&self->folder_line, repository, NULL, NULL);

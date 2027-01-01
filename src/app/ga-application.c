@@ -282,8 +282,8 @@ load_style (void)
 {
 	static const char css[] =
 		".ga-card { padding: 16px; }"
-		".ga-add { min-width: 0; min-height: 0; padding: 6px; margin: -6px; }"
-		".ga-add image { -gtk-icon-size: 12px; }"
+		".ga-header-icon { min-width: 0; min-height: 0; padding: 6px; margin: -6px; }"
+		".ga-header-icon image { -gtk-icon-size: 12px; }"
 		".ga-code { font-family: monospace; font-size: 2.2em; font-weight: 800; letter-spacing: 0.06em;"
 		" color: @accent_color; }"
 		".ga-current > avatar { outline: 2px solid @accent_color; outline-offset: 2px; }"

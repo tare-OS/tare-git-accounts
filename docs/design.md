@@ -123,7 +123,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
 ```
 
 - **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
-- **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, "Check a Repository…" and what it found.
+- **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
 - **Settings**: the switch of the top-bar icon, and About.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
@@ -276,7 +276,7 @@ The file holds what git and gh cannot: which name and email go with which accoun
 
 ## Checking a repository
 
-Diagnostics has "Check a Repository…", which opens the folder chooser. For the folder that was chosen the core asks git, and gh nothing:
+Diagnostics has a folder button beside "Repository", "Check a Repository", which opens the folder chooser. For the folder that was chosen the core asks git, and gh nothing:
 
 - `git -C FOLDER rev-parse --git-dir`: whether the folder is in a repository, one with no working tree too.
 - `git -C FOLDER config --show-scope --show-origin --get user.name`, and the same for `user.email`: what git would use there, and the file it is from.

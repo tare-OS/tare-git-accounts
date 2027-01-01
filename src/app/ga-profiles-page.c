@@ -609,7 +609,7 @@ build_main (GaProfilesPage *self)
 	self->list_bin = ADW_BIN (adw_bin_new ());
 	gtk_widget_add_css_class (GTK_WIDGET (self->list_bin), "card");
 	gtk_widget_set_overflow (GTK_WIDGET (self->list_bin), GTK_OVERFLOW_HIDDEN);
-	self->add_button = action_button ("", "win.sign-in", NULL, "ga-add");
+	self->add_button = action_button ("", "win.sign-in", NULL, "ga-header-icon");
 	gtk_button_set_icon_name (GTK_BUTTON (self->add_button), "list-add-symbolic");
 	gtk_widget_add_css_class (self->add_button, "flat");
 	/* In from the edge, near the ⋮ of each line. */
