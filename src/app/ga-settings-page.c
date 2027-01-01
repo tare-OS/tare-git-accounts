@@ -54,12 +54,10 @@ ga_settings_page_new (GSettings *settings,
 	GaSettingsPage *self;
 	GtkWidget *page = adw_preferences_page_new ();
 	GtkWidget *bar = adw_preferences_group_new ();
-	GtkWidget *more = adw_preferences_group_new ();
 	GtkWidget *icon_row = adw_switch_row_new ();
-	GtkWidget *about_row = adw_action_row_new ();
 	GtkWidget *last = adw_preferences_group_new ();
 	GtkWidget *reset_row = adw_action_row_new ();
-	GtkWidget *reset_button = gtk_button_new_with_mnemonic (_("_Reset…"));
+	GtkWidget *reset_button = gtk_button_new_from_icon_name ("user-trash-symbolic");
 
 	g_return_val_if_fail (G_IS_SETTINGS (settings), NULL);
 	g_return_val_if_fail (item == NULL || GA_IS_STATUS_ITEM (item), NULL);
@@ -77,26 +75,18 @@ ga_settings_page_new (GSettings *settings,
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (bar), icon_row);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (bar));
 
-
-
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (reset_row), _("Full Reset"));
 	adw_action_row_set_subtitle (ADW_ACTION_ROW (reset_row),
 				     _("Signs out every account, removes all profiles and resets git"));
-	gtk_widget_add_css_class (reset_button, "destructive-action");
+	gtk_widget_add_css_class (reset_button, "flat");
+	gtk_widget_set_tooltip_text (reset_button, _("Reset…"));
+	gtk_accessible_update_property (GTK_ACCESSIBLE (reset_button), GTK_ACCESSIBLE_PROPERTY_LABEL, _("Reset…"), -1);
 	gtk_widget_set_valign (reset_button, GTK_ALIGN_CENTER);
 	/* The window asks first, and says when it can be done. */
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (reset_button), "win.reset");
 	adw_action_row_add_suffix (ADW_ACTION_ROW (reset_row), reset_button);
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (last), reset_row);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (last));
-
-	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (about_row), _("_About Git Accounts"));
-	adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (about_row), TRUE);
-	adw_action_row_add_suffix (ADW_ACTION_ROW (about_row), gtk_image_new_from_icon_name ("go-next-symbolic"));
-	gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (about_row), TRUE);
-	gtk_actionable_set_action_name (GTK_ACTIONABLE (about_row), "app.about");
-	adw_preferences_group_add (ADW_PREFERENCES_GROUP (more), about_row);
-	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (more));
 
 	adw_bin_set_child (ADW_BIN (self), page);
 	if (item != NULL)

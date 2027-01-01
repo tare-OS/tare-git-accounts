@@ -124,7 +124,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
 
 - **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
 - **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
-- **Settings**: the switch of the top-bar icon, About, and the full reset.
+- **Settings**: the switch of the top-bar icon, and the full reset. About is in the main menu alone.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
 - git or gh missing takes the Profiles page, with which package to install and "Try Again".
@@ -176,7 +176,7 @@ When the account was the active one, gh makes another of its accounts the active
 
 ## Full reset
 
-"Reset…", on the Settings page, takes away all that the app and its sign-ins left. Chosen by the owner on 2027-01-01, as Git Identity Manager has it. It names the accounts and asks first, with "Cancel" as the default, then:
+The bin beside "Full Reset", on the Settings page, takes away all that the app and its sign-ins left. Chosen by the owner on 2027-01-01, as Git Identity Manager has it. It names the accounts and asks first, with "Cancel" as the default, then:
 
 1. Reads gh again, and runs `gh auth logout --hostname github.com --user LOGIN` for every account it has, also one that was signed in at a terminal and has no profile. gh revokes the token and takes it out of the keyring: the app does not touch the keyring itself. The active account is the last, so gh never goes on with another.
 2. Takes `user.name` and `user.email` out of git's global settings, whoever set them. Leaving them was the other way, and a little less to build; commits would go on with the old name after a "full" reset.
