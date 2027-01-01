@@ -7,6 +7,7 @@
 #   account      the login that is signed in and active; absent when nobody is
 #   others       the other logins that are signed in, one a line
 #   invalid      the logins whose sign-in GitHub no longer takes, one a line
+#   stuck        the logins that "auth logout" fails for, one a line
 #   login-as     who the next "auth login" signs in; octo when absent
 #   login-second who an "auth login" signs in when somebody is signed in
 #                already and there is no login-as: the demo's second account
@@ -211,6 +212,10 @@ case "$1 $2" in
 		exit 1
 	fi
 	[ -z "$wanted" ] && wanted=$account
+	if [ -r "$dir/stuck" ] && grep -qxF -- "$wanted" "$dir/stuck"; then
+		echo "failed to log out of github.com account $wanted: token could not be revoked" >&2
+		exit 1
+	fi
 	if [ "$wanted" = "$account" ]; then
 		rm -f "$dir/account"
 		# As gh does: another account that is signed in becomes the active one.

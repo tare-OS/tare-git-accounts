@@ -124,7 +124,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
 
 - **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
 - **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
-- **Settings**: the switch of the top-bar icon, and About.
+- **Settings**: the switch of the top-bar icon, About, and the full reset.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
 - git or gh missing takes the Profiles page, with which package to install and "Try Again".
@@ -173,6 +173,19 @@ The Profiles page shows the accounts, from `gh auth status --json hosts`, which 
 "Sign Out", of any account, asks first, then runs `gh auth logout --hostname github.com --user LOGIN`, which also revokes the token, and removes the profile from the file. The credential helper stays in git's configuration: gh may have other accounts, and a later sign-in needs it again.
 
 When the account was the active one, gh makes another of its accounts the active one. A switch or a read asked while gh signs out waits for it. If that account has a profile, the app finishes as a switch to it, and the question says so before: "Signing out makes another account the active one, with its name and email." It says so when the account is the one in use and another account with a profile is left; gh chooses which account it goes on with, and the app does not know it before. If it has none, or no account is left, the name and email stay in git as they were. gh cannot be put back after a sign-out, so when the switch fails it is said, and the card is out of step.
+
+## Full reset
+
+"Reset…", on the Settings page, takes away all that the app and its sign-ins left. Chosen by the owner on 2027-01-01, as Git Identity Manager has it. It names the accounts and asks first, with "Cancel" as the default, then:
+
+1. Reads gh again, and runs `gh auth logout --hostname github.com --user LOGIN` for every account it has, also one that was signed in at a terminal and has no profile. gh revokes the token and takes it out of the keyring: the app does not touch the keyring itself. The active account is the last, so gh never goes on with another.
+2. Takes `user.name` and `user.email` out of git's global settings, whoever set them. Leaving them was the other way, and a little less to build; commits would go on with the old name after a "full" reset.
+3. Deletes the profiles file, also one that cannot be used, which nothing else writes over.
+4. Deletes the pictures that were kept, and shows the Profiles page, with the sign-in.
+
+Unlike in Git Identity Manager, a sign-out that fails stops it short of steps 2 to 4: gh keeps a token that it could not revoke, as with no network. The other accounts are signed out all the same, the banner names the ones that are left and gives gh's reason, and their profiles stay, so that the reset can be asked again. When gh does not say who is signed in, nothing is taken away. When git fails, the file still goes, since its accounts have gone.
+
+Accounts of other hosts, the credential helper in git's configuration and the setting of the top-bar icon stay as they are.
 
 ## Several profiles
 

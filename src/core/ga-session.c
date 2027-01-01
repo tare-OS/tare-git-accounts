@@ -41,6 +41,10 @@ struct _GaSession {
 	GaIdentity	*before;	/* what git had when the switch began */
 	char		*before_login;	/* whom gh used, when the switch moved it */
 
+	GPtrArray	*leaving;	/* the logins a reset has still to sign out */
+	GString		*stuck;		/* the ones it could not, for the person */
+	char		*stuck_reason;	/* why, for the first of them */
+
 	GCancellable	*operation;	/* what the person started */
 	GCancellable	*refreshing;
 	gboolean	 refresh_failed;
@@ -1082,6 +1086,141 @@ ga_session_sign_out (GaSession *self,
 	ga_github_sign_out_async (self->github, wanted, operation, sign_out_cb, call_new (self, operation));
 }
 
+/* The reset: every account of gh, one after the other, then git's name and
+ * email, then the file. */
+
+/* The reset is over, well or not. Takes the error. */
+static void
+reset_end (GaSession *self,
+	   GError *error)
+{
+	if (error != NULL)
+		set_error (self, error, FALSE);
+	g_clear_pointer (&self->leaving, g_ptr_array_unref);
+	if (self->stuck != NULL)
+		g_string_free (g_steal_pointer (&self->stuck), TRUE);
+	g_clear_pointer (&self->stuck_reason, g_free);
+	/* A switch asked for meanwhile was to a profile that was leaving. */
+	g_clear_pointer (&self->pending_switch, g_free);
+	stop (&self->operation);
+	read_again (self);
+}
+
+static void
+reset_git_cb (GObject *source,
+	      GAsyncResult *res,
+	      gpointer user_data)
+{
+	g_autoptr(GaSession) self = call_end (user_data);
+	GError *error = NULL;
+
+	ga_git_put_identity_finish (res, &error);
+	if (self == NULL) {
+		g_clear_error (&error);
+		return;
+	}
+	/* The accounts are gone, so their profiles go whatever git did. What
+	 * failed first is what is said. */
+	ga_profile_store_clear (self->store, error == NULL ? &error : NULL);
+	reset_end (self, error);
+}
+
+static void reset_next (GaSession *self);
+
+static void
+reset_sign_out_cb (GObject *source,
+		   GAsyncResult *res,
+		   gpointer user_data)
+{
+	g_autoptr(GaSession) self = call_end (user_data);
+	g_autoptr(GError) error = NULL;
+	gboolean gone = ga_github_sign_out_finish (GA_GITHUB (source), res, &error);
+
+	if (self == NULL)
+		return;
+	if (!gone) {
+		if (self->stuck == NULL)
+			self->stuck = g_string_new (NULL);
+		else
+			g_string_append (self->stuck, ", ");
+		g_string_append (self->stuck, g_ptr_array_index (self->leaving, 0));
+		if (self->stuck_reason == NULL)
+			self->stuck_reason = g_strdup (error->message);
+	}
+	g_ptr_array_remove_index (self->leaving, 0);
+	reset_next (self);
+}
+
+static void
+reset_next (GaSession *self)
+{
+	g_autoptr(GaIdentity) nobody = NULL;
+
+	if (self->leaving->len > 0) {
+		ga_github_sign_out_async (self->github, g_ptr_array_index (self->leaving, 0), self->operation,
+					  reset_sign_out_cb, call_new (self, self->operation));
+		return;
+	}
+	if (self->stuck != NULL) {
+		/* What git has can be the account's that stays. The read that
+		 * follows removes the profiles of the ones that left. */
+		reset_end (self,
+			   /* Translators: the first %s is one or more logins, the second what gh said. */
+			   g_error_new (GA_ERROR, GA_ERROR_FAILED,
+					_("The reset did not finish. Still signed in: %s. %s"),
+					self->stuck->str, self->stuck_reason));
+		return;
+	}
+	nobody = ga_identity_new (NULL, NULL);
+	ga_git_put_identity_async (nobody, self->operation, reset_git_cb, call_new (self, self->operation));
+}
+
+static void
+reset_accounts_cb (GObject *source,
+		   GAsyncResult *res,
+		   gpointer user_data)
+{
+	g_autoptr(GaSession) self = call_end (user_data);
+	g_autoptr(GPtrArray) accounts = NULL;
+	GError *error = NULL;
+	gboolean answered = ga_github_get_accounts_finish (GA_GITHUB (source), res, &accounts, &error);
+
+	if (self == NULL) {
+		g_clear_error (&error);
+		return;
+	}
+	if (!answered) {
+		reset_end (self, error);
+		return;
+	}
+	self->leaving = g_ptr_array_new_with_free_func (g_free);
+	/* The one gh uses is the last: gh then never goes on with another. */
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *account = g_ptr_array_index (accounts, i);
+
+		g_ptr_array_insert (self->leaving, account->active ? -1 : 0, g_strdup (account->login));
+	}
+	reset_next (self);
+}
+
+gboolean
+ga_session_reset (GaSession *self)
+{
+	GCancellable *operation;
+
+	g_return_val_if_fail (GA_IS_SESSION (self), FALSE);
+
+	if (self->state != GA_STATE_SIGNED_IN && self->state != GA_STATE_FOUND_ACCOUNT &&
+	    self->state != GA_STATE_SIGNED_OUT)
+		return FALSE;
+	operation = start_operation (self);
+	self->state = GA_STATE_LOADING;
+	changed (self);
+	/* Everyone gh has now: a terminal can have signed in one more. */
+	ga_github_get_accounts_async (self->github, operation, reset_accounts_cb, call_new (self, operation));
+	return TRUE;
+}
+
 /* The switch: gh's account, then git's name and email, then the file. What
  * was changed before a step failed is put back, so that gh is not left on
  * one account with git on another by the app's own doing. */
@@ -1462,6 +1601,10 @@ ga_session_finalize (GObject *object)
 	g_free (self->switching);
 	g_free (self->pending_switch);
 	g_free (self->before_login);
+	g_clear_pointer (&self->leaving, g_ptr_array_unref);
+	if (self->stuck != NULL)
+		g_string_free (self->stuck, TRUE);
+	g_free (self->stuck_reason);
 	ga_identity_free (self->before);
 	g_ptr_array_unref (self->accounts);
 	ga_account_free (self->account);

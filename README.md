@@ -12,7 +12,7 @@ You can sign in more than one account, such as a personal and a work one. Each h
 
 The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An icon in the top bar shows the profile in use and keeps the app in the background; its menu lists the profiles, and a click on one switches to it. A switch in Settings turns the icon off.
 
-The window has three pages: Profiles, with one line for each account and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order, and which can check a repository of your choice: whose name and email a commit there would have, and who a push would be made as; and Settings.
+The window has three pages: Profiles, with one line for each account and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order, and which can check a repository of your choice: whose name and email a commit there would have, and who a push would be made as; and Settings, with the switch of the icon and a full reset, which signs out every GitHub account, removes the profiles and takes the name and email out of git.
 
 It handles accounts on github.com only. The design is in [docs/design.md](docs/design.md).
 

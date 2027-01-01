@@ -17,4 +17,8 @@ G_BEGIN_DECLS
 void	 ga_avatars_show	(AdwAvatar	*avatar,
 				 const char	*login);
 
+/* Deletes every picture that was kept, and forgets what is in memory. An
+ * answer that is still on its way is dropped. */
+void	 ga_avatars_forget	(void);
+
 G_END_DECLS

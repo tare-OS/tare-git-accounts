@@ -127,5 +127,15 @@ void		  ga_session_cancel		(GaSession	*self);
  * its accounts, and that one's profile, if it has one, is put in use. */
 void		  ga_session_sign_out		(GaSession	*self,
 						 const char	*login);
+/* Takes away all there is: signs out every account of github.com that gh
+ * has, with a profile or not, then takes the name and email out of git and
+ * deletes the profiles file, also one that cannot be used. From SIGNED_IN,
+ * FOUND_ACCOUNT and SIGNED_OUT; FALSE elsewhere, when nothing was started.
+ *
+ * gh is read first, and when it does not answer nothing is taken away. When
+ * an account cannot be signed out the others still are, and git's name and
+ * email and that account's profile stay, so that it can be asked again. The
+ * state is LOADING until it has ended and all was read again. */
+gboolean	  ga_session_reset		(GaSession	*self);
 
 G_END_DECLS

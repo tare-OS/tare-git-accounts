@@ -6,6 +6,7 @@
 
 #include <glib/gi18n.h>
 
+#include "ga-avatars.h"
 #include "ga-diagnostics-page.h"
 #include "ga-error.h"
 #include "ga-profiles-page.h"
@@ -26,6 +27,7 @@ struct _GaWindow {
 	GtkStack		*stack;
 	AdwBanner		*banner;
 	AdwDialog		*dialog;	/* over the window while the session is in a sign-in */
+	gboolean		 resetting;
 };
 
 G_DEFINE_FINAL_TYPE (GaWindow, ga_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -55,12 +57,31 @@ dialog_closed_cb (AdwDialog *dialog,
 	ga_session_cancel (self->session);
 }
 
+/* The end of a reset. One that failed is said by the banner. */
+static void
+reset_done (GaWindow *self)
+{
+	self->resetting = FALSE;
+	if (ga_session_get_state (self->session) != GA_STATE_SIGNED_OUT || ga_session_get_error (self->session) != NULL)
+		return;
+	ga_avatars_forget ();
+	/* Where there is now only the sign-in: it shows that it was done. */
+	gtk_list_box_select_row (self->pages_list, gtk_list_box_get_row_at_index (self->pages_list, 0));
+}
+
 static void
 update (GaWindow *self)
 {
+	GaState state = ga_session_get_state (self->session);
+	GAction *reset = g_action_map_lookup_action (G_ACTION_MAP (self), "reset");
 	const GError *error = ga_session_get_error (self->session);
 	const char *problem = ga_profile_store_get_problem (ga_session_get_store (self->session));
 	gboolean wanted = ga_sign_in_dialog_wanted (self->session);
+
+	g_simple_action_set_enabled (G_SIMPLE_ACTION (reset), state == GA_STATE_SIGNED_IN ||
+				     state == GA_STATE_FOUND_ACCOUNT || state == GA_STATE_SIGNED_OUT);
+	if (self->resetting && state != GA_STATE_LOADING)
+		reset_done (self);
 
 	/* The sign-in is over the window for as long as the session is in one. */
 	if (wanted && self->dialog == NULL) {
@@ -179,6 +200,51 @@ sign_out_cb (GSimpleAction *action,
 }
 
 static void
+reset_response_cb (GObject *source,
+		   GAsyncResult *result,
+		   gpointer user_data)
+{
+	g_autoptr(GaWindow) self = user_data;
+	const char *response = adw_alert_dialog_choose_finish (ADW_ALERT_DIALOG (source), result);
+
+	if (g_strcmp0 (response, "reset") == 0 && self->session != NULL)
+		self->resetting = ga_session_reset (self->session);
+}
+
+static void
+reset_cb (GSimpleAction *action,
+	  GVariant *parameter,
+	  gpointer user_data)
+{
+	GaWindow *self = user_data;
+	GPtrArray *accounts = ga_session_get_accounts (self->session);
+	g_autoptr(GString) body = g_string_new (NULL);
+	AdwAlertDialog *dialog;
+
+	if (accounts->len > 0) {
+		g_autoptr(GString) logins = g_string_new (NULL);
+
+		for (guint i = 0; i < accounts->len; i++) {
+			const GaAccount *account = g_ptr_array_index (accounts, i);
+
+			g_string_append_printf (logins, "%s%s", i > 0 ? ", " : "", account->login);
+		}
+		/* Translators: %s is the logins of one or more GitHub accounts. */
+		g_string_append_printf (body, _("Every GitHub account is signed out of GitHub CLI on this computer, also in the terminal, and its token is revoked: %s."),
+					logins->str);
+		g_string_append (body, "\n\n");
+	}
+	g_string_append (body, _("All profiles are removed, and the name and email are taken out of git’s global settings, also ones you set yourself. This cannot be undone."));
+
+	dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (_("Reset Git Accounts?"), body->str));
+	adw_alert_dialog_add_responses (dialog, "cancel", _("_Cancel"), "reset", _("_Reset"), NULL);
+	adw_alert_dialog_set_response_appearance (dialog, "reset", ADW_RESPONSE_DESTRUCTIVE);
+	adw_alert_dialog_set_default_response (dialog, "cancel");
+	adw_alert_dialog_set_close_response (dialog, "cancel");
+	adw_alert_dialog_choose (dialog, GTK_WIDGET (self), NULL, reset_response_cb, g_object_ref (self));
+}
+
+static void
 sign_in_cb (GSimpleAction *action,
 	    GVariant *parameter,
 	    gpointer user_data)
@@ -242,6 +308,7 @@ static const GActionEntry actions[] = {
 	{ "change-identity", change_identity_cb, "s" },
 	{ "switch", switch_cb, "s" },
 	{ "sign-out", sign_out_cb, "s" },
+	{ "reset", reset_cb },
 	{ "refresh", refresh_cb },
 };
 

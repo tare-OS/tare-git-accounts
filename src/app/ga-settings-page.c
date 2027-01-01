@@ -57,6 +57,9 @@ ga_settings_page_new (GSettings *settings,
 	GtkWidget *more = adw_preferences_group_new ();
 	GtkWidget *icon_row = adw_switch_row_new ();
 	GtkWidget *about_row = adw_action_row_new ();
+	GtkWidget *last = adw_preferences_group_new ();
+	GtkWidget *reset_row = adw_action_row_new ();
+	GtkWidget *reset_button = gtk_button_new_with_mnemonic (_("_Reset…"));
 
 	g_return_val_if_fail (G_IS_SETTINGS (settings), NULL);
 	g_return_val_if_fail (item == NULL || GA_IS_STATUS_ITEM (item), NULL);
@@ -73,6 +76,19 @@ ga_settings_page_new (GSettings *settings,
 			 G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_NO_SENSITIVITY);
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (bar), icon_row);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (bar));
+
+
+
+	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (reset_row), _("Full Reset"));
+	adw_action_row_set_subtitle (ADW_ACTION_ROW (reset_row),
+				     _("Signs out every account, removes all profiles and resets git"));
+	gtk_widget_add_css_class (reset_button, "destructive-action");
+	gtk_widget_set_valign (reset_button, GTK_ALIGN_CENTER);
+	/* The window asks first, and says when it can be done. */
+	gtk_actionable_set_action_name (GTK_ACTIONABLE (reset_button), "win.reset");
+	adw_action_row_add_suffix (ADW_ACTION_ROW (reset_row), reset_button);
+	adw_preferences_group_add (ADW_PREFERENCES_GROUP (last), reset_row);
+	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (last));
 
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (about_row), _("_About Git Accounts"));
 	adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (about_row), TRUE);
