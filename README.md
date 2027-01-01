@@ -30,7 +30,7 @@ The app is written in C with GTK 4, libadwaita and libsoup, and builds with meso
 | `make install` | Builds that package and installs it with `sudo apt-get`, so the app is on this computer as Tare has it. A copy that is running keeps the old code until it quits. |
 | `make uninstall` | Purges the installed package with `sudo apt-get`, the file that starts the app at login included. Your profiles and settings stay in your home. |
 
-`make demo MODE=login-fail` makes the stand-in `gh` fail in a chosen way, and `make demo ACCOUNT=octo` starts with `gh` already signed in. In the demo the first sign-in is the account `octo` and "Add Profile…" signs in a second one, `hubot`, so switching can be tried. [tests/fake-gh.sh](tests/fake-gh.sh) lists the modes.
+`make demo MODE=login-fail` makes the stand-in `gh` fail in a chosen way, and `make demo ACCOUNT=octo` starts with `gh` already signed in. In the demo the first sign-in is the account `octo` and the "+" beside "Profiles" signs in a second one, `hubot`, so switching can be tried. [tests/fake-gh.sh](tests/fake-gh.sh) lists the modes.
 
 `make dev` and `make demo` install into `install/`, which they empty first.
 

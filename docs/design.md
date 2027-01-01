@@ -110,7 +110,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  │   Settings          │  │ (AL)  Ada Lovelace              [Active] │    │
  │                     │  │       ada-lovelace                       │    │
  │                     │  └──────────────────────────────────────────┘    │
- │                     │  Profiles                        [Add Profile…]  │
+ │                     │  Profiles                                   [+]  │
  │                     │  ┌──────────────────────────────────────────┐    │
  │                     │  │ Profile        Commits as         Status │    │
  │                     │  │ (AL) Ada L…    Ada Lovelace     [Active] ⋮    │
@@ -122,7 +122,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  └─────────────────────┴──────────────────────────────────────────────────┘
 ```
 
-- **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". "Add Profile…" signs in another account.
+- **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
 - **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, "Check a Repository…" and what it found.
 - **Settings**: the switch of the top-bar icon, and About.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
@@ -184,11 +184,11 @@ gh can have several accounts of github.com signed in, and one of them is the act
 2. Otherwise, when the profile in use is the one of gh's active account, the name and the email git has are written into it. One that git lacks leaves the profile's as it was. So a name changed with `git config --global` is that profile's from then on, and a switch away loses nothing: the switch back brings it again.
 3. Otherwise it is out of step, or no profile is in use, and the app writes what git has nowhere.
 
-**Adding.** "Add Profile…" is the sign-in again. gh asks nothing when it already has an account, and the account that signs in becomes its active one. Then come `setup-git`, the account's details and the identity. The new profile is then the one in use. It is named in the file from the login, with a number after it when that name is taken; a file that has `personal` keeps it.
+**Adding.** The "+" beside "Profiles" is the sign-in again. gh asks nothing when it already has an account, and the account that signs in becomes its active one. Then come `setup-git`, the account's details and the identity. The new profile is then the one in use. It is named in the file from the login, with a number after it when that name is taken; a file that has `personal` keeps it.
 
 When the browser signed in an account that already has a profile, none is added, and the app says: "LOGIN is already here. To add another account, choose it in the browser when GitHub asks who you are."
 
-**Leaving.** What the app starts and does not finish leaves gh on the account it was on. An "Add Profile…" that ends on an account that is already here, or an "Add Profile…" or a "Use This Account" that is cancelled or fails once gh's active account has changed, makes the account before the active one again. The account that signed in stays signed in, on its line, with no profile. When there was no account before, there is none to go back to, and the account stays the active one, as it does today.
+**Leaving.** What the app starts and does not finish leaves gh on the account it was on. A "+" sign-in that ends on an account that is already here, or a "+" sign-in or a "Use This Account" that is cancelled or fails once gh's active account has changed, makes the account before the active one again. The account that signed in stays signed in, on its line, with no profile. When there was no account before, there is none to go back to, and the account stays the active one, as it does today.
 
 One case leaves gh on the new account: the dialog is left while git's name and email are being written. git can have the new name already, and with gh put back the profile before would take that name for its own at the next read. So gh stays, the card is out of step, and "Switch" on the profile before puts all of it back. When git refuses the email after it took the name, the app writes back what git had before it goes back to the choice.
 

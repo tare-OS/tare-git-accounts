@@ -33,7 +33,7 @@ mkdir -p "$dir/home/.config/gh" "$dir/bin" "$dir/fake"
 ln -s "$here/../tests/fake-gh.sh" "$dir/bin/gh"
 printf '%s' "$mode" >"$dir/fake/mode"
 [ -z "$account" ] || printf '%s' "$account" >"$dir/fake/account"
-# "Add Profile…" has a second account to sign in, as the browser would have.
+# The "+" of the Profiles page has a second account to sign in, as the browser would have.
 printf 'hubot' >"$dir/fake/login-second"
 printf '{"login":"hubot","id":480938,"name":"Hubot","email":null}\n' >"$dir/fake/user-hubot.json"
 

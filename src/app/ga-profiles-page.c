@@ -609,8 +609,14 @@ build_main (GaProfilesPage *self)
 	self->list_bin = ADW_BIN (adw_bin_new ());
 	gtk_widget_add_css_class (GTK_WIDGET (self->list_bin), "card");
 	gtk_widget_set_overflow (GTK_WIDGET (self->list_bin), GTK_OVERFLOW_HIDDEN);
-	self->add_button = action_button (_("Add _Profile…"), "win.sign-in", NULL, NULL);
+	self->add_button = action_button ("", "win.sign-in", NULL, "ga-add");
+	gtk_button_set_icon_name (GTK_BUTTON (self->add_button), "list-add-symbolic");
+	gtk_widget_add_css_class (self->add_button, "flat");
+	/* In from the edge, near the ⋮ of each line. */
+	gtk_widget_set_margin_end (self->add_button, 15);
 	gtk_widget_set_tooltip_text (self->add_button, _("Sign in another GitHub account"));
+	gtk_accessible_update_property (GTK_ACCESSIBLE (self->add_button),
+					GTK_ACCESSIBLE_PROPERTY_LABEL, _("Add Profile"), -1);
 	section (GTK_BOX (page), _("Profiles"), self->add_button, GTK_WIDGET (self->list_bin));
 
 	adw_clamp_set_child (ADW_CLAMP (clamp), page);
