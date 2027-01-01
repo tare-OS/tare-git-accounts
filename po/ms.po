@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Malay\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -284,7 +284,7 @@ msgstr "Daftar Masuk…"
 msgid "Open Git Accounts"
 msgstr "Buka Git Accounts"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "Keluar"
 
@@ -311,45 +311,79 @@ msgstr ""
 "Freedom Conservancy, yang dipegang untuk projek Git. Git Accounts bukan "
 "sebahagian daripada projek Git dan tidak disokong olehnya."
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "Profil"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "Tukar kepada Profil Seterusnya"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "Semak Lagi"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "Am"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "Tetapan"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "Menu Utama"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "Pintasan Papan Kekunci"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "Tutup Tetingkap"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "Sediakan git dan GitHub?"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Daftar masuk sekali, dan git sedia untuk membuat push serta meletakkan nama "
 "anda pada commit anda."
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "Sediakan"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "Git memerlukan perhatian"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Git tidak menggunakan GitHub CLI untuk github.com, jadi push mungkin meminta "
 "kata laluan."
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "Git tiada e-mel untuk commit anda."
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "Git tiada nama untuk commit anda."
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "Git tiada nama dan tiada e-mel untuk commit anda."
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Mula tanpa tetingkap, untuk ikon pada palang atas"
 
@@ -638,10 +672,6 @@ msgstr "Git enggan membuat commit tanpa kedua-duanya."
 msgid "Tools"
 msgstr "Alatan"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "Semak Lagi"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "Akaun dan Git"
@@ -886,11 +916,6 @@ msgstr "Daftar masuk akaun GitHub yang lain"
 msgid "Add Profile"
 msgstr "Tambah Profil"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "Profil"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "_Cuba Lagi"
@@ -1072,28 +1097,24 @@ msgid "_Reset"
 msgstr "_Tetap Semula"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "Pin_tasan Papan Kekunci"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "_Perihal Git Accounts"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "_Keluar"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "Menu Utama"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "Halaman"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "Diagnostik"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "Tetapan"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

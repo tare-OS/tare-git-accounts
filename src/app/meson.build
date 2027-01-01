@@ -17,7 +17,7 @@ app = executable(meson.project_name(), app_sources,
     core_dep,
     tray_dep,
     dependency('gtk4', version : '>= 4.14'),
-    dependency('libadwaita-1', version : '>= 1.7'),
+    dependency('libadwaita-1', version : '>= 1.8'),
     # For the pictures of the accounts.
     dependency('libsoup-3.0'),
   ],

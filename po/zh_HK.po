@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Chinese (Hong Kong)\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -260,7 +260,7 @@ msgstr "登入…"
 msgid "Open Git Accounts"
 msgstr "開啟 Git Accounts"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "結束"
 
@@ -286,41 +286,75 @@ msgstr ""
 "以單色顯示。Git 與 Git 標誌是 Software Freedom Conservancy 為 Git 專案持有的"
 "商標。Git Accounts 不是 Git 專案的一部分，也未獲其認可。"
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "個人檔案"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "切換到下一個個人檔案"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "重新檢查"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "一般"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "設定"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "主選單"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "鍵盤快速鍵"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "關閉視窗"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "要設定 git 與 GitHub 嗎？"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr "只要登入一次，git 就能推送，並會在你的提交寫入你的姓名。"
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "設定"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "Git 需要處理"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr "它未對 github.com 使用 GitHub CLI，因此推送時可能會詢問密碼。"
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "它沒有提交用的電郵。"
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "它沒有提交用的姓名。"
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "它沒有提交用的姓名與電郵。"
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "啟動時不開啟視窗，供頂端列圖示使用"
 
@@ -603,10 +637,6 @@ msgstr "缺少這些資訊時，Git 會拒絕提交。"
 msgid "Tools"
 msgstr "工具"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "重新檢查"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "帳戶與 Git"
@@ -845,11 +875,6 @@ msgstr "登入其他 GitHub 帳戶"
 msgid "Add Profile"
 msgstr "加入個人檔案"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "個人檔案"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "重試(_T)"
@@ -1022,28 +1047,24 @@ msgid "_Reset"
 msgstr "重設(_R)"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "鍵盤快速鍵(_K)"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "關於 Git Accounts(_A)"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "結束(_Q)"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "主選單"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "頁面"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "診斷"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "設定"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

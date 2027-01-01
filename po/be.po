@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Belarusian\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -280,7 +280,7 @@ msgstr "Увайсці ў GitHub…"
 msgid "Open Git Accounts"
 msgstr "Адкрыць Git Accounts"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "Завяршыць"
 
@@ -307,45 +307,79 @@ msgstr ""
 "Software Freedom Conservancy, якімі яна валодае ў інтарэсах праекта Git. "
 "Праграма Git Accounts не з’яўляецца часткай праекта Git і не ўхвалена ім."
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "Профілі"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "Пераключыцца на наступны профіль"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "Праверыць зноў"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "Агульныя"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "Налады"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "Галоўнае меню"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "Спалучэнні клавіш"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "Закрыць акно"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "Наладзіць git і GitHub?"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Увайдзіце ў GitHub адзін раз — і git будзе гатовы да push і будзе пазначаць "
 "ваша імя ў камітах."
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "Наладзіць"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "Git патрабуе ўвагі"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Ён не выкарыстоўвае GitHub CLI для github.com, таму пры push можа запытвацца "
 "пароль."
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "У ім не пазначаны адрас электроннай пошты для камітаў."
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "У ім не пазначана імя для камітаў."
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "У ім не пазначаны імя і адрас электроннай пошты для камітаў."
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Запусціць без акна, толькі са значком на верхняй панэлі"
 
@@ -634,10 +668,6 @@ msgstr "Без іх git адмаўляецца рабіць каміты."
 msgid "Tools"
 msgstr "Інструменты"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "Праверыць зноў"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "Уліковы запіс і git"
@@ -885,11 +915,6 @@ msgstr "Увайсці ў іншы ўліковы запіс GitHub"
 msgid "Add Profile"
 msgstr "Дадаць профіль"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "Профілі"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "_Паўтарыць спробу"
@@ -1071,28 +1096,24 @@ msgid "_Reset"
 msgstr "С_кінуць"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "_Спалучэнні клавіш"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "_Пра Git Accounts"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "_Завяршыць"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "Галоўнае меню"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "Старонкі"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "Дыягностыка"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "Налады"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

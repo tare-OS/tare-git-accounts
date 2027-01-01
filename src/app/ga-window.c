@@ -471,6 +471,7 @@ build_sidebar (GaWindow *self)
 	GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	g_autoptr(GMenu) menu = g_menu_new ();
 
+	g_menu_append (menu, _("_Keyboard Shortcuts"), "app.shortcuts");
 	g_menu_append (menu, _("_About Git Accounts"), "app.about");
 	g_menu_append (menu, _("_Quit"), "app.quit");
 	gtk_menu_button_set_icon_name (GTK_MENU_BUTTON (menu_button), "open-menu-symbolic");

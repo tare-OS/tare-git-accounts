@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Persian\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -272,7 +272,7 @@ msgstr "ورود…"
 msgid "Open Git Accounts"
 msgstr "گشودن Git Accounts"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "بستن برنامه"
 
@@ -299,44 +299,78 @@ msgstr ""
 "Freedom Conservancy هستند که برای پروژهٔ Git نگه‌داری می‌شوند. Git Accounts "
 "بخشی از پروژهٔ Git نیست و به تأیید آن نرسیده است."
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "نمایه‌ها"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "رفتن به نمایهٔ بعدی"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "بررسی دوباره"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "کلی"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "تنظیمات"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "فهرست اصلی"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "بستن پنجره"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "برپایی git و GitHub؟"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "یک بار وارد شوید تا git آمادهٔ push شود و نامتان را روی کامیت‌هایتان بگذارد."
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "برپایی"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "برنامهٔ git نیاز به توجّه دارد"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "برای github.com از GitHub CLI استفاده نمی‌کند، پس ممکن است push گذرواژه "
 "بخواهد."
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "رایانامه‌ای برای کامیت‌هایتان ندارد."
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "نامی برای کامیت‌هایتان ندارد."
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "نام و رایانامه‌ای برای کامیت‌هایتان ندارد."
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "اجرا بدون پنجره، برای نقشک نوار بالا"
 
@@ -626,10 +660,6 @@ msgstr "بدون آن‌ها، git از کامیت کردن خودداری می�
 msgid "Tools"
 msgstr "ابزارها"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "بررسی دوباره"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "حساب و git"
@@ -874,11 +904,6 @@ msgstr "ورود با یک حساب GitHub دیگر"
 msgid "Add Profile"
 msgstr "افزودن نمایه"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "نمایه‌ها"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "_تلاش دوباره"
@@ -1055,28 +1080,24 @@ msgid "_Reset"
 msgstr "_بازنشانی"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "میان‌برهای _صفحه‌کلید"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "_دربارهٔ Git Accounts"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "ب_ستن برنامه"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "فهرست اصلی"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "صفحه‌ها"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "عیب‌یابی"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "تنظیمات"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

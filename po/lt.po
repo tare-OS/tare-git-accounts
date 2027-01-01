@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Lithuanian\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -282,7 +282,7 @@ msgstr "Prisijungti prie GitHub…"
 msgid "Open Git Accounts"
 msgstr "Atverti Git Accounts"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "Baigti"
 
@@ -309,45 +309,79 @@ msgstr ""
 "prekių ženklai, valdomi Git projekto labui. Git Accounts nėra Git projekto "
 "dalis ir nėra jo patvirtinta."
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "Profiliai"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "Perjungti į kitą profilį"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "Tikrinti dar kartą"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "Bendra"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "Nustatymai"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "Pagrindinis meniu"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "Spartieji klavišai"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "Užverti langą"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "Nustatyti git ir GitHub?"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Prisijunkite prie GitHub vieną kartą, ir git bus paruošta push bei nurodys "
 "jūsų vardą komituose."
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "Nustatyti"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "Git reikia dėmesio"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Ji nenaudoja GitHub CLI svetainei github.com, todėl vykdant push gali būti "
 "prašoma slaptažodžio."
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "Joje nėra el. pašto adreso jūsų komitams."
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "Joje nėra vardo jūsų komitams."
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "Joje nėra nei vardo, nei el. pašto adreso jūsų komitams."
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Paleisti be lango, tik su piktograma viršutinėje juostoje"
 
@@ -635,10 +669,6 @@ msgstr "Be jų git atsisako kurti komitus."
 msgid "Tools"
 msgstr "Įrankiai"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "Tikrinti dar kartą"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "Paskyra ir git"
@@ -885,11 +915,6 @@ msgstr "Prisijungti prie kitos GitHub paskyros"
 msgid "Add Profile"
 msgstr "Pridėti profilį"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "Profiliai"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "_Bandyti dar kartą"
@@ -1070,28 +1095,24 @@ msgid "_Reset"
 msgstr "A_tstatyti"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "_Spartieji klavišai"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "_Apie Git Accounts"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "_Baigti"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "Pagrindinis meniu"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "Puslapiai"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "Diagnostika"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "Nustatymai"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

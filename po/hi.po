@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Hindi\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -271,7 +271,7 @@ msgstr "साइन इन करें…"
 msgid "Open Git Accounts"
 msgstr "Git Accounts खोलें"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "बंद करें"
 
@@ -298,45 +298,79 @@ msgstr ""
 "हैं, जो Git परियोजना के लिए रखे गए हैं। Git Accounts Git परियोजना का हिस्सा नहीं है "
 "और उसके द्वारा समर्थित नहीं है।"
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "प्रोफ़ाइल"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "अगली प्रोफ़ाइल पर जाएं"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "फिर से जांच करें"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "सामान्य"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "सेटिंग"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "मुख्य मेनू"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "विंडो बंद करें"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "git और GitHub सेट अप करें?"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "एक बार साइन इन करें, और git पुश के लिए तैयार हो जाता है और आपके कमिट पर आपका नाम "
 "डालता है।"
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "सेट अप करें"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "git पर ध्यान देने की आवश्यकता है"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "यह github.com के लिए GitHub CLI का उपयोग नहीं करता, इसलिए पुश में पासवर्ड मांगा जा "
 "सकता है।"
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "इसमें आपके कमिट के लिए ईमेल नहीं है।"
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "इसमें आपके कमिट के लिए नाम नहीं है।"
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "इसमें आपके कमिट के लिए न नाम है और न ईमेल।"
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "शीर्ष पट्टी के आइकन के लिए, बिना विंडो के शुरू करें"
 
@@ -622,10 +656,6 @@ msgstr "इनके बिना Git कमिट करने से मना
 msgid "Tools"
 msgstr "टूल"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "फिर से जांच करें"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "खाता और Git"
@@ -865,11 +895,6 @@ msgstr "दूसरे GitHub खाते में साइन इन कर
 msgid "Add Profile"
 msgstr "प्रोफ़ाइल जोड़ें"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "प्रोफ़ाइल"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "पुनः प्रयास करें (_T)"
@@ -1045,28 +1070,24 @@ msgid "_Reset"
 msgstr "रीसेट करें (_R)"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "कीबोर्ड शॉर्टकट (_K)"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "Git Accounts का परिचय (_A)"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "बंद करें (_Q)"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "मुख्य मेनू"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "पृष्ठ"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "निदान"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "सेटिंग"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

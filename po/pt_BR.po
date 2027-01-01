@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -281,7 +281,7 @@ msgstr "Entrar…"
 msgid "Open Git Accounts"
 msgstr "Abrir o Git Accounts"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "Sair"
 
@@ -308,44 +308,78 @@ msgstr ""
 "Software Freedom Conservancy, mantidas para o projeto Git. O Git Accounts "
 "não faz parte do projeto Git nem é endossado por ele."
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "Perfis"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "Alternar para o próximo perfil"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "Verificar novamente"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "Geral"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "Configurações"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "Fechar a janela"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "Configurar o git e o GitHub?"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Entre uma vez, e o git fica pronto para fazer push e coloca seu nome nos "
 "seus commits."
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "Configurar"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "O git precisa de atenção"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Ele não usa o GitHub CLI para github.com, então um push pode pedir uma senha."
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "Ele não tem um e-mail para os seus commits."
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "Ele não tem um nome para os seus commits."
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "Ele não tem nome nem e-mail para os seus commits."
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Inicia sem janela, para o ícone na barra superior"
 
@@ -633,10 +667,6 @@ msgstr "O git se recusa a fazer commits sem eles."
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "Verificar novamente"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "Conta e git"
@@ -881,11 +911,6 @@ msgstr "Entrar com outra conta do GitHub"
 msgid "Add Profile"
 msgstr "Adicionar perfil"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "Perfis"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "_Tentar novamente"
@@ -1065,28 +1090,24 @@ msgid "_Reset"
 msgstr "_Redefinir"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "Atalhos de _teclado"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "_Sobre o Git Accounts"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "Sai_r"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "Menu principal"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "Páginas"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "Diagnóstico"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "Configurações"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."

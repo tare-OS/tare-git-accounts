@@ -399,6 +399,42 @@ about_cb (GSimpleAction *action,
 	adw_dialog_present (ADW_DIALOG (about), GTK_WIDGET (self->window));
 }
 
+/* The list of the shortcuts, as other apps have it in their main menu. Each
+ * line has the keys that set_shortcuts() gave its action. */
+static void
+shortcuts_cb (GSimpleAction *action,
+	      GVariant *parameter,
+	      gpointer user_data)
+{
+	GaApplication *self = user_data;
+	AdwShortcutsSection *section;
+	AdwDialog *dialog;
+
+	/* The shortcut works under a dialog too: one is enough. */
+	if (self->window == NULL ||
+	    adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self->window)) != NULL)
+		return;
+
+	dialog = adw_shortcuts_dialog_new ();
+	section = adw_shortcuts_section_new (_("Profiles"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Switch to Next Profile"),
+										"win.next-profile"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Check Again"), "win.refresh"));
+	adw_shortcuts_dialog_add (ADW_SHORTCUTS_DIALOG (dialog), section);
+
+	section = adw_shortcuts_section_new (_("General"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Settings"), "win.settings"));
+	/* GTK's own, for the menu that is the window's primary one. */
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new (_("Main Menu"), "F10"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Keyboard Shortcuts"),
+										"app.shortcuts"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Close Window"), "window.close"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Quit"), "app.quit"));
+	adw_shortcuts_dialog_add (ADW_SHORTCUTS_DIALOG (dialog), section);
+
+	adw_dialog_present (dialog, GTK_WIDGET (self->window));
+}
+
 static void
 quit_cb (GSimpleAction *action,
 	 GVariant *parameter,
@@ -474,14 +510,15 @@ load_style (void)
 
 static const GActionEntry actions[] = {
 	{ "about", about_cb },
+	{ "shortcuts", shortcuts_cb },
 	{ "quit", quit_cb },
 	{ "set-up", set_up_cb },
 	{ "profiles", profiles_cb },
 	{ "diagnostics", diagnostics_cb },
 };
 
-/* The keyboard's shortcuts. Closing the window leaves the icon in the top bar,
- * when it is on; quitting takes it too. */
+/* The keyboard's shortcuts, which shortcuts_cb() lists. Closing the window
+ * leaves the icon in the top bar, when it is on; quitting takes it too. */
 static void
 set_shortcuts (GtkApplication *application)
 {
@@ -490,6 +527,7 @@ set_shortcuts (GtkApplication *application)
 		const char	*accels[3];
 	} shortcuts[] = {
 		{ "app.quit", { "<Control>q" } },
+		{ "app.shortcuts", { "<Control>question" } },
 		{ "window.close", { "<Control>w" } },
 		{ "win.settings", { "<Control>comma" } },
 		{ "win.refresh", { "F5", "<Control>r" } },

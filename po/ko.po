@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:21+0000\n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Korean\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:513 src/app/ga-application.c:528
-#: src/app/ga-window.c:523 src/app/ga-window.c:580
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -278,7 +278,7 @@ msgstr "로그인…"
 msgid "Open Git Accounts"
 msgstr "Git Accounts 열기"
 
-#: src/app/ga-application.c:254
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
 msgid "Quit"
 msgstr "끝내기"
 
@@ -305,43 +305,77 @@ msgstr ""
 "가 Git 프로젝트를 위해 보유한 상표입니다. Git Accounts는 Git 프로젝트의 일부"
 "가 아니며, Git 프로젝트의 보증을 받지 않았습니다."
 
-#: src/app/ga-application.c:557
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "프로필"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "다음 프로필로 전환"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "다시 검사"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "일반"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "설정"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "키보드 단축키"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "창 닫기"
+
+#: src/app/ga-application.c:595
 msgid "Set up git and GitHub?"
 msgstr "git과 GitHub를 설정하시겠습니까?"
 
-#: src/app/ga-application.c:558
+#: src/app/ga-application.c:596
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "한 번만 로그인하면 git으로 푸시할 준비가 되고, 커밋에 내 이름이 들어갑니다."
 
-#: src/app/ga-application.c:559
+#: src/app/ga-application.c:597
 msgid "Set Up"
 msgstr "설정하기"
 
-#: src/app/ga-application.c:579
+#: src/app/ga-application.c:617
 msgid "Git needs attention"
 msgstr "Git을 확인해야 합니다"
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:637
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "github.com에 GitHub CLI를 사용하지 않아서, 푸시할 때 암호를 물을 수 있습니다."
 
-#: src/app/ga-application.c:617
+#: src/app/ga-application.c:655
 msgid "It has no email for your commits."
 msgstr "커밋에 사용할 전자메일이 없습니다."
 
-#: src/app/ga-application.c:618
+#: src/app/ga-application.c:656
 msgid "It has no name for your commits."
 msgstr "커밋에 사용할 이름이 없습니다."
 
-#: src/app/ga-application.c:619
+#: src/app/ga-application.c:657
 msgid "It has no name and no email for your commits."
 msgstr "커밋에 사용할 이름과 전자메일이 없습니다."
 
-#: src/app/ga-application.c:707
+#: src/app/ga-application.c:745
 msgid "Start without a window, for the icon in the top bar"
 msgstr "맨 위 표시줄 아이콘을 위해 창 없이 시작"
 
@@ -630,10 +664,6 @@ msgstr "이 정보가 없으면 Git이 커밋을 거부합니다."
 msgid "Tools"
 msgstr "도구"
 
-#: src/app/ga-diagnostics-page.c:567
-msgid "Check Again"
-msgstr "다시 검사"
-
 #: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "계정 및 Git"
@@ -878,11 +908,6 @@ msgstr "다른 GitHub 계정으로 로그인합니다"
 msgid "Add Profile"
 msgstr "프로필 추가"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
-#: src/app/ga-window.c:527
-msgid "Profiles"
-msgstr "프로필"
-
 #: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "다시 시도(_T)"
@@ -1060,28 +1085,24 @@ msgid "_Reset"
 msgstr "초기화(_R)"
 
 #: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "키보드 단축키(_K)"
+
+#: src/app/ga-window.c:475
 msgid "_About Git Accounts"
 msgstr "Git Accounts 정보(_A)"
 
-#: src/app/ga-window.c:475
+#: src/app/ga-window.c:476
 msgid "_Quit"
 msgstr "끝내기(_Q)"
 
-#: src/app/ga-window.c:479
-msgid "Main Menu"
-msgstr "주 메뉴"
-
-#: src/app/ga-window.c:485
+#: src/app/ga-window.c:486
 msgid "Pages"
 msgstr "페이지"
 
-#: src/app/ga-window.c:529
+#: src/app/ga-window.c:530
 msgid "Diagnostics"
 msgstr "진단"
-
-#: src/app/ga-window.c:531
-msgid "Settings"
-msgstr "설정"
 
 #: src/core/ga-gh.c:66
 msgid "GitHub CLI is not installed."
