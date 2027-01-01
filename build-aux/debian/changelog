@@ -16,7 +16,7 @@ tare-git-accounts (1.1.0-1) unstable; urgency=medium
   * With no network a sign-in is no longer said to have expired, and switching
     between profiles works.
   * The window opens tall enough for the Diagnostics page.
-  * A translation to European Portuguese.
+  * Translations to 46 languages.
 
  -- Miguel Mariz <mordilloSan@users.noreply.github.com>  Fri, 01 Jan 2027 12:00:00 +0000
 

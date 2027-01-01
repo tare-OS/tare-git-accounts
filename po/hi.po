@@ -1,0 +1,1163 @@
+# Hindi translation of Git Accounts.
+# This file is distributed under the same license as the tare-git-accounts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-git-accounts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"PO-Revision-Date: 2027-01-01 12:00+0000\n"
+"Last-Translator: Tare\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
+#: src/app/ga-application.c:494 src/app/ga-application.c:509
+#: src/app/ga-window.c:488 src/app/ga-window.c:545
+msgid "Git Accounts"
+msgstr "Git Accounts"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:4
+msgid "Show the Git Accounts icon in the top bar"
+msgstr "शीर्ष पट्टी में Git Accounts का आइकन दिखाएं"
+
+#: data/dev.tareos.GitAccounts.desktop.in:4
+msgid "GitHub Sign-In"
+msgstr "GitHub साइन इन"
+
+#: data/dev.tareos.GitAccounts.desktop.in:5
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:7
+msgid "Sign in to GitHub and set up git"
+msgstr "GitHub में साइन इन करें और git सेट अप करें"
+
+#. Translators: search terms to find this app. Do not translate or localize the semicolons. The list must end with a semicolon.
+#: data/dev.tareos.GitAccounts.desktop.in:7
+msgid "git;github;gh;account;identity;sign in;login;commit;"
+msgstr "git;github;gh;खाता;पहचान;साइन इन;लॉगिन;commit;"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:6
+msgid "Show an icon in the top bar"
+msgstr "शीर्ष पट्टी में आइकन दिखाएं"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:7
+msgid ""
+"With the icon, Git Accounts keeps running in the background when its window "
+"is closed. Without it, closing the window quits."
+msgstr ""
+"आइकन के साथ, विंडो बंद होने पर भी Git Accounts पृष्ठभूमि में चलता रहता है। इसके बिना, "
+"विंडो बंद करने पर ऐप बंद हो जाता है।"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:11
+msgid "Start when the person logs in"
+msgstr "उपयोक्ता के कंप्यूटर में लॉगिन करने पर शुरू करें"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:12
+msgid ""
+"Git Accounts starts in the background, with its icon in the top bar and no "
+"window. This has no effect without the icon, or while no account is set up. "
+"While nobody has set it, the window asks once an account is set up."
+msgstr ""
+"Git Accounts पृष्ठभूमि में शुरू होता है, शीर्ष पट्टी में अपने आइकन के साथ और बिना विंडो के। "
+"आइकन के बिना, या जब तक कोई खाता सेट अप न हो, इसका कोई प्रभाव नहीं होता। जब तक "
+"किसी ने इसे सेट नहीं किया है, खाता सेट अप होते ही विंडो पूछती है।"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:16
+msgid "Check git when starting at login"
+msgstr "कंप्यूटर में लॉगिन पर शुरू होते समय git की जांच करें"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:17
+msgid ""
+"Git Accounts sends a notification if git is not installed, has no name or "
+"email, or does not use GitHub CLI for github.com. This has no effect unless "
+"it starts at login."
+msgstr ""
+"यदि git स्थापित नहीं है, उसमें नाम या ईमेल नहीं है, या वह github.com के लिए GitHub "
+"CLI का उपयोग नहीं करता, तो Git Accounts अधिसूचना भेजता है। जब तक यह कंप्यूटर में "
+"लॉगिन पर शुरू न हो, इसका कोई प्रभाव नहीं होता।"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:21
+msgid "Warn when a GitHub sign-in expires"
+msgstr "GitHub साइन इन की अवधि समाप्त होने पर चेतावनी दें"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:22
+msgid ""
+"While Git Accounts runs in the background, it asks GitHub once an hour "
+"whether it still takes the sign-in of each profile, and sends a notification "
+"if not. This has no effect without the icon."
+msgstr ""
+"जब तक Git Accounts पृष्ठभूमि में चलता है, यह हर घंटे एक बार GitHub से पूछता है कि वह हर "
+"प्रोफ़ाइल का साइन इन अब भी स्वीकार करता है या नहीं, और न करने पर अधिसूचना भेजता है। "
+"आइकन के बिना इसका कोई प्रभाव नहीं होता।"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:26
+msgid "Ask a new user whether to set up git and GitHub"
+msgstr "नए उपयोक्ता से पूछें कि git और GitHub सेट अप करना है या नहीं"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:27
+msgid ""
+"At login, one notification asks it if no account is set up. Git Accounts "
+"then turns this off, so that it does not ask again. The window has no switch "
+"for it."
+msgstr ""
+"कंप्यूटर में लॉगिन पर, यदि कोई खाता सेट अप नहीं है तो एक अधिसूचना यह पूछती है। इसके बाद "
+"Git Accounts इसे बंद कर देता है, ताकि वह दोबारा न पूछे। विंडो में इसके लिए कोई स्विच "
+"नहीं है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:9
+msgid ""
+"Git Accounts signs you in to GitHub and leaves git ready to use: after it, "
+"pushing and pulling over HTTPS ask for no password, and your commits carry "
+"your name and email."
+msgstr ""
+"Git Accounts आपको GitHub में साइन इन कराता है और git को उपयोग के लिए तैयार कर देता "
+"है: इसके बाद HTTPS पर पुश और पुल करने में पासवर्ड नहीं मांगा जाता, और आपके कमिट में आपका "
+"नाम और ईमेल होता है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:10
+msgid ""
+"You sign in through the browser, with a one-time code that the window shows. "
+"Git Accounts then offers your name and a choice of email, the private "
+"address that GitHub gives every account or your own, and never replaces a "
+"name or email that git already has without asking. It keeps no password "
+"itself: the GitHub CLI holds the sign-in, in the keyring."
+msgstr ""
+"आप ब्राउज़र से साइन इन करते हैं, एक बार उपयोग होने वाले कोड से जो विंडो दिखाती है। फिर "
+"Git Accounts आपका नाम और ईमेल का विकल्प देता है, वह निजी पता जो GitHub हर खाते को "
+"देता है या आपका अपना, और git में पहले से मौजूद नाम या ईमेल को बिना पूछे कभी नहीं बदलता। "
+"यह स्वयं कोई पासवर्ड नहीं रखता: साइन इन को GitHub CLI कीरिंग में रखता है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:11
+msgid ""
+"You can sign in more than one account, such as a personal and a work one, "
+"and switch between them. A switch changes the account that GitHub’s tools "
+"use and the name and email of your commits together, for the whole computer."
+msgstr ""
+"आप एक से अधिक खातों में साइन इन कर सकते हैं, जैसे एक निजी और एक काम का, और उनके बीच "
+"बदल सकते हैं। बदलने पर GitHub के टूल जिस खाते का उपयोग करते हैं वह और आपके कमिट का नाम "
+"और ईमेल, पूरे कंप्यूटर के लिए एक साथ बदलते हैं।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:12
+msgid ""
+"An icon in the top bar shows which account is in use, and its menu switches "
+"to another. Git Accounts can also check a repository: whose name and email a "
+"commit there would have, and who a push would be made as."
+msgstr ""
+"शीर्ष पट्टी का आइकन दिखाता है कि कौन सा खाता उपयोग में है, और उसके मेनू से दूसरे खाते पर "
+"जा सकते हैं। Git Accounts किसी रिपॉजिटरी की जांच भी कर सकता है: वहां कमिट में किसका "
+"नाम और ईमेल होगा, और पुश किसके नाम से होगा।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:17
+msgid "Tare"
+msgstr "Tare"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:37
+msgid "More control over how Git Accounts runs, and a way to start over:"
+msgstr "Git Accounts कैसे चलता है इस पर अधिक नियंत्रण, और नए सिरे से शुरू करने का तरीका:"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:39
+msgid ""
+"Git Accounts starts at login only if you say yes. It asks once an account is "
+"set up, and Settings has a switch for it."
+msgstr ""
+"Git Accounts कंप्यूटर में लॉगिन पर तभी शुरू होता है जब आप हां कहें। खाता सेट अप होते ही "
+"यह पूछता है, और सेटिंग में इसके लिए एक स्विच है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:40
+msgid ""
+"When it starts at login, it checks git and notifies you if something needs "
+"attention. You can turn that off in Settings."
+msgstr ""
+"कंप्यूटर में लॉगिन पर शुरू होने पर यह git की जांच करता है और किसी चीज़ पर ध्यान देने की "
+"आवश्यकता हो तो आपको सूचित करता है। आप इसे सेटिंग में बंद कर सकते हैं।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:41
+msgid ""
+"While it runs in the background, it notifies you if a GitHub sign-in "
+"expires. You can turn that off in Settings."
+msgstr ""
+"पृष्ठभूमि में चलते समय, किसी GitHub साइन इन की अवधि समाप्त होने पर यह आपको सूचित करता "
+"है। आप इसे सेटिंग में बंद कर सकते हैं।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:42
+msgid ""
+"If no account is set up, a notification at login asks once whether to set up "
+"git and GitHub."
+msgstr ""
+"यदि कोई खाता सेट अप नहीं है, तो कंप्यूटर में लॉगिन पर एक अधिसूचना एक बार पूछती है कि "
+"git और GitHub सेट अप करना है या नहीं।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:43
+msgid ""
+"A full reset signs out every GitHub account, removes the profiles and takes "
+"your name and email out of git."
+msgstr ""
+"पूर्ण रीसेट हर GitHub खाते से साइन आउट करता है, प्रोफ़ाइल हटाता है और git से आपका नाम "
+"और ईमेल निकाल देता है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:44
+msgid ""
+"You can choose between GitHub’s private address and your own email for your "
+"commits, also when yours is not public. Signing in now asks GitHub for "
+"permission to read your email addresses."
+msgstr ""
+"आप अपने कमिट के लिए GitHub के निजी पते और अपने ईमेल में से चुन सकते हैं, तब भी जब आपका "
+"ईमेल सार्वजनिक न हो। साइन इन करते समय अब GitHub से आपके ईमेल पते पढ़ने की अनुमति मांगी "
+"जाती है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:45
+msgid ""
+"When you are offline, Git Accounts no longer says that your sign-in expired, "
+"and you can still switch accounts."
+msgstr ""
+"ऑफ़लाइन होने पर Git Accounts अब यह नहीं कहता कि आपके साइन इन की अवधि समाप्त हो गई "
+"है, और आप फिर भी खाते बदल सकते हैं।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid "The window opens tall enough for the Diagnostics page."
+msgstr "विंडो इतनी ऊंची खुलती है कि निदान पृष्ठ के लिए पर्याप्त हो।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid "Git Accounts is translated into many languages."
+msgstr "Git Accounts का कई भाषाओं में अनुवाद किया गया है।"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+msgid ""
+"The first release: GitHub accounts signed in from the window, with git set "
+"up to use the one you choose, and a switch between them."
+msgstr ""
+"पहली रिलीज़: विंडो से GitHub खातों में साइन इन, आपके चुने खाते के उपयोग के लिए git का सेट "
+"अप, और खातों के बीच बदलना।"
+
+#: src/app/ga-application.c:123
+msgid "GitHub sign-in expired"
+msgstr "GitHub साइन इन की अवधि समाप्त"
+
+#. Translators: %s is the login of a GitHub account, or several with commas between them.
+#: src/app/ga-application.c:125
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to push and pull."
+msgstr ""
+"GitHub अब %s का साइन इन स्वीकार नहीं करता। पुश और पुल करने के लिए फिर से साइन इन करें।"
+
+#. Translators: an entry of the top-bar menu: a person's name, then their GitHub login.
+#: src/app/ga-application.c:235
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#: src/app/ga-application.c:247
+msgid "Sign In…"
+msgstr "साइन इन करें…"
+
+#: src/app/ga-application.c:252
+msgid "Open Git Accounts"
+msgstr "Git Accounts खोलें"
+
+#: src/app/ga-application.c:254
+msgid "Quit"
+msgstr "बंद करें"
+
+#. The icon in the top bar is Git's logo: its licence asks that its
+#. * author is named, and its owners that nobody is led to think that
+#. * this is their app.
+#: src/app/ga-application.c:393
+msgid "Top-Bar Icon"
+msgstr "शीर्ष पट्टी का आइकन"
+
+#: src/app/ga-application.c:394
+msgid ""
+"Licensed under the Creative Commons Attribution 3.0 Unported License: "
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Shown in one colour. Git and the Git logo are trademarks of Software Freedom "
+"Conservancy, held for the Git project. Git Accounts is not part of the Git "
+"project and is not endorsed by it."
+msgstr ""
+"Creative Commons Attribution 3.0 Unported लाइसेंस के अंतर्गत: https://"
+"creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"एक रंग में दिखाया गया है। Git और Git लोगो Software Freedom Conservancy के ट्रेडमार्क "
+"हैं, जो Git परियोजना के लिए रखे गए हैं। Git Accounts Git परियोजना का हिस्सा नहीं है "
+"और उसके द्वारा समर्थित नहीं है।"
+
+#: src/app/ga-application.c:538
+msgid "Set up git and GitHub?"
+msgstr "git और GitHub सेट अप करें?"
+
+#: src/app/ga-application.c:539
+msgid ""
+"Sign in once, and git is ready to push and puts your name on your commits."
+msgstr ""
+"एक बार साइन इन करें, और git पुश के लिए तैयार हो जाता है और आपके कमिट पर आपका नाम "
+"डालता है।"
+
+#: src/app/ga-application.c:540
+msgid "Set Up"
+msgstr "सेट अप करें"
+
+#: src/app/ga-application.c:560
+msgid "Git needs attention"
+msgstr "git पर ध्यान देने की आवश्यकता है"
+
+#: src/app/ga-application.c:580
+msgid ""
+"It does not use GitHub CLI for github.com, so a push may ask for a password."
+msgstr ""
+"यह github.com के लिए GitHub CLI का उपयोग नहीं करता, इसलिए पुश में पासवर्ड मांगा जा "
+"सकता है।"
+
+#: src/app/ga-application.c:598
+msgid "It has no email for your commits."
+msgstr "इसमें आपके कमिट के लिए ईमेल नहीं है।"
+
+#: src/app/ga-application.c:599
+msgid "It has no name for your commits."
+msgstr "इसमें आपके कमिट के लिए नाम नहीं है।"
+
+#: src/app/ga-application.c:600
+msgid "It has no name and no email for your commits."
+msgstr "इसमें आपके कमिट के लिए न नाम है और न ईमेल।"
+
+#: src/app/ga-application.c:688
+msgid "Start without a window, for the icon in the top bar"
+msgstr "शीर्ष पट्टी के आइकन के लिए, बिना विंडो के शुरू करें"
+
+#: src/app/ga-diagnostics-page.c:63
+msgid "In order"
+msgstr "ठीक है"
+
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+msgid "Warning"
+msgstr "चेतावनी"
+
+#: src/app/ga-diagnostics-page.c:65
+msgid "Problem"
+msgstr "समस्या"
+
+#: src/app/ga-diagnostics-page.c:66
+msgid "Information"
+msgstr "जानकारी"
+
+#. Translators: %s is a version number, such as 2.53.0.
+#: src/app/ga-diagnostics-page.c:96
+#, c-format
+msgid "Version %s"
+msgstr "संस्करण %s"
+
+#: src/app/ga-diagnostics-page.c:108
+msgid "Looking for git…"
+msgstr "git खोजा जा रहा है…"
+
+#: src/app/ga-diagnostics-page.c:109
+msgid "Looking for GitHub CLI…"
+msgstr "GitHub CLI खोजा जा रहा है…"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Git is not installed"
+msgstr "Git स्थापित नहीं है"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Install the package “git”."
+msgstr "“git” पैकेज स्थापित करें।"
+
+#: src/app/ga-diagnostics-page.c:118
+msgid "Git is installed"
+msgstr "Git स्थापित है"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "GitHub CLI is not installed"
+msgstr "GitHub CLI स्थापित नहीं है"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "Install the package “gh”."
+msgstr "“gh” पैकेज स्थापित करें।"
+
+#: src/app/ga-diagnostics-page.c:122
+msgid "GitHub CLI is installed"
+msgstr "GitHub CLI स्थापित है"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no email for commits there"
+msgstr "Git में वहां के कमिट के लिए ईमेल नहीं है"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no name for commits there"
+msgstr "Git में वहां के कमिट के लिए नाम नहीं है"
+
+#: src/app/ga-diagnostics-page.c:156
+msgid "Git refuses to commit without one."
+msgstr "इसके बिना Git कमिट करने से मना करता है।"
+
+#. Translators: a name, as git writes it in a commit.
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Email: %s"
+msgstr "ईमेल: %s"
+
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Name: %s"
+msgstr "नाम: %s"
+
+#: src/app/ga-diagnostics-page.c:162
+msgid "From this repository’s own settings"
+msgstr "इसी रिपॉजिटरी की अपनी सेटिंग से"
+
+#. Translators: %s is the path of a file of git's settings.
+#: src/app/ga-diagnostics-page.c:165
+#, c-format
+msgid "From %s"
+msgstr "%s से"
+
+#: src/app/ga-diagnostics-page.c:177
+msgid "The profile in use has no email."
+msgstr "उपयोग में आ रही प्रोफ़ाइल में ईमेल नहीं है।"
+
+#: src/app/ga-diagnostics-page.c:178
+msgid "The profile in use has no name."
+msgstr "उपयोग में आ रही प्रोफ़ाइल में नाम नहीं है।"
+
+#: src/app/ga-diagnostics-page.c:181
+msgid "Not the email of the profile in use."
+msgstr "यह उपयोग में आ रही प्रोफ़ाइल का ईमेल नहीं है।"
+
+#: src/app/ga-diagnostics-page.c:182
+msgid "Not the name of the profile in use."
+msgstr "यह उपयोग में आ रही प्रोफ़ाइल का नाम नहीं है।"
+
+#: src/app/ga-diagnostics-page.c:201
+msgid "No repository was checked"
+msgstr "किसी रिपॉजिटरी की जांच नहीं हुई"
+
+#: src/app/ga-diagnostics-page.c:202
+msgid ""
+"A check says whose name and email a commit there would have, and who a push "
+"would be made as."
+msgstr ""
+"जांच बताती है कि वहां कमिट में किसका नाम और ईमेल होगा, और पुश किसके नाम से होगा।"
+
+#: src/app/ga-diagnostics-page.c:208
+msgid "The folder could not be checked"
+msgstr "फ़ोल्डर की जांच नहीं हो सकी"
+
+#: src/app/ga-diagnostics-page.c:211
+msgid "Checking…"
+msgstr "जांच हो रही है…"
+
+#: src/app/ga-diagnostics-page.c:215
+msgid "Not in a git repository"
+msgstr "यह git रिपॉजिटरी में नहीं है"
+
+#: src/app/ga-diagnostics-page.c:218
+msgid "A git repository"
+msgstr "एक git रिपॉजिटरी"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "No remote"
+msgstr "कोई रिमोट नहीं"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "There is nowhere to push to."
+msgstr "पुश करने के लिए कोई जगह नहीं है।"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:232
+#, c-format
+msgid "%s. Git uses what the address has, and may not ask GitHub CLI."
+msgstr ""
+"%s। Git पते में जो है उसका उपयोग करता है, और हो सकता है कि GitHub CLI से न पूछे।"
+
+#: src/app/ga-diagnostics-page.c:234
+msgid "The remote’s address has an account of its own"
+msgstr "रिमोट के पते में उसका अपना खाता है"
+
+#: src/app/ga-diagnostics-page.c:237
+msgid "No account is signed in for pushes"
+msgstr "पुश के लिए कोई खाता साइन इन नहीं है"
+
+#. The line of git's use of gh says the rest.
+#: src/app/ga-diagnostics-page.c:241
+msgid "A remote of github.com over HTTPS"
+msgstr "HTTPS पर github.com का रिमोट"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:245
+#, c-format
+msgid "Pushes are made as %s"
+msgstr "पुश %s के नाम से होते हैं"
+
+#: src/app/ga-diagnostics-page.c:251
+msgid "Pushes use an SSH key, and not this sign-in"
+msgstr "पुश SSH कुंजी का उपयोग करते हैं, इस साइन इन का नहीं"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:256
+#, c-format
+msgid "%s. This sign-in is not used there."
+msgstr "%s। वहां इस साइन इन का उपयोग नहीं होता।"
+
+#: src/app/ga-diagnostics-page.c:257
+msgid "The remote is not on github.com"
+msgstr "रिमोट github.com पर नहीं है"
+
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
+#: src/app/ga-diagnostics-page.c:592
+msgid "Check a Repository"
+msgstr "रिपॉजिटरी की जांच करें"
+
+#: src/app/ga-diagnostics-page.c:352
+msgid "_Check"
+msgstr "जांच करें (_C)"
+
+#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+msgid "No account is signed in"
+msgstr "कोई खाता साइन इन नहीं है"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:422
+#, c-format
+msgid "Signed in to GitHub as %s"
+msgstr "GitHub में %s के रूप में साइन इन है"
+
+#: src/app/ga-diagnostics-page.c:426
+msgid "The sign-in is no longer valid"
+msgstr "साइन इन अब मान्य नहीं है"
+
+#: src/app/ga-diagnostics-page.c:430
+msgid "GitHub could not be reached to check the sign-in."
+msgstr "साइन इन की जांच के लिए GitHub तक नहीं पहुंचा जा सका।"
+
+#: src/app/ga-diagnostics-page.c:434
+msgid "The sign-in is kept in the keyring"
+msgstr "साइन इन कीरिंग में रखा है"
+
+#: src/app/ga-diagnostics-page.c:440
+#, c-format
+msgid "It is kept in %s. Anyone who can read your files can use your account."
+msgstr ""
+"यह %s में रखा है। जो भी आपकी फ़ाइलें पढ़ सकता है, वह आपके खाते का उपयोग कर सकता है।"
+
+#: src/app/ga-diagnostics-page.c:442
+msgid "The sign-in is not in the keyring"
+msgstr "साइन इन कीरिंग में नहीं है"
+
+#: src/app/ga-diagnostics-page.c:443
+msgid "Anyone who can read your files can use your account."
+msgstr "जो भी आपकी फ़ाइलें पढ़ सकता है, वह आपके खाते का उपयोग कर सकता है।"
+
+#: src/app/ga-diagnostics-page.c:449
+msgid "Git uses GitHub CLI for github.com"
+msgstr "Git github.com के लिए GitHub CLI का उपयोग करता है"
+
+#: src/app/ga-diagnostics-page.c:450
+msgid "Pushing and pulling over HTTPS ask for no password."
+msgstr "HTTPS पर पुश और पुल करने में पासवर्ड नहीं मांगा जाता।"
+
+#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
+#: src/app/ga-profiles-page.c:568
+msgid "Git is not set up to use GitHub CLI"
+msgstr "Git GitHub CLI के उपयोग के लिए सेट अप नहीं है"
+
+#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+msgid "Pushing over HTTPS will ask for a password."
+msgstr "HTTPS पर पुश करने में पासवर्ड मांगा जाएगा।"
+
+#: src/app/ga-diagnostics-page.c:456
+msgid "Signing in sets it up."
+msgstr "साइन इन करने से यह सेट अप हो जाता है।"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#, c-format
+msgid "Use %s’s Name and Email"
+msgstr "%s के नाम और ईमेल का उपयोग करें"
+
+#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+msgid "Use This Account"
+msgstr "इस खाते का उपयोग करें"
+
+#: src/app/ga-diagnostics-page.c:477
+msgid "Git and GitHub CLI are not on the same account"
+msgstr "Git और GitHub CLI एक ही खाते पर नहीं हैं"
+
+#: src/app/ga-diagnostics-page.c:487
+msgid "Commits have a name and an email"
+msgstr "कमिट के लिए नाम और ईमेल है"
+
+#: src/app/ga-diagnostics-page.c:490
+msgid "Git has no name and no email for commits"
+msgstr "Git में कमिट के लिए न नाम है और न ईमेल"
+
+#: src/app/ga-diagnostics-page.c:491
+msgid "Git has no name for commits"
+msgstr "Git में कमिट के लिए नाम नहीं है"
+
+#: src/app/ga-diagnostics-page.c:492
+msgid "Git has no email for commits"
+msgstr "Git में कमिट के लिए ईमेल नहीं है"
+
+#: src/app/ga-diagnostics-page.c:493
+msgid "Git refuses to commit without them."
+msgstr "इनके बिना Git कमिट करने से मना करता है।"
+
+#: src/app/ga-diagnostics-page.c:564
+msgid "Tools"
+msgstr "टूल"
+
+#: src/app/ga-diagnostics-page.c:565
+msgid "Check Again"
+msgstr "फिर से जांच करें"
+
+#: src/app/ga-diagnostics-page.c:574
+msgid "Account and Git"
+msgstr "खाता और Git"
+
+#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+msgid "Sign In _Again"
+msgstr "फिर से साइन इन करें (_A)"
+
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+msgid "Set _Up"
+msgstr "सेट अप करें (_U)"
+
+#: src/app/ga-diagnostics-page.c:578
+msgid "_Change…"
+msgstr "बदलें (_C)…"
+
+#: src/app/ga-diagnostics-page.c:583
+msgid "Repository"
+msgstr "रिपॉजिटरी"
+
+#: src/app/ga-identity-page.c:148
+msgid "From GitHub, and keeps your own address private"
+msgstr "GitHub से, और आपका अपना पता निजी रखता है"
+
+#: src/app/ga-identity-page.c:150
+msgid "Your public email on GitHub"
+msgstr "GitHub पर आपका सार्वजनिक ईमेल"
+
+#: src/app/ga-identity-page.c:151
+msgid "Your own email on GitHub, which anyone can then see in your commits"
+msgstr "GitHub पर आपका अपना ईमेल, जिसे तब कोई भी आपके कमिट में देख सकता है"
+
+#: src/app/ga-identity-page.c:160
+msgid "Keep what git has now"
+msgstr "git में अभी जो है वही रखें"
+
+#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
+#: src/app/ga-window.c:291
+msgid "_Cancel"
+msgstr "रद्द करें (_C)"
+
+#: src/app/ga-identity-page.c:184
+msgid "Keep what the profile has now"
+msgstr "प्रोफ़ाइल में अभी जो है वही रखें"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:191
+#, c-format
+msgid ""
+"The name and email of %s. Git writes them in every commit you make once you "
+"switch to this profile."
+msgstr ""
+"%s का नाम और ईमेल। इस प्रोफ़ाइल पर जाने के बाद Git इन्हें आपके हर कमिट में लिखता है।"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:196
+#, c-format
+msgid ""
+"Signed in as %s. Git writes this name and email in every commit you make."
+msgstr "%s के रूप में साइन इन है। Git यह नाम और ईमेल आपके हर कमिट में लिखता है।"
+
+#: src/app/ga-identity-page.c:199
+msgid "Your Git Identity"
+msgstr "आपकी Git पहचान"
+
+#. The name: what there is is kept unless the person chooses the other.
+#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+msgid "Name"
+msgstr "नाम"
+
+#: src/app/ga-identity-page.c:213
+msgid "Another name"
+msgstr "दूसरा नाम"
+
+#. The email: git's, then GitHub's private address, then the account's
+#. * own, then the public one, then any other.
+#: src/app/ga-identity-page.c:224
+msgid "Email"
+msgstr "ईमेल"
+
+#: src/app/ga-identity-page.c:245
+msgid "Another address"
+msgstr "दूसरा पता"
+
+#: src/app/ga-identity-page.c:255
+msgid "_Apply"
+msgstr "लागू करें (_A)"
+
+#. Translators: a name, an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:131
+#, c-format
+msgid "Commits use %s <%s>, which is not %s’s."
+msgstr "कमिट %s <%s> का उपयोग करते हैं, जो %s का नहीं है।"
+
+#. Translators: a name or an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:135
+#, c-format
+msgid "Commits use %s, which is not %s’s."
+msgstr "कमिट %s का उपयोग करते हैं, जो %s का नहीं है।"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-profiles-page.c:138
+#, c-format
+msgid "Git has no name and email for commits, and so not %s’s."
+msgstr "Git में कमिट के लिए नाम और ईमेल नहीं है, इसलिए %s का भी नहीं।"
+
+#: src/app/ga-profiles-page.c:161
+msgid "Git and the GitHub CLI on this computer will use your account."
+msgstr "इस कंप्यूटर पर Git और GitHub CLI आपके खाते का उपयोग करेंगे।"
+
+#: src/app/ga-profiles-page.c:164
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "GitHub CLI में साइन इन है, और यहां अभी सेट अप नहीं है।"
+
+#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
+msgid "Not set up"
+msgstr "सेट अप नहीं है"
+
+#: src/app/ga-profiles-page.c:174
+msgid "Sign-in expired"
+msgstr "साइन इन की अवधि समाप्त"
+
+#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
+msgid "Active"
+msgstr "सक्रिय"
+
+#: src/app/ga-profiles-page.c:266
+msgid "_Change Name and Email…"
+msgstr "नाम और ईमेल बदलें (_C)…"
+
+#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+msgid "_Sign Out"
+msgstr "साइन आउट करें (_S)"
+
+#: src/app/ga-profiles-page.c:271
+msgid "Profile Menu"
+msgstr "प्रोफ़ाइल मेनू"
+
+#: src/app/ga-profiles-page.c:271
+msgid "Account Menu"
+msgstr "खाता मेनू"
+
+#: src/app/ga-profiles-page.c:286
+msgid "Switching"
+msgstr "बदला जा रहा है"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Commits as"
+msgstr "कमिट किसके नाम से"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Status"
+msgstr "स्थिति"
+
+#: src/app/ga-profiles-page.c:331
+msgid "There are no profiles yet."
+msgstr "अभी कोई प्रोफ़ाइल नहीं है।"
+
+#: src/app/ga-profiles-page.c:363
+msgid "No name"
+msgstr "नाम नहीं है"
+
+#: src/app/ga-profiles-page.c:363
+msgid "No email"
+msgstr "ईमेल नहीं है"
+
+#. A switch to it would end in a push that GitHub refuses.
+#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+msgid "Sign In Again"
+msgstr "फिर से साइन इन करें"
+
+#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+msgid "GitHub no longer takes this sign-in"
+msgstr "GitHub अब यह साइन इन स्वीकार नहीं करता"
+
+#: src/app/ga-profiles-page.c:376
+msgid "Switch"
+msgstr "इस पर जाएं"
+
+#: src/app/ga-profiles-page.c:463
+msgid "Git Is Not Installed"
+msgstr "Git स्थापित नहीं है"
+
+#: src/app/ga-profiles-page.c:464
+msgid "Install the package “git”, then try again."
+msgstr "“git” पैकेज स्थापित करें, फिर पुनः प्रयास करें।"
+
+#: src/app/ga-profiles-page.c:466
+msgid "GitHub CLI Is Not Installed"
+msgstr "GitHub CLI स्थापित नहीं है"
+
+#: src/app/ga-profiles-page.c:467
+msgid "Install the package “gh”, then try again."
+msgstr "“gh” पैकेज स्थापित करें, फिर पुनः प्रयास करें।"
+
+#. Whom the first three are for is set with the account.
+#: src/app/ga-profiles-page.c:546
+msgid "Sign _Out"
+msgstr "साइन आउट करें (_O)"
+
+#: src/app/ga-profiles-page.c:547
+msgid "_Use This Account"
+msgstr "इस खाते का उपयोग करें (_U)"
+
+#: src/app/ga-profiles-page.c:550
+msgid "_Sign In"
+msgstr "साइन इन करें (_S)"
+
+#: src/app/ga-profiles-page.c:605
+msgid "Active Account"
+msgstr "सक्रिय खाता"
+
+#: src/app/ga-profiles-page.c:617
+msgid "Sign in another GitHub account"
+msgstr "दूसरे GitHub खाते में साइन इन करें"
+
+#: src/app/ga-profiles-page.c:619
+msgid "Add Profile"
+msgstr "प्रोफ़ाइल जोड़ें"
+
+#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-window.c:492
+msgid "Profiles"
+msgstr "प्रोफ़ाइल"
+
+#: src/app/ga-profiles-page.c:642
+msgid "_Try Again"
+msgstr "पुनः प्रयास करें (_T)"
+
+#: src/app/ga-settings-page.c:29
+msgid "Keeps Git Accounts running when you close its window"
+msgstr "विंडो बंद करने पर भी Git Accounts को चालू रखता है"
+
+#: src/app/ga-settings-page.c:30
+msgid "Nothing on this computer shows status icons."
+msgstr "इस कंप्यूटर पर कुछ भी स्थिति आइकन नहीं दिखाता।"
+
+#: src/app/ga-settings-page.c:87
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+#: src/app/ga-settings-page.c:88
+msgid "_Show Icon in the Top Bar"
+msgstr "शीर्ष पट्टी में आइकन दिखाएं (_I)"
+
+#: src/app/ga-settings-page.c:95
+msgid "Start at _Login"
+msgstr "कंप्यूटर में लॉगिन पर शुरू करें (_L)"
+
+#: src/app/ga-settings-page.c:97
+msgid "Starts in the background, with only the icon"
+msgstr "पृष्ठभूमि में शुरू होता है, केवल आइकन के साथ"
+
+#: src/app/ga-settings-page.c:102
+msgid "Check _Git at Login"
+msgstr "कंप्यूटर में लॉगिन पर git की जांच करें (_G)"
+
+#: src/app/ga-settings-page.c:104
+msgid "Notifies you if git needs attention"
+msgstr "git पर ध्यान देने की आवश्यकता हो तो आपको सूचित करता है"
+
+#: src/app/ga-settings-page.c:109
+msgid "Warn When a Sign-In _Expires"
+msgstr "साइन इन की अवधि समाप्त होने पर चेतावनी दें (_E)"
+
+#: src/app/ga-settings-page.c:111
+msgid "Checks with GitHub once an hour"
+msgstr "हर घंटे एक बार GitHub से जांच करता है"
+
+#: src/app/ga-settings-page.c:117
+msgid "Full Reset"
+msgstr "पूर्ण रीसेट"
+
+#: src/app/ga-settings-page.c:119
+msgid "Signs out every account, removes all profiles and resets git"
+msgstr "हर खाते से साइन आउट करता है, सभी प्रोफ़ाइल हटाता है और git को रीसेट करता है"
+
+#: src/app/ga-settings-page.c:121 src/app/ga-settings-page.c:122
+msgid "Reset…"
+msgstr "रीसेट करें…"
+
+#: src/app/ga-sign-in-dialog.c:44
+msgid "Code copied"
+msgstr "कोड कॉपी हुआ"
+
+#. Enter does the next thing; the code is not left selected.
+#. * Once, as the code appears: the focus is the person's after.
+#: src/app/ga-sign-in-dialog.c:110 src/app/ga-sign-in-dialog.c:114
+msgid "Sign In to GitHub"
+msgstr "GitHub में साइन इन करें"
+
+#: src/app/ga-sign-in-dialog.c:113
+msgid "Contacting GitHub…"
+msgstr "GitHub से संपर्क हो रहा है…"
+
+#: src/app/ga-sign-in-dialog.c:118
+msgid "Setting up git…"
+msgstr "git सेट अप हो रहा है…"
+
+#: src/app/ga-sign-in-dialog.c:123
+msgid "Setting Up"
+msgstr "सेट अप"
+
+#: src/app/ga-sign-in-dialog.c:132
+msgid "Name and Email"
+msgstr "नाम और ईमेल"
+
+#: src/app/ga-sign-in-dialog.c:178
+msgid "Enter this code on github.com to let this computer use your account."
+msgstr "इस कंप्यूटर को अपने खाते का उपयोग करने देने के लिए github.com पर यह कोड दर्ज करें।"
+
+#: src/app/ga-sign-in-dialog.c:179
+msgid "Copy Code and _Open GitHub"
+msgstr "कोड कॉपी करें और GitHub खोलें (_O)"
+
+#: src/app/ga-sign-in-dialog.c:191
+msgid "Copy Code"
+msgstr "कोड कॉपी करें"
+
+#: src/app/ga-window.c:45
+msgid "GitHub could not be reached. Check the network and try again."
+msgstr "GitHub तक नहीं पहुंचा जा सका। नेटवर्क जांचें और पुनः प्रयास करें।"
+
+#: src/app/ga-window.c:47
+msgid "The sign-in ran out of time. Try again."
+msgstr "साइन इन का समय समाप्त हो गया। पुनः प्रयास करें।"
+
+#: src/app/ga-window.c:112
+msgid "Start at Login?"
+msgstr "कंप्यूटर में लॉगिन पर शुरू करें?"
+
+#: src/app/ga-window.c:113
+msgid ""
+"Git Accounts can start in the background when you log in, with its icon in "
+"the top bar to switch accounts."
+msgstr ""
+"आपके कंप्यूटर में लॉगिन करने पर Git Accounts पृष्ठभूमि में शुरू हो सकता है, खाते बदलने के लिए "
+"शीर्ष पट्टी में अपने आइकन के साथ।"
+
+#: src/app/ga-window.c:114
+msgid "_Not Now"
+msgstr "अभी नहीं (_N)"
+
+#: src/app/ga-window.c:114
+msgid "_Start at Login"
+msgstr "लॉगिन पर शुरू करें (_S)"
+
+#: src/app/ga-window.c:150
+msgid "_Dismiss"
+msgstr "खारिज करें (_D)"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-window.c:233
+#, c-format
+msgid ""
+"%s is signed out of GitHub CLI on this computer and its token is revoked."
+msgstr ""
+"%s को इस कंप्यूटर पर GitHub CLI से साइन आउट किया जाता है और उसका टोकन निरस्त किया "
+"जाता है।"
+
+#: src/app/ga-window.c:238
+msgid ""
+"Signing out makes another account the active one, with its name and email."
+msgstr "साइन आउट करने से दूसरा खाता, अपने नाम और ईमेल के साथ, सक्रिय हो जाता है।"
+
+#: src/app/ga-window.c:241
+msgid "Your name and email stay in git."
+msgstr "आपका नाम और ईमेल git में बने रहते हैं।"
+
+#: src/app/ga-window.c:244
+msgid "Sign Out of GitHub?"
+msgstr "GitHub से साइन आउट करें?"
+
+#. Translators: %s is the logins of one or more GitHub accounts.
+#: src/app/ga-window.c:284
+#, c-format
+msgid ""
+"Every GitHub account is signed out of GitHub CLI on this computer, also in "
+"the terminal, and its token is revoked: %s."
+msgstr ""
+"हर GitHub खाते को इस कंप्यूटर पर GitHub CLI से, टर्मिनल में भी, साइन आउट किया जाता है "
+"और उसका टोकन निरस्त किया जाता है: %s।"
+
+#: src/app/ga-window.c:288
+msgid ""
+"All profiles are removed, and the name and email are taken out of git’s "
+"global settings, also ones you set yourself. This cannot be undone."
+msgstr ""
+"सभी प्रोफ़ाइल हटाई जाती हैं, और नाम और ईमेल git की वैश्विक सेटिंग से निकाल दिए जाते हैं, "
+"वे भी जो आपने स्वयं सेट किए हैं। इसे पूर्ववत नहीं किया जा सकता।"
+
+#: src/app/ga-window.c:290
+msgid "Reset Git Accounts?"
+msgstr "Git Accounts रीसेट करें?"
+
+#: src/app/ga-window.c:291
+msgid "_Reset"
+msgstr "रीसेट करें (_R)"
+
+#: src/app/ga-window.c:439
+msgid "_About Git Accounts"
+msgstr "Git Accounts का परिचय (_A)"
+
+#: src/app/ga-window.c:440
+msgid "_Quit"
+msgstr "बंद करें (_Q)"
+
+#: src/app/ga-window.c:444
+msgid "Main Menu"
+msgstr "मुख्य मेनू"
+
+#: src/app/ga-window.c:450
+msgid "Pages"
+msgstr "पृष्ठ"
+
+#: src/app/ga-window.c:494
+msgid "Diagnostics"
+msgstr "निदान"
+
+#: src/app/ga-window.c:496
+msgid "Settings"
+msgstr "सेटिंग"
+
+#: src/core/ga-gh.c:66
+msgid "GitHub CLI is not installed."
+msgstr "GitHub CLI स्थापित नहीं है।"
+
+#: src/core/ga-gh.c:80
+msgid "GitHub CLI failed."
+msgstr "GitHub CLI विफल रहा।"
+
+#: src/core/ga-gh.c:193
+msgid "GitHub CLI did not say its version."
+msgstr "GitHub CLI ने अपना संस्करण नहीं बताया।"
+
+#: src/core/ga-gh.c:435
+msgid "The sign-in was cancelled."
+msgstr "साइन इन रद्द किया गया।"
+
+#: src/core/ga-gh.c:437
+msgid "GitHub gave no code to sign in with."
+msgstr "GitHub ने साइन इन करने के लिए कोई कोड नहीं दिया।"
+
+#: src/core/ga-gh.c:439 src/core/ga-gh.c:443
+msgid "The sign-in ran out of time."
+msgstr "साइन इन का समय समाप्त हो गया।"
+
+#: src/core/ga-gh.c:448
+msgid "GitHub CLI could not sign in."
+msgstr "GitHub CLI साइन इन नहीं कर सका।"
+
+#: src/core/ga-gh-parse.c:130 src/core/ga-gh-parse.c:209
+#: src/core/ga-gh-parse.c:216
+msgid "GitHub CLI answered with something unexpected."
+msgstr "GitHub CLI ने अप्रत्याशित उत्तर दिया।"
+
+#: src/core/ga-gh-parse.c:267
+msgid "GitHub did not say whose account this is."
+msgstr "GitHub ने नहीं बताया कि यह किसका खाता है।"
+
+#: src/core/ga-git.c:101 src/core/ga-git.c:339 src/core/ga-repository.c:366
+msgid "Git is not installed."
+msgstr "Git स्थापित नहीं है।"
+
+#: src/core/ga-git.c:127 src/core/ga-git.c:209 src/core/ga-git.c:269
+msgid "git failed."
+msgstr "git विफल रहा।"
+
+#: src/core/ga-git.c:323
+msgid "git did not say its version."
+msgstr "git ने अपना संस्करण नहीं बताया।"
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The email cannot be empty."
+msgstr "ईमेल खाली नहीं हो सकता।"
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The name cannot be empty."
+msgstr "नाम खाली नहीं हो सकता।"
+
+#: src/core/ga-identity.c:98
+msgid "The email cannot have a line break in it."
+msgstr "ईमेल में पंक्ति विराम नहीं हो सकता।"
+
+#: src/core/ga-identity.c:99
+msgid "The name cannot have a line break in it."
+msgstr "नाम में पंक्ति विराम नहीं हो सकता।"
+
+#: src/core/ga-identity.c:101 src/core/ga-identity.c:107
+msgid "This does not look like an email address."
+msgstr "यह ईमेल पता नहीं लगता।"
+
+#: src/core/ga-profile.c:167
+#, c-format
+msgid "The profiles file, %s, cannot be used: %s"
+msgstr "प्रोफ़ाइल फ़ाइल, %s, का उपयोग नहीं किया जा सकता: %s"
+
+#: src/core/ga-profile.c:199
+msgid "it does not say which version it is."
+msgstr "यह नहीं बताती कि वह किस संस्करण की है।"
+
+#: src/core/ga-profile.c:201
+msgid "it was written by another version of Git Accounts."
+msgstr "इसे Git Accounts के किसी दूसरे संस्करण ने लिखा था।"
+
+#: src/core/ga-profile.c:388
+msgid "The profiles file cannot be used."
+msgstr "प्रोफ़ाइल फ़ाइल का उपयोग नहीं किया जा सकता।"
+
+#: src/core/ga-profile.c:402
+#, c-format
+msgid "The folder %s cannot be made: %s"
+msgstr "फ़ोल्डर %s नहीं बनाया जा सकता: %s"
+
+#: src/core/ga-profile.c:419
+#, c-format
+msgid "The profiles file, %s, cannot be deleted: %s"
+msgstr "प्रोफ़ाइल फ़ाइल, %s, नहीं मिटाई जा सकती: %s"
+
+#: src/core/ga-session.c:605
+msgid "GitHub CLI has no account signed in."
+msgstr "GitHub CLI में कोई खाता साइन इन नहीं है।"
+
+#: src/core/ga-session.c:627
+#, c-format
+msgid ""
+"%s is already here. To add another account, choose it in the browser when "
+"GitHub asks who you are."
+msgstr ""
+"%s पहले से यहां है। दूसरा खाता जोड़ने के लिए, जब GitHub पूछे कि आप कौन हैं तब ब्राउज़र में "
+"उसे चुनें।"
+
+#: src/core/ga-session.c:1170
+#, c-format
+msgid "The reset did not finish. Still signed in: %s. %s"
+msgstr "रीसेट पूरा नहीं हुआ। अब भी साइन इन हैं: %s। %s"
+
+#: src/core/ga-session.c:1407
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to switch to it."
+msgstr ""
+"GitHub अब %s का साइन इन स्वीकार नहीं करता। इस पर जाने के लिए फिर से साइन इन करें।"

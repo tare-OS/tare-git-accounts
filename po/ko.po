@@ -1,0 +1,1177 @@
+# Korean translation of Git Accounts.
+# This file is distributed under the same license as the tare-git-accounts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-git-accounts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"PO-Revision-Date: 2027-01-01 12:00+0000\n"
+"Last-Translator: Tare\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
+#: src/app/ga-application.c:494 src/app/ga-application.c:509
+#: src/app/ga-window.c:488 src/app/ga-window.c:545
+msgid "Git Accounts"
+msgstr "Git Accounts"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:4
+msgid "Show the Git Accounts icon in the top bar"
+msgstr "맨 위 표시줄에 Git Accounts 아이콘을 표시합니다"
+
+#: data/dev.tareos.GitAccounts.desktop.in:4
+msgid "GitHub Sign-In"
+msgstr "GitHub 로그인"
+
+#: data/dev.tareos.GitAccounts.desktop.in:5
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:7
+msgid "Sign in to GitHub and set up git"
+msgstr "GitHub에 로그인하고 git을 설정합니다"
+
+#. Translators: search terms to find this app. Do not translate or localize the semicolons. The list must end with a semicolon.
+#: data/dev.tareos.GitAccounts.desktop.in:7
+msgid "git;github;gh;account;identity;sign in;login;commit;"
+msgstr "git;github;gh;계정;신원;로그인;접속;commit;"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:6
+msgid "Show an icon in the top bar"
+msgstr "맨 위 표시줄에 아이콘 표시"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:7
+msgid ""
+"With the icon, Git Accounts keeps running in the background when its window "
+"is closed. Without it, closing the window quits."
+msgstr ""
+"아이콘을 표시하면 창을 닫아도 Git Accounts가 백그라운드에서 계속 실행됩니다. "
+"아이콘을 표시하지 않으면 창을 닫을 때 끝납니다."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:11
+msgid "Start when the person logs in"
+msgstr "사용자가 컴퓨터에 로그인할 때 시작"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:12
+msgid ""
+"Git Accounts starts in the background, with its icon in the top bar and no "
+"window. This has no effect without the icon, or while no account is set up. "
+"While nobody has set it, the window asks once an account is set up."
+msgstr ""
+"Git Accounts가 창 없이 맨 위 표시줄에 아이콘만 표시하고 백그라운드에서 시작합"
+"니다. 아이콘을 표시하지 않거나 설정된 계정이 없으면 효과가 없습니다. 아직 아"
+"무도 이 값을 정하지 않았으면, 계정을 설정했을 때 창에서 물어봅니다."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:16
+msgid "Check git when starting at login"
+msgstr "컴퓨터에 로그인하며 시작할 때 git 검사"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:17
+msgid ""
+"Git Accounts sends a notification if git is not installed, has no name or "
+"email, or does not use GitHub CLI for github.com. This has no effect unless "
+"it starts at login."
+msgstr ""
+"git이 설치되어 있지 않거나, 이름 또는 전자메일이 없거나, github.com에 GitHub "
+"CLI를 사용하지 않으면 Git Accounts가 알림을 보냅니다. 컴퓨터에 로그인할 때 시"
+"작하지 않으면 효과가 없습니다."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:21
+msgid "Warn when a GitHub sign-in expires"
+msgstr "GitHub 로그인이 만료되면 경고"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:22
+msgid ""
+"While Git Accounts runs in the background, it asks GitHub once an hour "
+"whether it still takes the sign-in of each profile, and sends a notification "
+"if not. This has no effect without the icon."
+msgstr ""
+"Git Accounts가 백그라운드에서 실행되는 동안, 각 프로필의 로그인을 아직 받는"
+"지 한 시간에 한 번 GitHub에 묻고, 받지 않으면 알림을 보냅니다. 아이콘을 표시"
+"하지 않으면 효과가 없습니다."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:26
+msgid "Ask a new user whether to set up git and GitHub"
+msgstr "새 사용자에게 git과 GitHub를 설정할지 묻기"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:27
+msgid ""
+"At login, one notification asks it if no account is set up. Git Accounts "
+"then turns this off, so that it does not ask again. The window has no switch "
+"for it."
+msgstr ""
+"설정된 계정이 없으면 컴퓨터에 로그인할 때 알림으로 한 번 물어봅니다. 그런 다"
+"음 다시 묻지 않도록 Git Accounts가 이 설정을 끕니다. 창에는 이 설정을 바꾸는 "
+"스위치가 없습니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:9
+msgid ""
+"Git Accounts signs you in to GitHub and leaves git ready to use: after it, "
+"pushing and pulling over HTTPS ask for no password, and your commits carry "
+"your name and email."
+msgstr ""
+"Git Accounts는 GitHub에 로그인하고 git을 바로 쓸 수 있게 준비합니다. 그 뒤에"
+"는 HTTPS로 푸시하고 풀할 때 암호를 묻지 않고, 커밋에 내 이름과 전자메일이 들"
+"어갑니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:10
+msgid ""
+"You sign in through the browser, with a one-time code that the window shows. "
+"Git Accounts then offers your name and a choice of email, the private "
+"address that GitHub gives every account or your own, and never replaces a "
+"name or email that git already has without asking. It keeps no password "
+"itself: the GitHub CLI holds the sign-in, in the keyring."
+msgstr ""
+"창에 표시되는 일회용 코드를 사용해 브라우저에서 로그인합니다. 그러면 Git "
+"Accounts가 이름을 제안하고, GitHub가 모든 계정에 제공하는 비공개 주소와 본인 "
+"주소 중에서 전자메일을 고르게 합니다. git에 이미 있는 이름이나 전자메일은 묻"
+"지 않고 바꾸는 일이 없습니다. Git Accounts는 암호를 보관하지 않습니다. 로그"
+"인 정보는 GitHub CLI가 키 모음에 보관합니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:11
+msgid ""
+"You can sign in more than one account, such as a personal and a work one, "
+"and switch between them. A switch changes the account that GitHub’s tools "
+"use and the name and email of your commits together, for the whole computer."
+msgstr ""
+"개인용과 업무용처럼 둘 이상의 계정으로 로그인하고 계정을 전환할 수 있습니다. "
+"전환하면 GitHub 도구가 사용하는 계정과 커밋의 이름 및 전자메일이 컴퓨터 전체"
+"에서 함께 바뀝니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:12
+msgid ""
+"An icon in the top bar shows which account is in use, and its menu switches "
+"to another. Git Accounts can also check a repository: whose name and email a "
+"commit there would have, and who a push would be made as."
+msgstr ""
+"맨 위 표시줄의 아이콘에서 사용 중인 계정을 볼 수 있고, 아이콘 메뉴에서 다른 "
+"계정으로 전환할 수 있습니다. Git Accounts로 저장소를 검사할 수도 있습니다. 그"
+"곳의 커밋에 누구의 이름과 전자메일이 들어가는지, 푸시를 누구의 계정으로 하는"
+"지 알려 줍니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:17
+msgid "Tare"
+msgstr "Tare"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:37
+msgid "More control over how Git Accounts runs, and a way to start over:"
+msgstr ""
+"Git Accounts의 실행 방식을 더 자세히 조절할 수 있고, 처음부터 다시 시작할 수"
+"도 있습니다:"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:39
+msgid ""
+"Git Accounts starts at login only if you say yes. It asks once an account is "
+"set up, and Settings has a switch for it."
+msgstr ""
+"동의한 경우에만 컴퓨터에 로그인할 때 Git Accounts가 시작합니다. 계정을 설정했"
+"을 때 물어보며, 설정에도 스위치가 있습니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:40
+msgid ""
+"When it starts at login, it checks git and notifies you if something needs "
+"attention. You can turn that off in Settings."
+msgstr ""
+"컴퓨터에 로그인할 때 시작하면 git을 검사하고, 확인이 필요한 사항이 있으면 알"
+"립니다. 이 기능은 설정에서 끌 수 있습니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:41
+msgid ""
+"While it runs in the background, it notifies you if a GitHub sign-in "
+"expires. You can turn that off in Settings."
+msgstr ""
+"백그라운드에서 실행되는 동안 GitHub 로그인이 만료되면 알립니다. 이 기능은 설"
+"정에서 끌 수 있습니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:42
+msgid ""
+"If no account is set up, a notification at login asks once whether to set up "
+"git and GitHub."
+msgstr ""
+"설정된 계정이 없으면, 컴퓨터에 로그인할 때 git과 GitHub를 설정할지 알림으로 "
+"한 번 물어봅니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:43
+msgid ""
+"A full reset signs out every GitHub account, removes the profiles and takes "
+"your name and email out of git."
+msgstr ""
+"전체 초기화는 모든 GitHub 계정에서 로그아웃하고, 프로필을 제거하고, git에서 "
+"이름과 전자메일을 제거합니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:44
+msgid ""
+"You can choose between GitHub’s private address and your own email for your "
+"commits, also when yours is not public. Signing in now asks GitHub for "
+"permission to read your email addresses."
+msgstr ""
+"커밋에 사용할 전자메일로 GitHub의 비공개 주소와 본인 전자메일 중에서 고를 수 "
+"있습니다. 본인 전자메일이 공개되어 있지 않아도 됩니다. 이제 로그인할 때 전자"
+"메일 주소를 읽을 권한을 GitHub에 요청합니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:45
+msgid ""
+"When you are offline, Git Accounts no longer says that your sign-in expired, "
+"and you can still switch accounts."
+msgstr ""
+"오프라인일 때 Git Accounts가 더 이상 로그인이 만료되었다고 표시하지 않으며, "
+"계정도 계속 전환할 수 있습니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid "The window opens tall enough for the Diagnostics page."
+msgstr "진단 페이지가 다 들어가는 높이로 창이 열립니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid "Git Accounts is translated into many languages."
+msgstr "Git Accounts를 여러 언어로 번역했습니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+msgid ""
+"The first release: GitHub accounts signed in from the window, with git set "
+"up to use the one you choose, and a switch between them."
+msgstr ""
+"첫 번째 릴리스: 창에서 GitHub 계정에 로그인하고, 선택한 계정을 사용하도록 git"
+"을 설정하고, 계정을 전환할 수 있습니다."
+
+#: src/app/ga-application.c:123
+msgid "GitHub sign-in expired"
+msgstr "GitHub 로그인 만료됨"
+
+#. Translators: %s is the login of a GitHub account, or several with commas between them.
+#: src/app/ga-application.c:125
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to push and pull."
+msgstr ""
+"GitHub에서 다음 계정의 로그인을 더 이상 받지 않습니다: %s. 푸시하고 풀하려면 "
+"다시 로그인하십시오."
+
+#. Translators: an entry of the top-bar menu: a person's name, then their GitHub login.
+#: src/app/ga-application.c:235
+#, c-format
+msgid "%s (%s)"
+msgstr "%s(%s)"
+
+#: src/app/ga-application.c:247
+msgid "Sign In…"
+msgstr "로그인…"
+
+#: src/app/ga-application.c:252
+msgid "Open Git Accounts"
+msgstr "Git Accounts 열기"
+
+#: src/app/ga-application.c:254
+msgid "Quit"
+msgstr "끝내기"
+
+#. The icon in the top bar is Git's logo: its licence asks that its
+#. * author is named, and its owners that nobody is led to think that
+#. * this is their app.
+#: src/app/ga-application.c:393
+msgid "Top-Bar Icon"
+msgstr "맨 위 표시줄 아이콘"
+
+#: src/app/ga-application.c:394
+msgid ""
+"Licensed under the Creative Commons Attribution 3.0 Unported License: "
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Shown in one colour. Git and the Git logo are trademarks of Software Freedom "
+"Conservancy, held for the Git project. Git Accounts is not part of the Git "
+"project and is not endorsed by it."
+msgstr ""
+"Creative Commons Attribution 3.0 Unported 라이선스로 배포합니다: https://"
+"creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"한 가지 색으로 표시했습니다. Git 및 Git 로고는 Software Freedom Conservancy"
+"가 Git 프로젝트를 위해 보유한 상표입니다. Git Accounts는 Git 프로젝트의 일부"
+"가 아니며, Git 프로젝트의 보증을 받지 않았습니다."
+
+#: src/app/ga-application.c:538
+msgid "Set up git and GitHub?"
+msgstr "git과 GitHub를 설정하시겠습니까?"
+
+#: src/app/ga-application.c:539
+msgid ""
+"Sign in once, and git is ready to push and puts your name on your commits."
+msgstr ""
+"한 번만 로그인하면 git으로 푸시할 준비가 되고, 커밋에 내 이름이 들어갑니다."
+
+#: src/app/ga-application.c:540
+msgid "Set Up"
+msgstr "설정하기"
+
+#: src/app/ga-application.c:560
+msgid "Git needs attention"
+msgstr "Git을 확인해야 합니다"
+
+#: src/app/ga-application.c:580
+msgid ""
+"It does not use GitHub CLI for github.com, so a push may ask for a password."
+msgstr ""
+"github.com에 GitHub CLI를 사용하지 않아서, 푸시할 때 암호를 물을 수 있습니다."
+
+#: src/app/ga-application.c:598
+msgid "It has no email for your commits."
+msgstr "커밋에 사용할 전자메일이 없습니다."
+
+#: src/app/ga-application.c:599
+msgid "It has no name for your commits."
+msgstr "커밋에 사용할 이름이 없습니다."
+
+#: src/app/ga-application.c:600
+msgid "It has no name and no email for your commits."
+msgstr "커밋에 사용할 이름과 전자메일이 없습니다."
+
+#: src/app/ga-application.c:688
+msgid "Start without a window, for the icon in the top bar"
+msgstr "맨 위 표시줄 아이콘을 위해 창 없이 시작"
+
+#: src/app/ga-diagnostics-page.c:63
+msgid "In order"
+msgstr "이상 없음"
+
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+msgid "Warning"
+msgstr "경고"
+
+#: src/app/ga-diagnostics-page.c:65
+msgid "Problem"
+msgstr "문제"
+
+#: src/app/ga-diagnostics-page.c:66
+msgid "Information"
+msgstr "정보"
+
+#. Translators: %s is a version number, such as 2.53.0.
+#: src/app/ga-diagnostics-page.c:96
+#, c-format
+msgid "Version %s"
+msgstr "버전 %s"
+
+#: src/app/ga-diagnostics-page.c:108
+msgid "Looking for git…"
+msgstr "git을 찾는 중…"
+
+#: src/app/ga-diagnostics-page.c:109
+msgid "Looking for GitHub CLI…"
+msgstr "GitHub CLI를 찾는 중…"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Git is not installed"
+msgstr "Git이 설치되어 있지 않습니다"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Install the package “git”."
+msgstr "“git” 패키지를 설치하십시오."
+
+#: src/app/ga-diagnostics-page.c:118
+msgid "Git is installed"
+msgstr "Git이 설치되어 있습니다"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "GitHub CLI is not installed"
+msgstr "GitHub CLI가 설치되어 있지 않습니다"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "Install the package “gh”."
+msgstr "“gh” 패키지를 설치하십시오."
+
+#: src/app/ga-diagnostics-page.c:122
+msgid "GitHub CLI is installed"
+msgstr "GitHub CLI가 설치되어 있습니다"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no email for commits there"
+msgstr "Git에 그곳의 커밋에 쓸 전자메일이 없습니다"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no name for commits there"
+msgstr "Git에 그곳의 커밋에 쓸 이름이 없습니다"
+
+#: src/app/ga-diagnostics-page.c:156
+msgid "Git refuses to commit without one."
+msgstr "이 정보가 없으면 Git이 커밋을 거부합니다."
+
+#. Translators: a name, as git writes it in a commit.
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Email: %s"
+msgstr "전자메일: %s"
+
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Name: %s"
+msgstr "이름: %s"
+
+#: src/app/ga-diagnostics-page.c:162
+msgid "From this repository’s own settings"
+msgstr "이 저장소 자체의 설정에서 가져옴"
+
+#. Translators: %s is the path of a file of git's settings.
+#: src/app/ga-diagnostics-page.c:165
+#, c-format
+msgid "From %s"
+msgstr "%s에서 가져옴"
+
+#: src/app/ga-diagnostics-page.c:177
+msgid "The profile in use has no email."
+msgstr "사용 중인 프로필에 전자메일이 없습니다."
+
+#: src/app/ga-diagnostics-page.c:178
+msgid "The profile in use has no name."
+msgstr "사용 중인 프로필에 이름이 없습니다."
+
+#: src/app/ga-diagnostics-page.c:181
+msgid "Not the email of the profile in use."
+msgstr "사용 중인 프로필의 전자메일이 아닙니다."
+
+#: src/app/ga-diagnostics-page.c:182
+msgid "Not the name of the profile in use."
+msgstr "사용 중인 프로필의 이름이 아닙니다."
+
+#: src/app/ga-diagnostics-page.c:201
+msgid "No repository was checked"
+msgstr "검사한 저장소가 없습니다"
+
+#: src/app/ga-diagnostics-page.c:202
+msgid ""
+"A check says whose name and email a commit there would have, and who a push "
+"would be made as."
+msgstr ""
+"검사하면 그곳의 커밋에 누구의 이름과 전자메일이 들어가는지, 푸시를 누구의 계"
+"정으로 하는지 알 수 있습니다."
+
+#: src/app/ga-diagnostics-page.c:208
+msgid "The folder could not be checked"
+msgstr "폴더를 검사할 수 없습니다"
+
+#: src/app/ga-diagnostics-page.c:211
+msgid "Checking…"
+msgstr "검사하는 중…"
+
+#: src/app/ga-diagnostics-page.c:215
+msgid "Not in a git repository"
+msgstr "git 저장소 안이 아닙니다"
+
+#: src/app/ga-diagnostics-page.c:218
+msgid "A git repository"
+msgstr "git 저장소입니다"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "No remote"
+msgstr "리모트 없음"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "There is nowhere to push to."
+msgstr "푸시할 곳이 없습니다."
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:232
+#, c-format
+msgid "%s. Git uses what the address has, and may not ask GitHub CLI."
+msgstr ""
+"%s. Git은 주소에 들어 있는 계정을 사용하며, GitHub CLI에 묻지 않을 수 있습니"
+"다."
+
+#: src/app/ga-diagnostics-page.c:234
+msgid "The remote’s address has an account of its own"
+msgstr "리모트 주소에 별도의 계정이 들어 있습니다"
+
+#: src/app/ga-diagnostics-page.c:237
+msgid "No account is signed in for pushes"
+msgstr "푸시에 사용할 로그인된 계정이 없습니다"
+
+#. The line of git's use of gh says the rest.
+#: src/app/ga-diagnostics-page.c:241
+msgid "A remote of github.com over HTTPS"
+msgstr "HTTPS를 사용하는 github.com 리모트"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:245
+#, c-format
+msgid "Pushes are made as %s"
+msgstr "%s 계정으로 푸시합니다"
+
+#: src/app/ga-diagnostics-page.c:251
+msgid "Pushes use an SSH key, and not this sign-in"
+msgstr "푸시에 이 로그인이 아니라 SSH 키를 사용합니다"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:256
+#, c-format
+msgid "%s. This sign-in is not used there."
+msgstr "%s. 그곳에서는 이 로그인을 사용하지 않습니다."
+
+#: src/app/ga-diagnostics-page.c:257
+msgid "The remote is not on github.com"
+msgstr "리모트가 github.com에 있지 않습니다"
+
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
+#: src/app/ga-diagnostics-page.c:592
+msgid "Check a Repository"
+msgstr "저장소 검사"
+
+#: src/app/ga-diagnostics-page.c:352
+msgid "_Check"
+msgstr "검사(_C)"
+
+#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+msgid "No account is signed in"
+msgstr "로그인한 계정이 없습니다"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:422
+#, c-format
+msgid "Signed in to GitHub as %s"
+msgstr "GitHub에 %s 계정으로 로그인했습니다"
+
+#: src/app/ga-diagnostics-page.c:426
+msgid "The sign-in is no longer valid"
+msgstr "로그인이 더 이상 유효하지 않습니다"
+
+#: src/app/ga-diagnostics-page.c:430
+msgid "GitHub could not be reached to check the sign-in."
+msgstr "GitHub에 연결할 수 없어 로그인을 확인하지 못했습니다."
+
+#: src/app/ga-diagnostics-page.c:434
+msgid "The sign-in is kept in the keyring"
+msgstr "로그인 정보를 키 모음에 보관합니다"
+
+#: src/app/ga-diagnostics-page.c:440
+#, c-format
+msgid "It is kept in %s. Anyone who can read your files can use your account."
+msgstr ""
+"%s에 보관합니다. 내 파일을 읽을 수 있는 사람은 누구나 내 계정을 사용할 수 있"
+"습니다."
+
+#: src/app/ga-diagnostics-page.c:442
+msgid "The sign-in is not in the keyring"
+msgstr "로그인 정보가 키 모음에 없습니다"
+
+#: src/app/ga-diagnostics-page.c:443
+msgid "Anyone who can read your files can use your account."
+msgstr "내 파일을 읽을 수 있는 사람은 누구나 내 계정을 사용할 수 있습니다."
+
+#: src/app/ga-diagnostics-page.c:449
+msgid "Git uses GitHub CLI for github.com"
+msgstr "Git이 github.com에 GitHub CLI를 사용합니다"
+
+#: src/app/ga-diagnostics-page.c:450
+msgid "Pushing and pulling over HTTPS ask for no password."
+msgstr "HTTPS로 푸시하고 풀할 때 암호를 묻지 않습니다."
+
+#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
+#: src/app/ga-profiles-page.c:568
+msgid "Git is not set up to use GitHub CLI"
+msgstr "Git이 GitHub CLI를 사용하도록 설정되어 있지 않습니다"
+
+#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+msgid "Pushing over HTTPS will ask for a password."
+msgstr "HTTPS로 푸시할 때 암호를 묻습니다."
+
+#: src/app/ga-diagnostics-page.c:456
+msgid "Signing in sets it up."
+msgstr "로그인하면 설정됩니다."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#, c-format
+msgid "Use %s’s Name and Email"
+msgstr "%s의 이름과 전자메일 사용"
+
+#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+msgid "Use This Account"
+msgstr "이 계정 사용"
+
+#: src/app/ga-diagnostics-page.c:477
+msgid "Git and GitHub CLI are not on the same account"
+msgstr "Git과 GitHub CLI의 계정이 서로 다릅니다"
+
+#: src/app/ga-diagnostics-page.c:487
+msgid "Commits have a name and an email"
+msgstr "커밋에 사용할 이름과 전자메일이 있습니다"
+
+#: src/app/ga-diagnostics-page.c:490
+msgid "Git has no name and no email for commits"
+msgstr "Git에 커밋용 이름과 전자메일이 없습니다"
+
+#: src/app/ga-diagnostics-page.c:491
+msgid "Git has no name for commits"
+msgstr "Git에 커밋용 이름이 없습니다"
+
+#: src/app/ga-diagnostics-page.c:492
+msgid "Git has no email for commits"
+msgstr "Git에 커밋용 전자메일이 없습니다"
+
+#: src/app/ga-diagnostics-page.c:493
+msgid "Git refuses to commit without them."
+msgstr "이 정보가 없으면 Git이 커밋을 거부합니다."
+
+#: src/app/ga-diagnostics-page.c:564
+msgid "Tools"
+msgstr "도구"
+
+#: src/app/ga-diagnostics-page.c:565
+msgid "Check Again"
+msgstr "다시 검사"
+
+#: src/app/ga-diagnostics-page.c:574
+msgid "Account and Git"
+msgstr "계정 및 Git"
+
+#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+msgid "Sign In _Again"
+msgstr "다시 로그인(_A)"
+
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+msgid "Set _Up"
+msgstr "설정하기(_U)"
+
+#: src/app/ga-diagnostics-page.c:578
+msgid "_Change…"
+msgstr "바꾸기(_C)…"
+
+#: src/app/ga-diagnostics-page.c:583
+msgid "Repository"
+msgstr "저장소"
+
+#: src/app/ga-identity-page.c:148
+msgid "From GitHub, and keeps your own address private"
+msgstr "GitHub에서 제공하며, 본인 주소는 공개하지 않습니다"
+
+#: src/app/ga-identity-page.c:150
+msgid "Your public email on GitHub"
+msgstr "GitHub에 공개된 내 전자메일"
+
+#: src/app/ga-identity-page.c:151
+msgid "Your own email on GitHub, which anyone can then see in your commits"
+msgstr ""
+"GitHub에 등록된 본인 전자메일. 누구나 커밋에서 이 주소를 볼 수 있게 됩니다"
+
+#: src/app/ga-identity-page.c:160
+msgid "Keep what git has now"
+msgstr "git에 지금 있는 값 유지"
+
+#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
+#: src/app/ga-window.c:291
+msgid "_Cancel"
+msgstr "취소(_C)"
+
+#: src/app/ga-identity-page.c:184
+msgid "Keep what the profile has now"
+msgstr "프로필에 지금 있는 값 유지"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:191
+#, c-format
+msgid ""
+"The name and email of %s. Git writes them in every commit you make once you "
+"switch to this profile."
+msgstr ""
+"%s의 이름과 전자메일입니다. 이 프로필로 전환하면 이후 만드는 모든 커밋에 Git"
+"이 이 정보를 기록합니다."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:196
+#, c-format
+msgid ""
+"Signed in as %s. Git writes this name and email in every commit you make."
+msgstr ""
+"%s 계정으로 로그인했습니다. 만드는 모든 커밋에 Git이 이 이름과 전자메일을 기"
+"록합니다."
+
+#: src/app/ga-identity-page.c:199
+msgid "Your Git Identity"
+msgstr "내 Git 신원 정보"
+
+#. The name: what there is is kept unless the person chooses the other.
+#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+msgid "Name"
+msgstr "이름"
+
+#: src/app/ga-identity-page.c:213
+msgid "Another name"
+msgstr "다른 이름"
+
+#. The email: git's, then GitHub's private address, then the account's
+#. * own, then the public one, then any other.
+#: src/app/ga-identity-page.c:224
+msgid "Email"
+msgstr "전자메일"
+
+#: src/app/ga-identity-page.c:245
+msgid "Another address"
+msgstr "다른 주소"
+
+#: src/app/ga-identity-page.c:255
+msgid "_Apply"
+msgstr "적용(_A)"
+
+#. Translators: a name, an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:131
+#, c-format
+msgid "Commits use %s <%s>, which is not %s’s."
+msgstr "커밋이 %s <%s> 명의로 기록되며, 이는 %s의 정보가 아닙니다."
+
+#. Translators: a name or an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:135
+#, c-format
+msgid "Commits use %s, which is not %s’s."
+msgstr "커밋에 %s 값을 사용하며, 이는 %s의 정보가 아닙니다."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-profiles-page.c:138
+#, c-format
+msgid "Git has no name and email for commits, and so not %s’s."
+msgstr ""
+"Git에 커밋용 이름과 전자메일이 없으므로, %s의 정보도 사용하지 않습니다."
+
+#: src/app/ga-profiles-page.c:161
+msgid "Git and the GitHub CLI on this computer will use your account."
+msgstr "이 컴퓨터의 Git과 GitHub CLI가 내 계정을 사용하게 됩니다."
+
+#: src/app/ga-profiles-page.c:164
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "GitHub CLI에는 로그인했지만, 여기에서는 아직 설정하지 않았습니다."
+
+#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
+msgid "Not set up"
+msgstr "설정되지 않음"
+
+#: src/app/ga-profiles-page.c:174
+msgid "Sign-in expired"
+msgstr "로그인 만료됨"
+
+#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
+msgid "Active"
+msgstr "사용 중"
+
+#: src/app/ga-profiles-page.c:266
+msgid "_Change Name and Email…"
+msgstr "이름과 전자메일 바꾸기(_C)…"
+
+#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+msgid "_Sign Out"
+msgstr "로그아웃(_S)"
+
+#: src/app/ga-profiles-page.c:271
+msgid "Profile Menu"
+msgstr "프로필 메뉴"
+
+#: src/app/ga-profiles-page.c:271
+msgid "Account Menu"
+msgstr "계정 메뉴"
+
+#: src/app/ga-profiles-page.c:286
+msgid "Switching"
+msgstr "전환 중"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Profile"
+msgstr "프로필"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Commits as"
+msgstr "커밋 명의"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Status"
+msgstr "상태"
+
+#: src/app/ga-profiles-page.c:331
+msgid "There are no profiles yet."
+msgstr "아직 프로필이 없습니다."
+
+#: src/app/ga-profiles-page.c:363
+msgid "No name"
+msgstr "이름 없음"
+
+#: src/app/ga-profiles-page.c:363
+msgid "No email"
+msgstr "전자메일 없음"
+
+#. A switch to it would end in a push that GitHub refuses.
+#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+msgid "Sign In Again"
+msgstr "다시 로그인"
+
+#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+msgid "GitHub no longer takes this sign-in"
+msgstr "GitHub에서 이 로그인을 더 이상 받지 않습니다"
+
+#: src/app/ga-profiles-page.c:376
+msgid "Switch"
+msgstr "전환"
+
+#: src/app/ga-profiles-page.c:463
+msgid "Git Is Not Installed"
+msgstr "Git이 설치되어 있지 않습니다"
+
+#: src/app/ga-profiles-page.c:464
+msgid "Install the package “git”, then try again."
+msgstr "“git” 패키지를 설치한 다음 다시 시도하십시오."
+
+#: src/app/ga-profiles-page.c:466
+msgid "GitHub CLI Is Not Installed"
+msgstr "GitHub CLI가 설치되어 있지 않습니다"
+
+#: src/app/ga-profiles-page.c:467
+msgid "Install the package “gh”, then try again."
+msgstr "“gh” 패키지를 설치한 다음 다시 시도하십시오."
+
+#. Whom the first three are for is set with the account.
+#: src/app/ga-profiles-page.c:546
+msgid "Sign _Out"
+msgstr "로그아웃(_O)"
+
+#: src/app/ga-profiles-page.c:547
+msgid "_Use This Account"
+msgstr "이 계정 사용(_U)"
+
+#: src/app/ga-profiles-page.c:550
+msgid "_Sign In"
+msgstr "로그인(_S)"
+
+#: src/app/ga-profiles-page.c:605
+msgid "Active Account"
+msgstr "사용 중인 계정"
+
+#: src/app/ga-profiles-page.c:617
+msgid "Sign in another GitHub account"
+msgstr "다른 GitHub 계정으로 로그인합니다"
+
+#: src/app/ga-profiles-page.c:619
+msgid "Add Profile"
+msgstr "프로필 추가"
+
+#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-window.c:492
+msgid "Profiles"
+msgstr "프로필"
+
+#: src/app/ga-profiles-page.c:642
+msgid "_Try Again"
+msgstr "다시 시도(_T)"
+
+#: src/app/ga-settings-page.c:29
+msgid "Keeps Git Accounts running when you close its window"
+msgstr "창을 닫아도 Git Accounts를 계속 실행합니다"
+
+#: src/app/ga-settings-page.c:30
+msgid "Nothing on this computer shows status icons."
+msgstr "이 컴퓨터에는 상태 아이콘을 표시하는 기능이 없습니다."
+
+#: src/app/ga-settings-page.c:87
+msgid "Background"
+msgstr "백그라운드"
+
+#: src/app/ga-settings-page.c:88
+msgid "_Show Icon in the Top Bar"
+msgstr "맨 위 표시줄에 아이콘 표시(_S)"
+
+#: src/app/ga-settings-page.c:95
+msgid "Start at _Login"
+msgstr "컴퓨터에 로그인할 때 시작(_L)"
+
+#: src/app/ga-settings-page.c:97
+msgid "Starts in the background, with only the icon"
+msgstr "아이콘만 표시하고 백그라운드에서 시작합니다"
+
+#: src/app/ga-settings-page.c:102
+msgid "Check _Git at Login"
+msgstr "컴퓨터에 로그인할 때 Git 검사(_G)"
+
+#: src/app/ga-settings-page.c:104
+msgid "Notifies you if git needs attention"
+msgstr "git을 확인해야 하면 알립니다"
+
+#: src/app/ga-settings-page.c:109
+msgid "Warn When a Sign-In _Expires"
+msgstr "GitHub 로그인이 만료되면 경고(_E)"
+
+#: src/app/ga-settings-page.c:111
+msgid "Checks with GitHub once an hour"
+msgstr "한 시간에 한 번 GitHub에 확인합니다"
+
+#: src/app/ga-settings-page.c:117
+msgid "Full Reset"
+msgstr "전체 초기화"
+
+#: src/app/ga-settings-page.c:119
+msgid "Signs out every account, removes all profiles and resets git"
+msgstr "모든 계정에서 로그아웃하고, 모든 프로필을 제거하고, git을 초기화합니다"
+
+#: src/app/ga-settings-page.c:121 src/app/ga-settings-page.c:122
+msgid "Reset…"
+msgstr "초기화…"
+
+#: src/app/ga-sign-in-dialog.c:44
+msgid "Code copied"
+msgstr "코드를 복사했습니다"
+
+#. Enter does the next thing; the code is not left selected.
+#. * Once, as the code appears: the focus is the person's after.
+#: src/app/ga-sign-in-dialog.c:110 src/app/ga-sign-in-dialog.c:114
+msgid "Sign In to GitHub"
+msgstr "GitHub에 로그인"
+
+#: src/app/ga-sign-in-dialog.c:113
+msgid "Contacting GitHub…"
+msgstr "GitHub에 연결하는 중…"
+
+#: src/app/ga-sign-in-dialog.c:118
+msgid "Setting up git…"
+msgstr "git을 설정하는 중…"
+
+#: src/app/ga-sign-in-dialog.c:123
+msgid "Setting Up"
+msgstr "설정 중"
+
+#: src/app/ga-sign-in-dialog.c:132
+msgid "Name and Email"
+msgstr "이름과 전자메일"
+
+#: src/app/ga-sign-in-dialog.c:178
+msgid "Enter this code on github.com to let this computer use your account."
+msgstr ""
+"이 컴퓨터에서 내 계정을 사용할 수 있게 하려면 github.com에서 이 코드를 입력하"
+"십시오."
+
+#: src/app/ga-sign-in-dialog.c:179
+msgid "Copy Code and _Open GitHub"
+msgstr "코드 복사하고 GitHub 열기(_O)"
+
+#: src/app/ga-sign-in-dialog.c:191
+msgid "Copy Code"
+msgstr "코드 복사"
+
+#: src/app/ga-window.c:45
+msgid "GitHub could not be reached. Check the network and try again."
+msgstr "GitHub에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하십시오."
+
+#: src/app/ga-window.c:47
+msgid "The sign-in ran out of time. Try again."
+msgstr "로그인 시간이 초과되었습니다. 다시 시도하십시오."
+
+#: src/app/ga-window.c:112
+msgid "Start at Login?"
+msgstr "컴퓨터에 로그인할 때 시작하시겠습니까?"
+
+#: src/app/ga-window.c:113
+msgid ""
+"Git Accounts can start in the background when you log in, with its icon in "
+"the top bar to switch accounts."
+msgstr ""
+"컴퓨터에 로그인할 때 Git Accounts를 백그라운드에서 시작할 수 있습니다. 맨 위 "
+"표시줄에 계정을 전환하는 아이콘이 표시됩니다."
+
+#: src/app/ga-window.c:114
+msgid "_Not Now"
+msgstr "나중에(_N)"
+
+#: src/app/ga-window.c:114
+msgid "_Start at Login"
+msgstr "컴퓨터에 로그인할 때 시작(_S)"
+
+#: src/app/ga-window.c:150
+msgid "_Dismiss"
+msgstr "닫기(_D)"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-window.c:233
+#, c-format
+msgid ""
+"%s is signed out of GitHub CLI on this computer and its token is revoked."
+msgstr ""
+"%s 계정이 이 컴퓨터의 GitHub CLI에서 로그아웃되고 해당 토큰이 폐기됩니다."
+
+#: src/app/ga-window.c:238
+msgid ""
+"Signing out makes another account the active one, with its name and email."
+msgstr ""
+"로그아웃하면 다른 계정이 그 이름 및 전자메일과 함께 사용 중인 계정이 됩니다."
+
+#: src/app/ga-window.c:241
+msgid "Your name and email stay in git."
+msgstr "이름과 전자메일은 git에 남아 있습니다."
+
+#: src/app/ga-window.c:244
+msgid "Sign Out of GitHub?"
+msgstr "GitHub에서 로그아웃하시겠습니까?"
+
+#. Translators: %s is the logins of one or more GitHub accounts.
+#: src/app/ga-window.c:284
+#, c-format
+msgid ""
+"Every GitHub account is signed out of GitHub CLI on this computer, also in "
+"the terminal, and its token is revoked: %s."
+msgstr ""
+"모든 GitHub 계정이 이 컴퓨터의 GitHub CLI에서 로그아웃되고(터미널에서도 마찬"
+"가지), 각 계정의 토큰이 폐기됩니다: %s."
+
+#: src/app/ga-window.c:288
+msgid ""
+"All profiles are removed, and the name and email are taken out of git’s "
+"global settings, also ones you set yourself. This cannot be undone."
+msgstr ""
+"모든 프로필이 제거되고, 직접 설정한 것을 포함해 이름과 전자메일이 git의 전역 "
+"설정에서 제거됩니다. 이 작업은 되돌릴 수 없습니다."
+
+#: src/app/ga-window.c:290
+msgid "Reset Git Accounts?"
+msgstr "Git Accounts를 초기화하시겠습니까?"
+
+#: src/app/ga-window.c:291
+msgid "_Reset"
+msgstr "초기화(_R)"
+
+#: src/app/ga-window.c:439
+msgid "_About Git Accounts"
+msgstr "Git Accounts 정보(_A)"
+
+#: src/app/ga-window.c:440
+msgid "_Quit"
+msgstr "끝내기(_Q)"
+
+#: src/app/ga-window.c:444
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+#: src/app/ga-window.c:450
+msgid "Pages"
+msgstr "페이지"
+
+#: src/app/ga-window.c:494
+msgid "Diagnostics"
+msgstr "진단"
+
+#: src/app/ga-window.c:496
+msgid "Settings"
+msgstr "설정"
+
+#: src/core/ga-gh.c:66
+msgid "GitHub CLI is not installed."
+msgstr "GitHub CLI가 설치되어 있지 않습니다."
+
+#: src/core/ga-gh.c:80
+msgid "GitHub CLI failed."
+msgstr "GitHub CLI가 실패했습니다."
+
+#: src/core/ga-gh.c:193
+msgid "GitHub CLI did not say its version."
+msgstr "GitHub CLI가 버전을 알려 주지 않았습니다."
+
+#: src/core/ga-gh.c:435
+msgid "The sign-in was cancelled."
+msgstr "로그인을 취소했습니다."
+
+#: src/core/ga-gh.c:437
+msgid "GitHub gave no code to sign in with."
+msgstr "GitHub에서 로그인에 사용할 코드를 주지 않았습니다."
+
+#: src/core/ga-gh.c:439 src/core/ga-gh.c:443
+msgid "The sign-in ran out of time."
+msgstr "로그인 시간이 초과되었습니다."
+
+#: src/core/ga-gh.c:448
+msgid "GitHub CLI could not sign in."
+msgstr "GitHub CLI로 로그인할 수 없습니다."
+
+#: src/core/ga-gh-parse.c:130 src/core/ga-gh-parse.c:209
+#: src/core/ga-gh-parse.c:216
+msgid "GitHub CLI answered with something unexpected."
+msgstr "GitHub CLI가 예상하지 못한 응답을 했습니다."
+
+#: src/core/ga-gh-parse.c:267
+msgid "GitHub did not say whose account this is."
+msgstr "GitHub에서 누구의 계정인지 알려 주지 않았습니다."
+
+#: src/core/ga-git.c:101 src/core/ga-git.c:339 src/core/ga-repository.c:366
+msgid "Git is not installed."
+msgstr "Git이 설치되어 있지 않습니다."
+
+#: src/core/ga-git.c:127 src/core/ga-git.c:209 src/core/ga-git.c:269
+msgid "git failed."
+msgstr "git이 실패했습니다."
+
+#: src/core/ga-git.c:323
+msgid "git did not say its version."
+msgstr "git이 버전을 알려 주지 않았습니다."
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The email cannot be empty."
+msgstr "전자메일은 비워 둘 수 없습니다."
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The name cannot be empty."
+msgstr "이름은 비워 둘 수 없습니다."
+
+#: src/core/ga-identity.c:98
+msgid "The email cannot have a line break in it."
+msgstr "전자메일에는 줄 바꿈을 넣을 수 없습니다."
+
+#: src/core/ga-identity.c:99
+msgid "The name cannot have a line break in it."
+msgstr "이름에는 줄 바꿈을 넣을 수 없습니다."
+
+#: src/core/ga-identity.c:101 src/core/ga-identity.c:107
+msgid "This does not look like an email address."
+msgstr "전자메일 주소가 아닌 것 같습니다."
+
+#: src/core/ga-profile.c:167
+#, c-format
+msgid "The profiles file, %s, cannot be used: %s"
+msgstr "프로필 파일 %s 사용 불가: %s"
+
+#: src/core/ga-profile.c:199
+msgid "it does not say which version it is."
+msgstr "버전이 적혀 있지 않습니다."
+
+#: src/core/ga-profile.c:201
+msgid "it was written by another version of Git Accounts."
+msgstr "다른 버전의 Git Accounts에서 쓴 파일입니다."
+
+#: src/core/ga-profile.c:388
+msgid "The profiles file cannot be used."
+msgstr "프로필 파일을 사용할 수 없습니다."
+
+#: src/core/ga-profile.c:402
+#, c-format
+msgid "The folder %s cannot be made: %s"
+msgstr "폴더 %s 만들기 실패: %s"
+
+#: src/core/ga-profile.c:419
+#, c-format
+msgid "The profiles file, %s, cannot be deleted: %s"
+msgstr "프로필 파일 %s 삭제 실패: %s"
+
+#: src/core/ga-session.c:605
+msgid "GitHub CLI has no account signed in."
+msgstr "GitHub CLI에 로그인한 계정이 없습니다."
+
+#: src/core/ga-session.c:627
+#, c-format
+msgid ""
+"%s is already here. To add another account, choose it in the browser when "
+"GitHub asks who you are."
+msgstr ""
+"%s 계정은 이미 있습니다. 다른 계정을 추가하려면, GitHub에서 누구인지 물을 때 "
+"브라우저에서 그 계정을 선택하십시오."
+
+#: src/core/ga-session.c:1170
+#, c-format
+msgid "The reset did not finish. Still signed in: %s. %s"
+msgstr "초기화를 마치지 못했습니다. 아직 로그인되어 있는 계정: %s. %s"
+
+#: src/core/ga-session.c:1407
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to switch to it."
+msgstr ""
+"GitHub에서 %s 계정의 로그인을 더 이상 받지 않습니다. 이 계정으로 전환하려면 "
+"다시 로그인하십시오."

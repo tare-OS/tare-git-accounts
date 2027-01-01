@@ -1,0 +1,1182 @@
+# Brazilian Portuguese translation of Git Accounts.
+# This file is distributed under the same license as the tare-git-accounts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-git-accounts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"PO-Revision-Date: 2027-01-01 12:00+0000\n"
+"Last-Translator: Tare\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
+#: src/app/ga-application.c:494 src/app/ga-application.c:509
+#: src/app/ga-window.c:488 src/app/ga-window.c:545
+msgid "Git Accounts"
+msgstr "Git Accounts"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:4
+msgid "Show the Git Accounts icon in the top bar"
+msgstr "Mostra o ícone do Git Accounts na barra superior"
+
+#: data/dev.tareos.GitAccounts.desktop.in:4
+msgid "GitHub Sign-In"
+msgstr "Login no GitHub"
+
+#: data/dev.tareos.GitAccounts.desktop.in:5
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:7
+msgid "Sign in to GitHub and set up git"
+msgstr "Entre no GitHub e configure o git"
+
+#. Translators: search terms to find this app. Do not translate or localize the semicolons. The list must end with a semicolon.
+#: data/dev.tareos.GitAccounts.desktop.in:7
+msgid "git;github;gh;account;identity;sign in;login;commit;"
+msgstr "git;github;gh;conta;identidade;entrar;login;commit;"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:6
+msgid "Show an icon in the top bar"
+msgstr "Mostrar um ícone na barra superior"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:7
+msgid ""
+"With the icon, Git Accounts keeps running in the background when its window "
+"is closed. Without it, closing the window quits."
+msgstr ""
+"Com o ícone, o Git Accounts continua em execução em segundo plano quando sua "
+"janela é fechada. Sem ele, fechar a janela encerra o aplicativo."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:11
+msgid "Start when the person logs in"
+msgstr "Iniciar junto com a sessão do computador"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:12
+msgid ""
+"Git Accounts starts in the background, with its icon in the top bar and no "
+"window. This has no effect without the icon, or while no account is set up. "
+"While nobody has set it, the window asks once an account is set up."
+msgstr ""
+"O Git Accounts inicia em segundo plano, com seu ícone na barra superior e "
+"sem janela. Isso não tem efeito sem o ícone, nem enquanto nenhuma conta "
+"estiver configurada. Enquanto ninguém tiver definido esta opção, a janela "
+"pergunta assim que uma conta for configurada."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:16
+msgid "Check git when starting at login"
+msgstr "Verificar o git ao iniciar junto com a sessão do computador"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:17
+msgid ""
+"Git Accounts sends a notification if git is not installed, has no name or "
+"email, or does not use GitHub CLI for github.com. This has no effect unless "
+"it starts at login."
+msgstr ""
+"O Git Accounts envia uma notificação se o git não estiver instalado, não "
+"tiver nome ou e-mail, ou não usar o GitHub CLI para github.com. Isso não tem "
+"efeito a menos que ele inicie junto com a sessão do computador."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:21
+msgid "Warn when a GitHub sign-in expires"
+msgstr "Avisar quando um login do GitHub expirar"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:22
+msgid ""
+"While Git Accounts runs in the background, it asks GitHub once an hour "
+"whether it still takes the sign-in of each profile, and sends a notification "
+"if not. This has no effect without the icon."
+msgstr ""
+"Enquanto está em execução em segundo plano, o Git Accounts pergunta ao "
+"GitHub uma vez por hora se ele ainda aceita o login de cada perfil, e envia "
+"uma notificação se não aceitar. Isso não tem efeito sem o ícone."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:26
+msgid "Ask a new user whether to set up git and GitHub"
+msgstr "Perguntar a um novo usuário se deseja configurar o git e o GitHub"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:27
+msgid ""
+"At login, one notification asks it if no account is set up. Git Accounts "
+"then turns this off, so that it does not ask again. The window has no switch "
+"for it."
+msgstr ""
+"No início da sessão do computador, uma única notificação faz essa pergunta "
+"se nenhuma conta estiver configurada. Em seguida, o Git Accounts desativa "
+"esta opção, para não perguntar de novo. A janela não mostra esta opção."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:9
+msgid ""
+"Git Accounts signs you in to GitHub and leaves git ready to use: after it, "
+"pushing and pulling over HTTPS ask for no password, and your commits carry "
+"your name and email."
+msgstr ""
+"O Git Accounts conecta você ao GitHub e deixa o git pronto para uso: depois "
+"disso, push e pull por HTTPS não pedem senha, e seus commits levam seu nome "
+"e seu e-mail."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:10
+msgid ""
+"You sign in through the browser, with a one-time code that the window shows. "
+"Git Accounts then offers your name and a choice of email, the private "
+"address that GitHub gives every account or your own, and never replaces a "
+"name or email that git already has without asking. It keeps no password "
+"itself: the GitHub CLI holds the sign-in, in the keyring."
+msgstr ""
+"Você entra pelo navegador, com um código de uso único que a janela mostra. "
+"Em seguida, o Git Accounts oferece seu nome e uma escolha de e-mail, o "
+"endereço privado que o GitHub dá a cada conta ou o seu próprio, e nunca "
+"substitui sem perguntar um nome ou e-mail que o git já tenha. Ele mesmo não "
+"guarda nenhuma senha: o GitHub CLI mantém o login, no chaveiro."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:11
+msgid ""
+"You can sign in more than one account, such as a personal and a work one, "
+"and switch between them. A switch changes the account that GitHub’s tools "
+"use and the name and email of your commits together, for the whole computer."
+msgstr ""
+"Você pode entrar com mais de uma conta, como uma pessoal e uma do trabalho, "
+"e alternar entre elas. Ao alternar, mudam juntos a conta que as ferramentas "
+"do GitHub usam e o nome e o e-mail dos seus commits, em todo o computador."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:12
+msgid ""
+"An icon in the top bar shows which account is in use, and its menu switches "
+"to another. Git Accounts can also check a repository: whose name and email a "
+"commit there would have, and who a push would be made as."
+msgstr ""
+"Um ícone na barra superior mostra qual conta está em uso, e seu menu alterna "
+"para outra. O Git Accounts também pode verificar um repositório: qual nome e "
+"e-mail um commit teria ali, e com qual conta um push seria feito."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:17
+msgid "Tare"
+msgstr "Tare"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:37
+msgid "More control over how Git Accounts runs, and a way to start over:"
+msgstr ""
+"Mais controle sobre como o Git Accounts é executado, e uma forma de começar "
+"do zero:"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:39
+msgid ""
+"Git Accounts starts at login only if you say yes. It asks once an account is "
+"set up, and Settings has a switch for it."
+msgstr ""
+"O Git Accounts só inicia junto com a sessão do computador se você disser que "
+"sim. Ele pergunta uma vez, assim que uma conta é configurada, e há uma opção "
+"para isso em Configurações."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:40
+msgid ""
+"When it starts at login, it checks git and notifies you if something needs "
+"attention. You can turn that off in Settings."
+msgstr ""
+"Quando inicia junto com a sessão do computador, ele verifica o git e "
+"notifica você se algo precisar de atenção. Você pode desativar isso em "
+"Configurações."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:41
+msgid ""
+"While it runs in the background, it notifies you if a GitHub sign-in "
+"expires. You can turn that off in Settings."
+msgstr ""
+"Enquanto está em execução em segundo plano, ele notifica você se um login do "
+"GitHub expirar. Você pode desativar isso em Configurações."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:42
+msgid ""
+"If no account is set up, a notification at login asks once whether to set up "
+"git and GitHub."
+msgstr ""
+"Se nenhuma conta estiver configurada, uma notificação no início da sessão do "
+"computador pergunta uma única vez se você deseja configurar o git e o GitHub."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:43
+msgid ""
+"A full reset signs out every GitHub account, removes the profiles and takes "
+"your name and email out of git."
+msgstr ""
+"Uma redefinição completa desconecta todas as contas do GitHub, remove os "
+"perfis e retira seu nome e seu e-mail do git."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:44
+msgid ""
+"You can choose between GitHub’s private address and your own email for your "
+"commits, also when yours is not public. Signing in now asks GitHub for "
+"permission to read your email addresses."
+msgstr ""
+"Você pode escolher entre o endereço privado do GitHub e o seu próprio e-mail "
+"para os seus commits, mesmo quando o seu não é público. O login agora pede "
+"ao GitHub permissão para ler seus endereços de e-mail."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:45
+msgid ""
+"When you are offline, Git Accounts no longer says that your sign-in expired, "
+"and you can still switch accounts."
+msgstr ""
+"Quando você está off-line, o Git Accounts não diz mais que seu login "
+"expirou, e você ainda pode alternar entre contas."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid "The window opens tall enough for the Diagnostics page."
+msgstr "A janela abre com altura suficiente para a página Diagnóstico."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid "Git Accounts is translated into many languages."
+msgstr "O Git Accounts está traduzido para muitos idiomas."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+msgid ""
+"The first release: GitHub accounts signed in from the window, with git set "
+"up to use the one you choose, and a switch between them."
+msgstr ""
+"A primeira versão: contas do GitHub conectadas pela janela, com o git "
+"configurado para usar a que você escolher, e a possibilidade de alternar "
+"entre elas."
+
+#: src/app/ga-application.c:123
+msgid "GitHub sign-in expired"
+msgstr "Login do GitHub expirado"
+
+#. Translators: %s is the login of a GitHub account, or several with commas between them.
+#: src/app/ga-application.c:125
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to push and pull."
+msgstr ""
+"O GitHub não aceita mais o login de %s. Entre novamente para fazer push e "
+"pull."
+
+#. Translators: an entry of the top-bar menu: a person's name, then their GitHub login.
+#: src/app/ga-application.c:235
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#: src/app/ga-application.c:247
+msgid "Sign In…"
+msgstr "Entrar…"
+
+#: src/app/ga-application.c:252
+msgid "Open Git Accounts"
+msgstr "Abrir o Git Accounts"
+
+#: src/app/ga-application.c:254
+msgid "Quit"
+msgstr "Sair"
+
+#. The icon in the top bar is Git's logo: its licence asks that its
+#. * author is named, and its owners that nobody is led to think that
+#. * this is their app.
+#: src/app/ga-application.c:393
+msgid "Top-Bar Icon"
+msgstr "Ícone da barra superior"
+
+#: src/app/ga-application.c:394
+msgid ""
+"Licensed under the Creative Commons Attribution 3.0 Unported License: "
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Shown in one colour. Git and the Git logo are trademarks of Software Freedom "
+"Conservancy, held for the Git project. Git Accounts is not part of the Git "
+"project and is not endorsed by it."
+msgstr ""
+"Licenciado sob a Licença Creative Commons Attribution 3.0 Unported: https://"
+"creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Exibido em uma só cor. Git e o logotipo do Git são marcas comerciais da "
+"Software Freedom Conservancy, mantidas para o projeto Git. O Git Accounts "
+"não faz parte do projeto Git nem é endossado por ele."
+
+#: src/app/ga-application.c:538
+msgid "Set up git and GitHub?"
+msgstr "Configurar o git e o GitHub?"
+
+#: src/app/ga-application.c:539
+msgid ""
+"Sign in once, and git is ready to push and puts your name on your commits."
+msgstr ""
+"Entre uma vez, e o git fica pronto para fazer push e coloca seu nome nos "
+"seus commits."
+
+#: src/app/ga-application.c:540
+msgid "Set Up"
+msgstr "Configurar"
+
+#: src/app/ga-application.c:560
+msgid "Git needs attention"
+msgstr "O git precisa de atenção"
+
+#: src/app/ga-application.c:580
+msgid ""
+"It does not use GitHub CLI for github.com, so a push may ask for a password."
+msgstr ""
+"Ele não usa o GitHub CLI para github.com, então um push pode pedir uma senha."
+
+#: src/app/ga-application.c:598
+msgid "It has no email for your commits."
+msgstr "Ele não tem um e-mail para os seus commits."
+
+#: src/app/ga-application.c:599
+msgid "It has no name for your commits."
+msgstr "Ele não tem um nome para os seus commits."
+
+#: src/app/ga-application.c:600
+msgid "It has no name and no email for your commits."
+msgstr "Ele não tem nome nem e-mail para os seus commits."
+
+#: src/app/ga-application.c:688
+msgid "Start without a window, for the icon in the top bar"
+msgstr "Inicia sem janela, para o ícone na barra superior"
+
+#: src/app/ga-diagnostics-page.c:63
+msgid "In order"
+msgstr "Em ordem"
+
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+msgid "Warning"
+msgstr "Aviso"
+
+#: src/app/ga-diagnostics-page.c:65
+msgid "Problem"
+msgstr "Problema"
+
+#: src/app/ga-diagnostics-page.c:66
+msgid "Information"
+msgstr "Informação"
+
+#. Translators: %s is a version number, such as 2.53.0.
+#: src/app/ga-diagnostics-page.c:96
+#, c-format
+msgid "Version %s"
+msgstr "Versão %s"
+
+#: src/app/ga-diagnostics-page.c:108
+msgid "Looking for git…"
+msgstr "Procurando o git…"
+
+#: src/app/ga-diagnostics-page.c:109
+msgid "Looking for GitHub CLI…"
+msgstr "Procurando o GitHub CLI…"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Git is not installed"
+msgstr "O git não está instalado"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Install the package “git”."
+msgstr "Instale o pacote “git”."
+
+#: src/app/ga-diagnostics-page.c:118
+msgid "Git is installed"
+msgstr "O git está instalado"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "GitHub CLI is not installed"
+msgstr "O GitHub CLI não está instalado"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "Install the package “gh”."
+msgstr "Instale o pacote “gh”."
+
+#: src/app/ga-diagnostics-page.c:122
+msgid "GitHub CLI is installed"
+msgstr "O GitHub CLI está instalado"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no email for commits there"
+msgstr "O git não tem e-mail para commits ali"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no name for commits there"
+msgstr "O git não tem nome para commits ali"
+
+#: src/app/ga-diagnostics-page.c:156
+msgid "Git refuses to commit without one."
+msgstr "O git se recusa a fazer commits sem um."
+
+#. Translators: a name, as git writes it in a commit.
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Email: %s"
+msgstr "E-mail: %s"
+
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Name: %s"
+msgstr "Nome: %s"
+
+#: src/app/ga-diagnostics-page.c:162
+msgid "From this repository’s own settings"
+msgstr "Das configurações do próprio repositório"
+
+#. Translators: %s is the path of a file of git's settings.
+#: src/app/ga-diagnostics-page.c:165
+#, c-format
+msgid "From %s"
+msgstr "De %s"
+
+#: src/app/ga-diagnostics-page.c:177
+msgid "The profile in use has no email."
+msgstr "O perfil em uso não tem e-mail."
+
+#: src/app/ga-diagnostics-page.c:178
+msgid "The profile in use has no name."
+msgstr "O perfil em uso não tem nome."
+
+#: src/app/ga-diagnostics-page.c:181
+msgid "Not the email of the profile in use."
+msgstr "Não é o e-mail do perfil em uso."
+
+#: src/app/ga-diagnostics-page.c:182
+msgid "Not the name of the profile in use."
+msgstr "Não é o nome do perfil em uso."
+
+#: src/app/ga-diagnostics-page.c:201
+msgid "No repository was checked"
+msgstr "Nenhum repositório foi verificado"
+
+#: src/app/ga-diagnostics-page.c:202
+msgid ""
+"A check says whose name and email a commit there would have, and who a push "
+"would be made as."
+msgstr ""
+"Uma verificação diz qual nome e e-mail um commit teria ali, e com qual conta "
+"um push seria feito."
+
+#: src/app/ga-diagnostics-page.c:208
+msgid "The folder could not be checked"
+msgstr "Não foi possível verificar a pasta"
+
+#: src/app/ga-diagnostics-page.c:211
+msgid "Checking…"
+msgstr "Verificando…"
+
+#: src/app/ga-diagnostics-page.c:215
+msgid "Not in a git repository"
+msgstr "Não está em um repositório git"
+
+#: src/app/ga-diagnostics-page.c:218
+msgid "A git repository"
+msgstr "Um repositório git"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "No remote"
+msgstr "Nenhum remoto"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "There is nowhere to push to."
+msgstr "Não há para onde fazer push."
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:232
+#, c-format
+msgid "%s. Git uses what the address has, and may not ask GitHub CLI."
+msgstr ""
+"%s. O git usa o que consta no endereço, e pode não consultar o GitHub CLI."
+
+#: src/app/ga-diagnostics-page.c:234
+msgid "The remote’s address has an account of its own"
+msgstr "O endereço do remoto tem uma conta própria"
+
+#: src/app/ga-diagnostics-page.c:237
+msgid "No account is signed in for pushes"
+msgstr "Nenhuma conta está conectada para fazer push"
+
+#. The line of git's use of gh says the rest.
+#: src/app/ga-diagnostics-page.c:241
+msgid "A remote of github.com over HTTPS"
+msgstr "Um remoto de github.com por HTTPS"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:245
+#, c-format
+msgid "Pushes are made as %s"
+msgstr "Os pushes são feitos como %s"
+
+#: src/app/ga-diagnostics-page.c:251
+msgid "Pushes use an SSH key, and not this sign-in"
+msgstr "Os pushes usam uma chave SSH, e não este login"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:256
+#, c-format
+msgid "%s. This sign-in is not used there."
+msgstr "%s. Este login não é usado ali."
+
+#: src/app/ga-diagnostics-page.c:257
+msgid "The remote is not on github.com"
+msgstr "O remoto não está em github.com"
+
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
+#: src/app/ga-diagnostics-page.c:592
+msgid "Check a Repository"
+msgstr "Verificar um repositório"
+
+#: src/app/ga-diagnostics-page.c:352
+msgid "_Check"
+msgstr "_Verificar"
+
+#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+msgid "No account is signed in"
+msgstr "Nenhuma conta está conectada"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:422
+#, c-format
+msgid "Signed in to GitHub as %s"
+msgstr "Conectado ao GitHub como %s"
+
+#: src/app/ga-diagnostics-page.c:426
+msgid "The sign-in is no longer valid"
+msgstr "O login não é mais válido"
+
+#: src/app/ga-diagnostics-page.c:430
+msgid "GitHub could not be reached to check the sign-in."
+msgstr "Não foi possível acessar o GitHub para verificar o login."
+
+#: src/app/ga-diagnostics-page.c:434
+msgid "The sign-in is kept in the keyring"
+msgstr "O login está guardado no chaveiro"
+
+#: src/app/ga-diagnostics-page.c:440
+#, c-format
+msgid "It is kept in %s. Anyone who can read your files can use your account."
+msgstr ""
+"Ele está guardado em %s. Qualquer pessoa que possa ler seus arquivos pode "
+"usar sua conta."
+
+#: src/app/ga-diagnostics-page.c:442
+msgid "The sign-in is not in the keyring"
+msgstr "O login não está no chaveiro"
+
+#: src/app/ga-diagnostics-page.c:443
+msgid "Anyone who can read your files can use your account."
+msgstr "Qualquer pessoa que possa ler seus arquivos pode usar sua conta."
+
+#: src/app/ga-diagnostics-page.c:449
+msgid "Git uses GitHub CLI for github.com"
+msgstr "O git usa o GitHub CLI para github.com"
+
+#: src/app/ga-diagnostics-page.c:450
+msgid "Pushing and pulling over HTTPS ask for no password."
+msgstr "Push e pull por HTTPS não pedem senha."
+
+#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
+#: src/app/ga-profiles-page.c:568
+msgid "Git is not set up to use GitHub CLI"
+msgstr "O git não está configurado para usar o GitHub CLI"
+
+#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+msgid "Pushing over HTTPS will ask for a password."
+msgstr "Fazer push por HTTPS pedirá uma senha."
+
+#: src/app/ga-diagnostics-page.c:456
+msgid "Signing in sets it up."
+msgstr "Ao entrar, isso é configurado."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#, c-format
+msgid "Use %s’s Name and Email"
+msgstr "Usar o nome e o e-mail de %s"
+
+#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+msgid "Use This Account"
+msgstr "Usar esta conta"
+
+#: src/app/ga-diagnostics-page.c:477
+msgid "Git and GitHub CLI are not on the same account"
+msgstr "O git e o GitHub CLI não estão na mesma conta"
+
+#: src/app/ga-diagnostics-page.c:487
+msgid "Commits have a name and an email"
+msgstr "Os commits têm um nome e um e-mail"
+
+#: src/app/ga-diagnostics-page.c:490
+msgid "Git has no name and no email for commits"
+msgstr "O git não tem nome nem e-mail para commits"
+
+#: src/app/ga-diagnostics-page.c:491
+msgid "Git has no name for commits"
+msgstr "O git não tem nome para commits"
+
+#: src/app/ga-diagnostics-page.c:492
+msgid "Git has no email for commits"
+msgstr "O git não tem e-mail para commits"
+
+#: src/app/ga-diagnostics-page.c:493
+msgid "Git refuses to commit without them."
+msgstr "O git se recusa a fazer commits sem eles."
+
+#: src/app/ga-diagnostics-page.c:564
+msgid "Tools"
+msgstr "Ferramentas"
+
+#: src/app/ga-diagnostics-page.c:565
+msgid "Check Again"
+msgstr "Verificar novamente"
+
+#: src/app/ga-diagnostics-page.c:574
+msgid "Account and Git"
+msgstr "Conta e git"
+
+#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+msgid "Sign In _Again"
+msgstr "Entrar _novamente"
+
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+msgid "Set _Up"
+msgstr "Con_figurar"
+
+#: src/app/ga-diagnostics-page.c:578
+msgid "_Change…"
+msgstr "_Alterar…"
+
+#: src/app/ga-diagnostics-page.c:583
+msgid "Repository"
+msgstr "Repositório"
+
+#: src/app/ga-identity-page.c:148
+msgid "From GitHub, and keeps your own address private"
+msgstr "Do GitHub, e mantém seu próprio endereço privado"
+
+#: src/app/ga-identity-page.c:150
+msgid "Your public email on GitHub"
+msgstr "Seu e-mail público no GitHub"
+
+#: src/app/ga-identity-page.c:151
+msgid "Your own email on GitHub, which anyone can then see in your commits"
+msgstr ""
+"Seu próprio e-mail no GitHub, que qualquer pessoa poderá ver nos seus commits"
+
+#: src/app/ga-identity-page.c:160
+msgid "Keep what git has now"
+msgstr "Manter o que o git tem agora"
+
+#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
+#: src/app/ga-window.c:291
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+#: src/app/ga-identity-page.c:184
+msgid "Keep what the profile has now"
+msgstr "Manter o que o perfil tem agora"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:191
+#, c-format
+msgid ""
+"The name and email of %s. Git writes them in every commit you make once you "
+"switch to this profile."
+msgstr ""
+"O nome e o e-mail de %s. O git os grava em cada commit que você fizer depois "
+"de alternar para este perfil."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:196
+#, c-format
+msgid ""
+"Signed in as %s. Git writes this name and email in every commit you make."
+msgstr ""
+"Conectado como %s. O git grava este nome e este e-mail em cada commit que "
+"você fizer."
+
+#: src/app/ga-identity-page.c:199
+msgid "Your Git Identity"
+msgstr "Sua identidade no git"
+
+#. The name: what there is is kept unless the person chooses the other.
+#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+msgid "Name"
+msgstr "Nome"
+
+#: src/app/ga-identity-page.c:213
+msgid "Another name"
+msgstr "Outro nome"
+
+#. The email: git's, then GitHub's private address, then the account's
+#. * own, then the public one, then any other.
+#: src/app/ga-identity-page.c:224
+msgid "Email"
+msgstr "E-mail"
+
+#: src/app/ga-identity-page.c:245
+msgid "Another address"
+msgstr "Outro endereço"
+
+#: src/app/ga-identity-page.c:255
+msgid "_Apply"
+msgstr "_Aplicar"
+
+#. Translators: a name, an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:131
+#, c-format
+msgid "Commits use %s <%s>, which is not %s’s."
+msgstr "Os commits usam %s <%s>, que não é de %s."
+
+#. Translators: a name or an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:135
+#, c-format
+msgid "Commits use %s, which is not %s’s."
+msgstr "Os commits usam %s, que não é de %s."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-profiles-page.c:138
+#, c-format
+msgid "Git has no name and email for commits, and so not %s’s."
+msgstr ""
+"O git não tem nome e e-mail para commits e, portanto, não tem os de %s."
+
+#: src/app/ga-profiles-page.c:161
+msgid "Git and the GitHub CLI on this computer will use your account."
+msgstr "O git e o GitHub CLI neste computador usarão sua conta."
+
+#: src/app/ga-profiles-page.c:164
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "Conectada ao GitHub CLI, mas ainda não configurada aqui."
+
+#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
+msgid "Not set up"
+msgstr "Não configurada"
+
+#: src/app/ga-profiles-page.c:174
+msgid "Sign-in expired"
+msgstr "Login expirado"
+
+#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
+msgid "Active"
+msgstr "Ativa"
+
+#: src/app/ga-profiles-page.c:266
+msgid "_Change Name and Email…"
+msgstr "_Alterar nome e e-mail…"
+
+#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+msgid "_Sign Out"
+msgstr "_Desconectar"
+
+#: src/app/ga-profiles-page.c:271
+msgid "Profile Menu"
+msgstr "Menu do perfil"
+
+#: src/app/ga-profiles-page.c:271
+msgid "Account Menu"
+msgstr "Menu da conta"
+
+#: src/app/ga-profiles-page.c:286
+msgid "Switching"
+msgstr "Alternando"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Profile"
+msgstr "Perfil"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Commits as"
+msgstr "Commits como"
+
+#: src/app/ga-profiles-page.c:319
+msgid "Status"
+msgstr "Estado"
+
+#: src/app/ga-profiles-page.c:331
+msgid "There are no profiles yet."
+msgstr "Ainda não há perfis."
+
+#: src/app/ga-profiles-page.c:363
+msgid "No name"
+msgstr "Sem nome"
+
+#: src/app/ga-profiles-page.c:363
+msgid "No email"
+msgstr "Sem e-mail"
+
+#. A switch to it would end in a push that GitHub refuses.
+#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+msgid "Sign In Again"
+msgstr "Entrar novamente"
+
+#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+msgid "GitHub no longer takes this sign-in"
+msgstr "O GitHub não aceita mais este login"
+
+#: src/app/ga-profiles-page.c:376
+msgid "Switch"
+msgstr "Alternar"
+
+#: src/app/ga-profiles-page.c:463
+msgid "Git Is Not Installed"
+msgstr "O git não está instalado"
+
+#: src/app/ga-profiles-page.c:464
+msgid "Install the package “git”, then try again."
+msgstr "Instale o pacote “git” e tente novamente."
+
+#: src/app/ga-profiles-page.c:466
+msgid "GitHub CLI Is Not Installed"
+msgstr "O GitHub CLI não está instalado"
+
+#: src/app/ga-profiles-page.c:467
+msgid "Install the package “gh”, then try again."
+msgstr "Instale o pacote “gh” e tente novamente."
+
+#. Whom the first three are for is set with the account.
+#: src/app/ga-profiles-page.c:546
+msgid "Sign _Out"
+msgstr "_Desconectar"
+
+#: src/app/ga-profiles-page.c:547
+msgid "_Use This Account"
+msgstr "_Usar esta conta"
+
+#: src/app/ga-profiles-page.c:550
+msgid "_Sign In"
+msgstr "_Entrar"
+
+#: src/app/ga-profiles-page.c:605
+msgid "Active Account"
+msgstr "Conta ativa"
+
+#: src/app/ga-profiles-page.c:617
+msgid "Sign in another GitHub account"
+msgstr "Entrar com outra conta do GitHub"
+
+#: src/app/ga-profiles-page.c:619
+msgid "Add Profile"
+msgstr "Adicionar perfil"
+
+#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-window.c:492
+msgid "Profiles"
+msgstr "Perfis"
+
+#: src/app/ga-profiles-page.c:642
+msgid "_Try Again"
+msgstr "_Tentar novamente"
+
+#: src/app/ga-settings-page.c:29
+msgid "Keeps Git Accounts running when you close its window"
+msgstr "Mantém o Git Accounts em execução quando você fecha a janela"
+
+#: src/app/ga-settings-page.c:30
+msgid "Nothing on this computer shows status icons."
+msgstr "Nada neste computador mostra ícones de status."
+
+#: src/app/ga-settings-page.c:87
+msgid "Background"
+msgstr "Segundo plano"
+
+#: src/app/ga-settings-page.c:88
+msgid "_Show Icon in the Top Bar"
+msgstr "_Mostrar ícone na barra superior"
+
+#: src/app/ga-settings-page.c:95
+msgid "Start at _Login"
+msgstr "_Iniciar junto com a sessão"
+
+#: src/app/ga-settings-page.c:97
+msgid "Starts in the background, with only the icon"
+msgstr "Inicia em segundo plano, apenas com o ícone"
+
+#: src/app/ga-settings-page.c:102
+msgid "Check _Git at Login"
+msgstr "_Verificar o git no início da sessão"
+
+#: src/app/ga-settings-page.c:104
+msgid "Notifies you if git needs attention"
+msgstr "Notifica você se o git precisar de atenção"
+
+#: src/app/ga-settings-page.c:109
+msgid "Warn When a Sign-In _Expires"
+msgstr "Avisar quando um login _expirar"
+
+#: src/app/ga-settings-page.c:111
+msgid "Checks with GitHub once an hour"
+msgstr "Consulta o GitHub uma vez por hora"
+
+#: src/app/ga-settings-page.c:117
+msgid "Full Reset"
+msgstr "Redefinição completa"
+
+#: src/app/ga-settings-page.c:119
+msgid "Signs out every account, removes all profiles and resets git"
+msgstr "Desconecta todas as contas, remove todos os perfis e redefine o git"
+
+#: src/app/ga-settings-page.c:121 src/app/ga-settings-page.c:122
+msgid "Reset…"
+msgstr "Redefinir…"
+
+#: src/app/ga-sign-in-dialog.c:44
+msgid "Code copied"
+msgstr "Código copiado"
+
+#. Enter does the next thing; the code is not left selected.
+#. * Once, as the code appears: the focus is the person's after.
+#: src/app/ga-sign-in-dialog.c:110 src/app/ga-sign-in-dialog.c:114
+msgid "Sign In to GitHub"
+msgstr "Entrar no GitHub"
+
+#: src/app/ga-sign-in-dialog.c:113
+msgid "Contacting GitHub…"
+msgstr "Contatando o GitHub…"
+
+#: src/app/ga-sign-in-dialog.c:118
+msgid "Setting up git…"
+msgstr "Configurando o git…"
+
+#: src/app/ga-sign-in-dialog.c:123
+msgid "Setting Up"
+msgstr "Configurando"
+
+#: src/app/ga-sign-in-dialog.c:132
+msgid "Name and Email"
+msgstr "Nome e e-mail"
+
+#: src/app/ga-sign-in-dialog.c:178
+msgid "Enter this code on github.com to let this computer use your account."
+msgstr ""
+"Digite este código em github.com para permitir que este computador use sua "
+"conta."
+
+#: src/app/ga-sign-in-dialog.c:179
+msgid "Copy Code and _Open GitHub"
+msgstr "Copiar código e _abrir o GitHub"
+
+#: src/app/ga-sign-in-dialog.c:191
+msgid "Copy Code"
+msgstr "Copiar código"
+
+#: src/app/ga-window.c:45
+msgid "GitHub could not be reached. Check the network and try again."
+msgstr "Não foi possível acessar o GitHub. Verifique a rede e tente novamente."
+
+#: src/app/ga-window.c:47
+msgid "The sign-in ran out of time. Try again."
+msgstr "O tempo para entrar se esgotou. Tente novamente."
+
+#: src/app/ga-window.c:112
+msgid "Start at Login?"
+msgstr "Iniciar junto com a sessão?"
+
+#: src/app/ga-window.c:113
+msgid ""
+"Git Accounts can start in the background when you log in, with its icon in "
+"the top bar to switch accounts."
+msgstr ""
+"O Git Accounts pode iniciar em segundo plano quando você inicia a sessão no "
+"computador, com seu ícone na barra superior para alternar entre contas."
+
+#: src/app/ga-window.c:114
+msgid "_Not Now"
+msgstr "Agora _não"
+
+#: src/app/ga-window.c:114
+msgid "_Start at Login"
+msgstr "_Iniciar junto com a sessão"
+
+#: src/app/ga-window.c:150
+msgid "_Dismiss"
+msgstr "_Descartar"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-window.c:233
+#, c-format
+msgid ""
+"%s is signed out of GitHub CLI on this computer and its token is revoked."
+msgstr ""
+"A conta %s será desconectada do GitHub CLI neste computador e o token dela "
+"será revogado."
+
+#: src/app/ga-window.c:238
+msgid ""
+"Signing out makes another account the active one, with its name and email."
+msgstr ""
+"Ao desconectar, outra conta passa a ser a ativa, com o nome e o e-mail dela."
+
+#: src/app/ga-window.c:241
+msgid "Your name and email stay in git."
+msgstr "Seu nome e seu e-mail permanecem no git."
+
+#: src/app/ga-window.c:244
+msgid "Sign Out of GitHub?"
+msgstr "Desconectar do GitHub?"
+
+#. Translators: %s is the logins of one or more GitHub accounts.
+#: src/app/ga-window.c:284
+#, c-format
+msgid ""
+"Every GitHub account is signed out of GitHub CLI on this computer, also in "
+"the terminal, and its token is revoked: %s."
+msgstr ""
+"Todas as contas do GitHub serão desconectadas do GitHub CLI neste "
+"computador, também no terminal, e os tokens delas serão revogados: %s."
+
+#: src/app/ga-window.c:288
+msgid ""
+"All profiles are removed, and the name and email are taken out of git’s "
+"global settings, also ones you set yourself. This cannot be undone."
+msgstr ""
+"Todos os perfis serão removidos, e o nome e o e-mail serão retirados das "
+"configurações globais do git, inclusive os que você mesmo definiu. Isso não "
+"pode ser desfeito."
+
+#: src/app/ga-window.c:290
+msgid "Reset Git Accounts?"
+msgstr "Redefinir o Git Accounts?"
+
+#: src/app/ga-window.c:291
+msgid "_Reset"
+msgstr "_Redefinir"
+
+#: src/app/ga-window.c:439
+msgid "_About Git Accounts"
+msgstr "_Sobre o Git Accounts"
+
+#: src/app/ga-window.c:440
+msgid "_Quit"
+msgstr "Sai_r"
+
+#: src/app/ga-window.c:444
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: src/app/ga-window.c:450
+msgid "Pages"
+msgstr "Páginas"
+
+#: src/app/ga-window.c:494
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+#: src/app/ga-window.c:496
+msgid "Settings"
+msgstr "Configurações"
+
+#: src/core/ga-gh.c:66
+msgid "GitHub CLI is not installed."
+msgstr "O GitHub CLI não está instalado."
+
+#: src/core/ga-gh.c:80
+msgid "GitHub CLI failed."
+msgstr "O GitHub CLI falhou."
+
+#: src/core/ga-gh.c:193
+msgid "GitHub CLI did not say its version."
+msgstr "O GitHub CLI não informou sua versão."
+
+#: src/core/ga-gh.c:435
+msgid "The sign-in was cancelled."
+msgstr "O login foi cancelado."
+
+#: src/core/ga-gh.c:437
+msgid "GitHub gave no code to sign in with."
+msgstr "O GitHub não forneceu um código para entrar."
+
+#: src/core/ga-gh.c:439 src/core/ga-gh.c:443
+msgid "The sign-in ran out of time."
+msgstr "O tempo para entrar se esgotou."
+
+#: src/core/ga-gh.c:448
+msgid "GitHub CLI could not sign in."
+msgstr "O GitHub CLI não conseguiu entrar."
+
+#: src/core/ga-gh-parse.c:130 src/core/ga-gh-parse.c:209
+#: src/core/ga-gh-parse.c:216
+msgid "GitHub CLI answered with something unexpected."
+msgstr "O GitHub CLI respondeu com algo inesperado."
+
+#: src/core/ga-gh-parse.c:267
+msgid "GitHub did not say whose account this is."
+msgstr "O GitHub não informou de quem é esta conta."
+
+#: src/core/ga-git.c:101 src/core/ga-git.c:339 src/core/ga-repository.c:366
+msgid "Git is not installed."
+msgstr "O git não está instalado."
+
+#: src/core/ga-git.c:127 src/core/ga-git.c:209 src/core/ga-git.c:269
+msgid "git failed."
+msgstr "O git falhou."
+
+#: src/core/ga-git.c:323
+msgid "git did not say its version."
+msgstr "O git não informou sua versão."
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The email cannot be empty."
+msgstr "O e-mail não pode ficar vazio."
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The name cannot be empty."
+msgstr "O nome não pode ficar vazio."
+
+#: src/core/ga-identity.c:98
+msgid "The email cannot have a line break in it."
+msgstr "O e-mail não pode conter uma quebra de linha."
+
+#: src/core/ga-identity.c:99
+msgid "The name cannot have a line break in it."
+msgstr "O nome não pode conter uma quebra de linha."
+
+#: src/core/ga-identity.c:101 src/core/ga-identity.c:107
+msgid "This does not look like an email address."
+msgstr "Isso não parece um endereço de e-mail."
+
+#: src/core/ga-profile.c:167
+#, c-format
+msgid "The profiles file, %s, cannot be used: %s"
+msgstr "Não é possível usar o arquivo de perfis, %s: %s"
+
+#: src/core/ga-profile.c:199
+msgid "it does not say which version it is."
+msgstr "ele não informa qual é a sua versão."
+
+#: src/core/ga-profile.c:201
+msgid "it was written by another version of Git Accounts."
+msgstr "ele foi gravado por outra versão do Git Accounts."
+
+#: src/core/ga-profile.c:388
+msgid "The profiles file cannot be used."
+msgstr "Não é possível usar o arquivo de perfis."
+
+#: src/core/ga-profile.c:402
+#, c-format
+msgid "The folder %s cannot be made: %s"
+msgstr "Não é possível criar a pasta %s: %s"
+
+#: src/core/ga-profile.c:419
+#, c-format
+msgid "The profiles file, %s, cannot be deleted: %s"
+msgstr "Não é possível excluir o arquivo de perfis, %s: %s"
+
+#: src/core/ga-session.c:605
+msgid "GitHub CLI has no account signed in."
+msgstr "O GitHub CLI não tem nenhuma conta conectada."
+
+#: src/core/ga-session.c:627
+#, c-format
+msgid ""
+"%s is already here. To add another account, choose it in the browser when "
+"GitHub asks who you are."
+msgstr ""
+"%s já está aqui. Para adicionar outra conta, escolha-a no navegador quando o "
+"GitHub perguntar quem você é."
+
+#: src/core/ga-session.c:1170
+#, c-format
+msgid "The reset did not finish. Still signed in: %s. %s"
+msgstr "A redefinição não foi concluída. Ainda conectadas: %s. %s"
+
+#: src/core/ga-session.c:1407
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to switch to it."
+msgstr ""
+"O GitHub não aceita mais o login de %s. Entre novamente para alternar para "
+"essa conta."

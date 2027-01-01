@@ -24,7 +24,7 @@ For version 1:
 - A profile for a folder or for an organization, the list of organizations and single sign-on. "Rules by folder and by organization" has what is known of them.
 - SSH keys, commit signing, hosts other than github.com, an Online Accounts provider, self-updating, administering organizations.
 - Tare's side: the pin in `packages/sources.conf`, a build script like `packages/store.sh`, the image and `install.sh`. That is a change in Tare, after the first release here.
-- Translations other than European Portuguese, which came with 1.1.0: a file `po/LANGUAGE.po`, and its line in `po/LINGUAS`. A Brazilian system gets the Portuguese one.
+- Translations of version 1.0.0, which ships English alone. 1.1.0 has 46: see "Translations".
 
 ## It has failed if
 
@@ -371,6 +371,12 @@ As Tare Store: `meson.build` has the version on its own line, `make dist` writes
 The package installs the program, `dev.tareos.GitAccounts.desktop` with `Categories=GNOME;GTK;Development;RevisionControl;`, the metainfo with a `<description>`, the settings schema, the app's icon and its symbolic one, the autostart file, the D-Bus service file, and `LICENSE`.
 
 No code is taken from Git Identity Manager, so its notice is not needed. If that changes while building, its copyright line goes in `LICENSE` and in `build-aux/debian/copyright`.
+
+## Translations
+
+A language is a file `po/LANGUAGE.po` and its line in `po/LINGUAS`. The 46 of 1.1.0 were written by Claude in one go, and read by no native speaker: one who finds a mistake is right. They are the languages of Tare Store that could be written well; the others were left out: a wrong word about a token or a reset is worse than an English one. A text that is changed is shown in English until it is translated again.
+
+"Login" is the start of the session on the computer, and "sign-in" is GitHub's. Many languages have one word for both, so there the first is worded as the start of the session, or names the computer.
 
 ## Tests
 
