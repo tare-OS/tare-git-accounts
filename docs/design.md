@@ -67,7 +67,7 @@ Sizes are rough. All of version 1 is about 45 files and 4,500 lines of C: the th
 
 **Starting at login.**
 
-- **A. The package ships `/etc/xdg/autostart/ID.desktop`**, which starts the app with `--background`. The app then quits at once unless the icon and the start at login are on and a profile exists. Proposed. One data file. Nothing is written in a home folder, the default holds before the app is first opened, and the file goes with the package. It costs one short process at each login where either is off.
+- **A. The package ships `/etc/xdg/autostart/ID.desktop`**, which starts the app with `--background`. The app then quits at once unless the icon and the start at login are on and a profile exists. Proposed. One data file. Nothing is written in a home folder, the default holds before the app is first opened, and the file goes with the package. It costs one short process at each login where either is off. The reminder is sent by that process.
 - **B. The app writes `~/.config/autostart/ID.desktop`** when the switch is on. One more source file. Nothing runs at login when it is off, but "on by default" starts only after the first launch, and the file outlives the package.
 - **C. The Background portal.** Rejected: it ends in the same file as B, through more parts.
 
@@ -124,7 +124,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
 
 - **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
 - **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
-- **Settings**: the switches of the top-bar icon and of the start at login, and the full reset. About is in the main menu alone.
+- **Settings**: the switches of the top-bar icon, of the start at login and of the reminder, and the full reset. About is in the main menu alone.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
 - git or gh missing takes the Profiles page, with which package to install and "Try Again".
@@ -185,7 +185,7 @@ The bin beside "Full Reset", on the Settings page, takes away all that the app a
 
 Unlike in Git Identity Manager, a sign-out that fails stops it short of steps 2 to 4: gh keeps a token that it could not revoke, as with no network. The other accounts are signed out all the same, the banner names the ones that are left and gives gh's reason, and their profiles stay, so that the reset can be asked again. When gh does not say who is signed in, nothing is taken away. When git fails, the file still goes, since its accounts have gone.
 
-Accounts of other hosts, the credential helper in git's configuration and the settings of the top-bar icon and of the start at login stay as they are.
+Accounts of other hosts, the credential helper in git's configuration and the settings of the top-bar icon, of the start at login and of the reminder stay as they are.
 
 ## Several profiles
 
@@ -249,7 +249,7 @@ The app owns an `org.kde.StatusNotifierItem` object, registers it with `org.kde.
 
 Signed out, the first entry is "Sign In…". A click on a profile that is not in use switches to it; on the one in use it does nothing. Accounts with no profile are not in the menu. In Tare's top bar a click opens the menu and a double click opens the window. The bar hands the app an activation token before either, through `ProvideXdgActivationToken`, which the app uses to raise its window.
 
-There are two settings, each a GSettings key, true by default and shown as a switch under "Background" on the Settings page: `status-icon`, and `start-at-login`. So Tare can change a default with an override, as it does for other apps. The icon and staying in the background are one setting: without the icon an app in the background would do nothing and could not be seen.
+The icon has two settings, each a GSettings key, true by default and shown as a switch under "Background" on the Settings page: `status-icon`, and `start-at-login`. So Tare can change a default with an override, as it does for other apps. The icon and staying in the background are one setting: without the icon an app in the background would do nothing and could not be seen.
 
 - **On**: the icon is there while the app runs. Closing the window keeps the app when the file has a profile.
 - **Off**: no icon. Closing the window quits. The start at login quits at once, and its switch cannot be changed. An icon that a bar already has is not taken off the bus, since a bar keeps the icon of an item that only leaves: the item says its status is `Passive`, which hides it, and `Active` when the switch is on again.
@@ -259,6 +259,17 @@ There are two settings, each a GSettings key, true by default and shown as a swi
 - **At login no gh is run**: the menu comes from the profiles file. gh and git are asked when the window opens.
 
 The menu's entries get new numbers each time the menu changes, so a click on a menu that the bar drew before the change is refused, not taken for another entry. A `_` in a name is sent as `__`, since the bar reads one as a mnemonic. `IconThemePath` names the app's own folder, `/usr/share/tare-git-accounts/icons`, which has the one icon file in it. The bar then looks in that folder alone, and with no icon theme there it finds only a file that lies in the folder itself; a folder laid out as a theme, as `share/icons` is, gave the bar's three-dot placeholder when the app ran from the tree.
+
+## The reminder
+
+At login, when the file has no profile, the app sends one notification, "No GitHub account is set up", and ends. A click on it opens the window. Its setting is the GSettings key `setup-reminder`, true by default, shown as a switch under "Notifications" on the Settings page.
+
+- **Once**: the app turns the setting off when it has sent the notification. Turned on again, it sends one more.
+- **On its own**: it needs neither the icon nor the start at login, since the autostart file runs the app at each login anyway.
+- **No git and no gh is run**: no profile is all it looks at. Somebody who set git up by hand is reminded once too.
+- **A file that cannot be used** is not "no profile": nothing is sent, and the window says what is wrong with it.
+- **The click**: the app has ended by then, so the bus starts it, with `dbus-1/services/dev.tareos.GitAccounts.service` and `DBusActivatable=true` in the desktop file. So any program of the session can start the app by its name, as it can by its command; the app grid starts it this way too. An install outside the system's folders, as `make dev`'s, has no service file that the bus reads, so there a click opens nothing once the app has ended.
+- Opening the window takes the notification away.
 
 ## The profiles file
 
@@ -326,7 +337,7 @@ Not built, and not planned. What is known, for the day they are asked for:
 
 As Tare Store: `meson.build` has the version on its own line, `make dist` writes `dist/tare-git-accounts-VERSION.tar.xz` from the commit, and the packaging is in `build-aux/debian`. `make deb` builds the package from that archive, in `dist`. The Release workflow gets the store's build job, so a release has its archive.
 
-The package installs the program, `dev.tareos.GitAccounts.desktop` with `Categories=GNOME;GTK;Development;RevisionControl;`, the metainfo with a `<description>`, the settings schema, the app's icon and its symbolic one, the autostart file, and `LICENSE`.
+The package installs the program, `dev.tareos.GitAccounts.desktop` with `Categories=GNOME;GTK;Development;RevisionControl;`, the metainfo with a `<description>`, the settings schema, the app's icon and its symbolic one, the autostart file, the D-Bus service file, and `LICENSE`.
 
 No code is taken from Git Identity Manager, so its notice is not needed. If that changes while building, its copyright line goes in `LICENSE` and in `build-aux/debian/copyright`.
 
@@ -341,7 +352,7 @@ No code is taken from Git Identity Manager, so its notice is not needed. If that
   - Several accounts, the same way, with a stand-in `gh` that has several and switches: a second account added; the same account signed in again, and an add left at the identity, each with gh back where it was; "Sign In Again" of an account that is not the active one; a switch, and git's name and email after it; a switch to a profile with no email; a switch whose second step fails half way, and git and gh back where they were; a switch asked before gh was read; a switch to an account GitHub no longer takes; a name changed in git, taken into the profile in use and into no other, and a name taken out of git, which empties none; gh switched from outside, nothing written, then finished, and then brought back; a switch made in full outside, found by its name and email; the account in use signed out with another left; a profile whose account gh no longer has.
   - A repository, with the real `git` in temporary folders: no repository; a name of the repository's own; no email; each kind of remote and none; a push address that is not the fetch one; an address with a name and a token in it, shown without them and with no word of who pushes.
   - The tray, on a private bus with a stand-in watcher: registered, the menu's layout, a click, a click on a menu that has changed, the watcher leaving and coming back, no watcher, the icon switched off and on.
-  - The start at login, with the app itself on a private bus and a stand-in watcher: it stays by default, and ends with the start at login off, with the icon off and with no profile. GTK needs a display, so without one, as in the Check job, this test is skipped.
+  - The start at login, with the app itself on a private bus and a stand-in watcher: it stays by default, and ends with the start at login off, with the icon off and with no profile. The reminder, on a stand-in for the desktop's notifications: sent with no profile, whatever the two other settings say, and not again at the next login; not sent when it is off, when there is a profile, or when the file cannot be used. GTK needs a display, so without one, as in the Check job, this test is skipped.
   - gh ending when the app does, with the test run once more as the app that ends.
 - The window itself has no automated test. The owner's list under Done is its test.
 
@@ -357,7 +368,7 @@ Made by the owner on 2026-12-31, on seeing the bar: the top-bar icon is Git's lo
 
 Made by the owner on 2026-12-31, once the first release was checked: several profiles with switching, as Git Identity Manager has them, and the repository check are in 1.0.0, which is not released before them. No rule by folder or by organization.
 
-Made by the owner on 2027-01-01: the start at login has a setting of its own. The icon and staying in the background stay one.
+Made by the owner on 2027-01-01: the start at login has a setting of its own. The icon and staying in the background stay one. A reminder is sent at login while there is no profile, without a look at git.
 
 Made while writing the part of several profiles, for the owner to overrule:
 

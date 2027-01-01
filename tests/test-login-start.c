@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 
 /* The start at login: the app itself, started with --background on a bus and
- * in a home of the test's own, with a stand-in for the top bar's watcher. It
- * opens no window, but GTK does not start without a display: with none the
- * test is skipped. */
+ * in a home of the test's own, with stand-ins for the top bar's watcher and
+ * for the desktop's notifications. It opens no window, but GTK does not start
+ * without a display: with none the test is skipped. */
 
 #include "ga-test.h"
 
@@ -11,10 +11,17 @@
 
 #define WATCHER_NAME "org.kde.StatusNotifierWatcher"
 #define WATCHER_PATH "/StatusNotifierWatcher"
+#define NOTIFICATIONS_NAME "org.gtk.Notifications"
+#define NOTIFICATIONS_PATH "/org/gtk/Notifications"
 
-static const char watcher_xml[] =
+static const char desktop_xml[] =
 	"<node><interface name='" WATCHER_NAME "'>"
 	"<method name='RegisterStatusNotifierItem'><arg type='s' name='service' direction='in'/></method>"
+	"</interface><interface name='" NOTIFICATIONS_NAME "'>"
+	"<method name='AddNotification'><arg type='s' name='app_id' direction='in'/>"
+	"<arg type='s' name='id' direction='in'/><arg type='a{sv}' name='notification' direction='in'/></method>"
+	"<method name='RemoveNotification'><arg type='s' name='app_id' direction='in'/>"
+	"<arg type='s' name='id' direction='in'/></method>"
 	"</interface></node>";
 
 static const char one_profile[] = "[git-accounts]\nversion=1\nactive=personal\n\n"
@@ -29,11 +36,12 @@ typedef struct {
 	char *path;
 	GaTestHome *home;
 	GaTestBus *bus;
-	GDBusNodeInfo *watcher_info;
-	guint watcher_object;
-	guint watcher_owner;
-	gboolean watcher_owns;
+	GDBusNodeInfo *info;
+	guint objects[2];	/* the watcher, the notifications */
+	guint owners[2];
+	guint owned;		/* of the two names */
 	guint registrations;
+	guint notifications;
 	GSubprocess *app;
 	gboolean ended;
 } Fixture;
@@ -41,12 +49,13 @@ typedef struct {
 /* What a start is given, and whether the app is to stay. */
 typedef struct {
 	const char *settings;	/* lines of the app's settings that are not the default */
-	gboolean with_profile;
+	const char *profiles;	/* the profiles file; NULL when there is none */
 	gboolean stays;
+	gboolean reminds;
 } Start;
 
 static void
-watcher_call (GDBusConnection *connection,
+desktop_call (GDBusConnection *connection,
 	      const char *sender,
 	      const char *path,
 	      const char *interface,
@@ -55,24 +64,29 @@ watcher_call (GDBusConnection *connection,
 	      GDBusMethodInvocation *invocation,
 	      gpointer data)
 {
-	((Fixture *) data)->registrations++;
+	Fixture *f = data;
+
+	if (g_str_equal (method, "RegisterStatusNotifierItem"))
+		f->registrations++;
+	else if (g_str_equal (method, "AddNotification"))
+		f->notifications++;
 	g_dbus_method_invocation_return_value (invocation, NULL);
 }
 
-static const GDBusInterfaceVTable watcher_vtable = { .method_call = watcher_call };
+static const GDBusInterfaceVTable desktop_vtable = { .method_call = desktop_call };
 
 static void
-watcher_acquired (GDBusConnection *connection,
-		  const char *name,
-		  gpointer data)
+name_acquired (GDBusConnection *connection,
+	       const char *name,
+	       gpointer data)
 {
-	((Fixture *) data)->watcher_owns = TRUE;
+	((Fixture *) data)->owned++;
 }
 
 static gboolean
-watcher_is_up (gpointer data)
+desktop_is_up (gpointer data)
 {
-	return ((Fixture *) data)->watcher_owns;
+	return ((Fixture *) data)->owned == 2;
 }
 
 static void
@@ -99,15 +113,18 @@ set_up (Fixture *f,
 	f->path = g_strdup (g_getenv ("PATH"));
 	f->bus = ga_test_bus_new ();
 	f->home = ga_test_home_new (FALSE, FALSE);
-	f->watcher_info = g_dbus_node_info_new_for_xml (watcher_xml, &error);
+	f->info = g_dbus_node_info_new_for_xml (desktop_xml, &error);
 	g_assert_no_error (error);
-	f->watcher_object =
-		g_dbus_connection_register_object (f->bus->bar, WATCHER_PATH, f->watcher_info->interfaces[0],
-						   &watcher_vtable, f, NULL, &error);
-	g_assert_no_error (error);
-	f->watcher_owner = g_bus_own_name_on_connection (f->bus->bar, WATCHER_NAME, G_BUS_NAME_OWNER_FLAGS_NONE,
-							 watcher_acquired, NULL, f, NULL);
-	g_assert_true (ga_test_wait (watcher_is_up, f, 10000));
+	for (guint i = 0; i < 2; i++) {
+		f->objects[i] = g_dbus_connection_register_object (
+			f->bus->bar, i == 0 ? WATCHER_PATH : NOTIFICATIONS_PATH, f->info->interfaces[i],
+			&desktop_vtable, f, NULL, &error);
+		g_assert_no_error (error);
+		f->owners[i] = g_bus_own_name_on_connection (f->bus->bar, f->info->interfaces[i]->name,
+							     G_BUS_NAME_OWNER_FLAGS_NONE, name_acquired, NULL, f,
+							     NULL);
+	}
+	g_assert_true (ga_test_wait (desktop_is_up, f, 10000));
 }
 
 static void
@@ -143,9 +160,11 @@ tear_down (Fixture *f,
 		g_assert_true (ga_test_wait (has_ended, f, 10000));
 	}
 	g_clear_object (&f->app);
-	g_bus_unown_name (f->watcher_owner);
-	g_dbus_connection_unregister_object (f->bus->bar, f->watcher_object);
-	g_dbus_node_info_unref (f->watcher_info);
+	for (guint i = 0; i < 2; i++) {
+		g_bus_unown_name (f->owners[i]);
+		g_dbus_connection_unregister_object (f->bus->bar, f->objects[i]);
+	}
+	g_dbus_node_info_unref (f->info);
 	ga_test_bus_free (f->bus);
 	ga_test_home_free (f->home);
 	g_setenv ("PATH", f->path, TRUE);
@@ -153,19 +172,10 @@ tear_down (Fixture *f,
 }
 
 static void
-test_start (Fixture *f,
-	    gconstpointer data)
+start_app (Fixture *f)
 {
-	const Start *start = data;
 	g_autoptr(GSubprocessLauncher) launcher = g_subprocess_launcher_new (G_SUBPROCESS_FLAGS_NONE);
 	g_autoptr(GError) error = NULL;
-
-	if (start->settings != NULL) {
-		g_autofree char *content = g_strdup_printf ("[dev/tareos/GitAccounts]\n%s", start->settings);
-		write_config ("glib-2.0/settings", "keyfile", content);
-	}
-	if (start->with_profile)
-		write_config ("tare-git-accounts", "profiles.conf", one_profile);
 
 	/* What GTK warns of on some computer is not what is tested. */
 	g_subprocess_launcher_unsetenv (launcher, "G_DEBUG");
@@ -174,18 +184,44 @@ test_start (Fixture *f,
 		if (display_values[i] != NULL)
 			g_subprocess_launcher_setenv (launcher, display_names[i], display_values[i], TRUE);
 	}
+	g_clear_object (&f->app);
+	f->ended = FALSE;
 	f->app = g_subprocess_launcher_spawn (launcher, &error, g_getenv ("GA_APP"), "--background", NULL);
 	g_assert_no_error (error);
 	g_subprocess_wait_async (f->app, NULL, ended_cb, f);
+}
 
+static void
+test_start (Fixture *f,
+	    gconstpointer data)
+{
+	const Start *start = data;
+
+	if (start->settings != NULL) {
+		g_autofree char *content = g_strdup_printf ("[dev/tareos/GitAccounts]\n%s", start->settings);
+		write_config ("glib-2.0/settings", "keyfile", content);
+	}
+	if (start->profiles != NULL)
+		write_config ("tare-git-accounts", "profiles.conf", start->profiles);
+
+	start_app (f);
 	if (start->stays) {
 		g_assert_true (ga_test_wait (has_registered_or_ended, f, 20000));
 		/* Long enough to end, for an app that nothing holds. */
 		g_assert_false (ga_test_wait (has_ended, f, 1000));
 		g_assert_cmpuint (f->registrations, ==, 1);
-	} else {
+		g_assert_cmpuint (f->notifications, ==, 0);
+		return;
+	}
+
+	/* The second login reminds nobody again. */
+	for (guint i = 0; i < 2; i++) {
+		if (i > 0)
+			start_app (f);
 		g_assert_true (ga_test_wait (has_ended, f, 20000));
 		g_assert_true (g_subprocess_get_successful (f->app));
+		ga_test_bus_settle (f->bus);
+		g_assert_cmpuint (f->notifications, ==, start->reminds ? 1 : 0);
 	}
 }
 
@@ -193,10 +229,14 @@ int
 main (int argc,
       char **argv)
 {
-	static const Start by_default = { NULL, TRUE, TRUE };
-	static const Start login_off = { "start-at-login=false\n", TRUE, FALSE };
-	static const Start icon_off = { "status-icon=false\n", TRUE, FALSE };
-	static const Start nobody = { NULL, FALSE, FALSE };
+	static const Start by_default = { NULL, one_profile, TRUE, FALSE };
+	static const Start login_off = { "start-at-login=false\n", one_profile, FALSE, FALSE };
+	static const Start icon_off = { "status-icon=false\n", one_profile, FALSE, FALSE };
+	static const Start nobody = { NULL, NULL, FALSE, TRUE };
+	static const Start nobody_all_off = { "status-icon=false\nstart-at-login=false\n", NULL, FALSE, TRUE };
+	static const Start reminder_off = { "setup-reminder=false\n", NULL, FALSE, FALSE };
+	/* Of a newer Git Accounts: somebody may well be set up. */
+	static const Start unusable = { NULL, "[git-accounts]\nversion=2\n", FALSE, FALSE };
 	int status;
 
 	g_test_init (&argc, &argv, NULL);
@@ -212,6 +252,9 @@ main (int argc,
 	ADD ("/login-start/login-off", &login_off);
 	ADD ("/login-start/icon-off", &icon_off);
 	ADD ("/login-start/no-profile", &nobody);
+	ADD ("/login-start/no-profile/others-off", &nobody_all_off);
+	ADD ("/login-start/no-profile/reminder-off", &reminder_off);
+	ADD ("/login-start/unusable-file", &unusable);
 #undef ADD
 	status = g_test_run ();
 	for (guint i = 0; i < G_N_ELEMENTS (display_names); i++)

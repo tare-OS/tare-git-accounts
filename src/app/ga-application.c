@@ -15,6 +15,9 @@
  * shell's extensions can come after the apps it starts. */
 #define WATCHER_WAIT_SECONDS 30
 
+/* The notification that nobody is set up. */
+#define REMINDER_ID "setup-reminder"
+
 struct _GaApplication {
 	AdwApplication parent_instance;
 
@@ -41,6 +44,8 @@ show_window (GaApplication *self,
 		self->window = ga_window_new (GTK_APPLICATION (self), self->session, self->settings, self->item);
 		g_object_add_weak_pointer (G_OBJECT (self->window), (gpointer *) &self->window);
 		ga_session_refresh (self->session);
+		/* The window says what the reminder said. */
+		g_application_withdraw_notification (G_APPLICATION (self), REMINDER_ID);
 	}
 	if (token != NULL)
 		gtk_window_set_startup_id (GTK_WINDOW (self->window), token);
@@ -350,6 +355,26 @@ ga_application_activate (GApplication *application)
 	show_window (GA_APPLICATION (application), NULL);
 }
 
+/* Says once that nobody is set up, and turns itself off. A file that cannot
+ * be used may have somebody in it: the window says what is wrong with it. A
+ * click starts the app again, by its name on the bus, and opens the window. */
+static void
+remind_once (GaApplication *self)
+{
+	g_autoptr(GNotification) notification = NULL;
+
+	if (!g_settings_get_boolean (self->settings, "setup-reminder") || has_profile (self) ||
+	    ga_profile_store_get_problem (ga_session_get_store (self->session)) != NULL)
+		return;
+
+	notification = g_notification_new (_("No GitHub account is set up"));
+	g_notification_set_body (notification, _("Open Git Accounts to sign in and get git ready to use."));
+	g_application_send_notification (G_APPLICATION (self), REMINDER_ID, notification);
+	g_settings_set_boolean (self->settings, "setup-reminder", FALSE);
+	/* The app ends right after this. */
+	g_settings_sync ();
+}
+
 static int
 ga_application_command_line (GApplication *application,
 			     GApplicationCommandLine *command_line)
@@ -368,6 +393,7 @@ ga_application_command_line (GApplication *application,
 	 * gh. */
 	if (g_application_command_line_get_is_remote (command_line))
 		return 0;
+	remind_once (self);
 	if (self->item == NULL || !g_settings_get_boolean (self->settings, "start-at-login") ||
 	    !g_settings_get_boolean (self->settings, "status-icon") || !has_profile (self))
 		return 0;

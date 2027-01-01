@@ -9,5 +9,5 @@ Exec=tare-git-accounts
 Icon=dev.tareos.GitAccounts
 Terminal=false
 StartupNotify=true
-DBusActivatable=false
+DBusActivatable=true
 Categories=GNOME;GTK;Development;RevisionControl;

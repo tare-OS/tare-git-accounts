@@ -12,6 +12,19 @@ i18n.merge_file(
   install_dir : datadir / 'applications',
 )
 
+# Starts the app for a click on its notification, which can be there when the
+# app is not. The desktop file says that it can be started so.
+configure_file(
+  input : app_id + '.service.in',
+  output : app_id + '.service',
+  configuration : {
+    'APP_ID' : app_id,
+    'BINDIR' : get_option('prefix') / get_option('bindir'),
+  },
+  install : true,
+  install_dir : datadir / 'dbus-1' / 'services',
+)
+
 subdir('autostart')
 
 # Tare Store lists an installed app only when it has this, with a description.
