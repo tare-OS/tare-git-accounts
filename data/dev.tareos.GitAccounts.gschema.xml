@@ -13,8 +13,8 @@
     </key>
     <key name="setup-reminder" type="b">
       <default>true</default>
-      <summary>Remind the person to set up git</summary>
-      <description>At login, one notification is sent if no account is set up. Git Accounts then turns this off, so that it is not sent again.</description>
+      <summary>Ask a new user whether to set up git and GitHub</summary>
+      <description>At login, one notification asks it if no account is set up. Git Accounts then turns this off, so that it does not ask again. The window has no switch for it.</description>
     </key>
   </schema>
 </schemalist>

@@ -51,7 +51,7 @@ typedef struct {
 	const char *settings;	/* lines of the app's settings that are not the default */
 	const char *profiles;	/* the profiles file; NULL when there is none */
 	gboolean stays;
-	gboolean reminds;
+	gboolean asks;
 } Start;
 
 static void
@@ -68,8 +68,21 @@ desktop_call (GDBusConnection *connection,
 
 	if (g_str_equal (method, "RegisterStatusNotifierItem"))
 		f->registrations++;
-	else if (g_str_equal (method, "AddNotification"))
+	else if (g_str_equal (method, "AddNotification")) {
+		g_autoptr(GVariant) notification = g_variant_get_child_value (parameters, 2);
+		g_autoptr(GVariant) buttons =
+			g_variant_lookup_value (notification, "buttons", G_VARIANT_TYPE ("aa{sv}"));
+		g_autoptr(GVariant) button = NULL;
+		const char *button_action = NULL;
+
+		/* One button, which does what a click on the notification does. */
+		g_assert_nonnull (buttons);
+		g_assert_cmpuint (g_variant_n_children (buttons), ==, 1);
+		button = g_variant_get_child_value (buttons, 0);
+		g_assert_true (g_variant_lookup (button, "action", "&s", &button_action));
+		g_assert_cmpstr (button_action, ==, "app.set-up");
 		f->notifications++;
+	}
 	g_dbus_method_invocation_return_value (invocation, NULL);
 }
 
@@ -214,14 +227,14 @@ test_start (Fixture *f,
 		return;
 	}
 
-	/* The second login reminds nobody again. */
+	/* The second login asks nobody again. */
 	for (guint i = 0; i < 2; i++) {
 		if (i > 0)
 			start_app (f);
 		g_assert_true (ga_test_wait (has_ended, f, 20000));
 		g_assert_true (g_subprocess_get_successful (f->app));
 		ga_test_bus_settle (f->bus);
-		g_assert_cmpuint (f->notifications, ==, start->reminds ? 1 : 0);
+		g_assert_cmpuint (f->notifications, ==, start->asks ? 1 : 0);
 	}
 }
 
@@ -234,7 +247,7 @@ main (int argc,
 	static const Start icon_off = { "status-icon=false\n", one_profile, FALSE, FALSE };
 	static const Start nobody = { NULL, NULL, FALSE, TRUE };
 	static const Start nobody_all_off = { "status-icon=false\nstart-at-login=false\n", NULL, FALSE, TRUE };
-	static const Start reminder_off = { "setup-reminder=false\n", NULL, FALSE, FALSE };
+	static const Start question_off = { "setup-reminder=false\n", NULL, FALSE, FALSE };
 	/* Of a newer Git Accounts: somebody may well be set up. */
 	static const Start unusable = { NULL, "[git-accounts]\nversion=2\n", FALSE, FALSE };
 	int status;
@@ -253,7 +266,7 @@ main (int argc,
 	ADD ("/login-start/icon-off", &icon_off);
 	ADD ("/login-start/no-profile", &nobody);
 	ADD ("/login-start/no-profile/others-off", &nobody_all_off);
-	ADD ("/login-start/no-profile/reminder-off", &reminder_off);
+	ADD ("/login-start/no-profile/question-off", &question_off);
 	ADD ("/login-start/unusable-file", &unusable);
 #undef ADD
 	status = g_test_run ();

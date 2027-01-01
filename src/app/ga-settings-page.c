@@ -60,8 +60,6 @@ ga_settings_page_new (GSettings *settings,
 	GtkWidget *background = adw_preferences_group_new ();
 	GtkWidget *icon_row = adw_switch_row_new ();
 	GtkWidget *login_row = adw_switch_row_new ();
-	GtkWidget *notifications = adw_preferences_group_new ();
-	GtkWidget *reminder_row = adw_switch_row_new ();
 	GtkWidget *last = adw_preferences_group_new ();
 	GtkWidget *reset_row = adw_action_row_new ();
 	GtkWidget *reset_button = gtk_button_new_from_icon_name ("user-trash-symbolic");
@@ -89,15 +87,6 @@ ga_settings_page_new (GSettings *settings,
 			 G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_NO_SENSITIVITY);
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (background), login_row);
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (background));
-
-	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (notifications), _("Notifications"));
-	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (reminder_row), _("_Remind Me to Set Up Git"));
-	adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (reminder_row), TRUE);
-	adw_action_row_set_subtitle (ADW_ACTION_ROW (reminder_row),
-				     _("Sends one notification at login if no account is set up, then turns off"));
-	g_settings_bind (settings, "setup-reminder", reminder_row, "active", G_SETTINGS_BIND_DEFAULT);
-	adw_preferences_group_add (ADW_PREFERENCES_GROUP (notifications), reminder_row);
-	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (notifications));
 
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (reset_row), _("Full Reset"));
 	adw_action_row_set_subtitle (ADW_ACTION_ROW (reset_row),

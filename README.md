@@ -10,7 +10,7 @@ After signing in from the window:
 
 You can sign in more than one account, such as a personal and a work one. Each has a profile: its name and email. One profile is in use at a time, for the whole computer, and "Switch" puts another in use: `gh` changes to its account, and git gets its name and email. Nothing is set by folder or by organization.
 
-The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An icon in the top bar shows the profile in use and keeps the app in the background; its menu lists the profiles, and a click on one switches to it. The app starts when you log in, once an account is set up. While none is, it reminds you once, with a notification at login. Settings has a switch for the icon, one for the start at login and one for the reminder.
+The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An icon in the top bar shows the profile in use and keeps the app in the background; its menu lists the profiles, and a click on one switches to it. The app starts when you log in, once an account is set up. While none is, it asks you once, with a notification at login, whether to set git and GitHub up. Settings has a switch for the icon, and one for the start at login.
 
 The window has three pages: Profiles, with one line for each account and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order, and which can check a repository of your choice: whose name and email a commit there would have, and who a push would be made as; and Settings, with those switches and a full reset, which signs out every GitHub account, removes the profiles and takes the name and email out of git.
 
