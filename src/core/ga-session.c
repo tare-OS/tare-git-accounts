@@ -1399,8 +1399,9 @@ switch_to (GaSession *self,
 	account = ga_accounts_find (self->accounts, profile->github_login);
 	if (account == NULL)
 		return FALSE;
-	if (!account->valid) {
-		/* gh would switch, and the first push would fail. */
+	if (account->rejected) {
+		/* gh would switch, and the first push would fail. One that
+		 * could not be checked is not stopped: a switch needs no network. */
 		set_error (self,
 			   g_error_new (GA_ERROR, GA_ERROR_FAILED,
 					_("GitHub no longer takes the sign-in of %s. Sign in again to switch to it."),

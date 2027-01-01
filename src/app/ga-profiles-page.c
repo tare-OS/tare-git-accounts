@@ -146,7 +146,7 @@ update_account (GaProfilesPage *self)
 	const GaProfile *profile = account_profile (self);
 	gboolean set_up = profile != NULL;
 	gboolean out_of_step = ga_session_is_out_of_step (self->session);
-	gboolean expired = account != NULL && !account->valid;
+	gboolean expired = account != NULL && account->rejected;
 	gboolean busy = ga_session_get_state (self->session) == GA_STATE_SWITCHING;
 
 	ga_avatars_show (self->avatar, account != NULL ? account->login : NULL);
@@ -365,7 +365,7 @@ build_list (GaProfilesPage *self)
 
 		if (busy && g_strcmp0 (switching, profile->id) == 0) {
 			status = working_new ();
-		} else if (account != NULL && !account->valid) {
+		} else if (account != NULL && account->rejected) {
 			/* A switch to it would end in a push that GitHub refuses. */
 			status = action_button (_("Sign In Again"), "win.sign-in-again", account->login, NULL);
 			gtk_widget_set_tooltip_text (status, _("GitHub no longer takes this sign-in"));
@@ -398,7 +398,7 @@ build_list (GaProfilesPage *self)
 		gtk_widget_set_hexpand (not_set_up, TRUE);
 		attach (grid, not_set_up, 1, row + 1, FALSE, FALSE);
 
-		if (!account->valid) {
+		if (account->rejected) {
 			status = action_button (_("Sign In Again"), "win.sign-in-again", account->login, NULL);
 			gtk_widget_set_tooltip_text (status, _("GitHub no longer takes this sign-in"));
 		} else {
@@ -434,7 +434,7 @@ list_text (GaProfilesPage *self)
 	for (guint i = 0; i < accounts->len; i++) {
 		const GaAccount *account = g_ptr_array_index (accounts, i);
 
-		g_string_append_printf (text, "%s\n%d\n", account->login, account->valid);
+		g_string_append_printf (text, "%s\n%d\n", account->login, account->rejected);
 	}
 	for (guint i = 0; i < profiles->len; i++) {
 		const GaProfile *profile = g_ptr_array_index (profiles, i);

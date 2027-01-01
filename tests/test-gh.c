@@ -260,6 +260,8 @@ test_accounts (void)
 	g_assert_false (ga_accounts_find (accounts, "hubot")->active);
 	g_assert_true (ga_accounts_find (accounts, "hubot")->valid);
 	g_assert_false (ga_accounts_find (accounts, "mona")->valid);
+	g_assert_true (ga_accounts_find (accounts, "mona")->rejected);
+	g_assert_false (ga_accounts_find (accounts, "hubot")->rejected);
 	ga_test_home_free (home);
 }
 

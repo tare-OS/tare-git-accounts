@@ -1199,6 +1199,29 @@ test_switch_invalid (void)
 }
 
 static void
+test_switch_offline (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	/* GitHub is not reached, which says nothing of the sign-ins. gh and git
+	 * switch on this computer alone. */
+	ga_test_set_fake (f->home, "mode", "offline");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_null (ga_session_get_error (f->session));
+	g_assert_false (ga_session_get_account (f->session)->valid);
+	g_assert_false (ga_session_get_account (f->session)->rejected);
+	ga_session_switch (f->session, "hubot");
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_SWITCHING);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_null (ga_session_get_error (f->session));
+	g_assert_false (ga_session_is_out_of_step (f->session));
+	g_assert_cmpstr (ga_session_get_account (f->session)->login, ==, "hubot");
+	assert_git ("Hubot", HUBOT_NOREPLY);
+	fixture_free (f);
+}
+
+static void
 test_switch_back (void)
 {
 	/* Out of step, to the profile in use: gh comes back to its account,
@@ -1956,6 +1979,7 @@ main (int argc,
 	g_test_add_func ("/session/switch/gh-fails", test_switch_gh_fails);
 	g_test_add_func ("/session/switch/while-loading", test_switch_while_loading);
 	g_test_add_func ("/session/switch/invalid", test_switch_invalid);
+	g_test_add_func ("/session/switch/offline", test_switch_offline);
 	g_test_add_func ("/session/switch/back", test_switch_back);
 	g_test_add_func ("/session/switch/finish", test_switch_finish);
 	g_test_add_func ("/session/switch/busy", test_switch_busy);

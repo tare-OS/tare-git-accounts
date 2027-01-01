@@ -243,7 +243,7 @@ update_repository (GaDiagnosticsPage *self)
 		} else {
 			/* Translators: %s is the login of a GitHub account. */
 			text = g_strdup_printf (_("Pushes are made as %s"), account->login);
-			set_line (&self->remote_line, account->valid ? CHECK_OK : CHECK_WARNING, text, found->remote,
+			set_line (&self->remote_line, account->rejected ? CHECK_WARNING : CHECK_OK, text, found->remote,
 				  FALSE);
 		}
 		break;
@@ -422,8 +422,12 @@ update (GaDiagnosticsPage *self)
 		text = g_strdup_printf (_("Signed in to GitHub as %s"), account->login);
 		if (account->valid)
 			set_line (&self->account, CHECK_OK, text, NULL, FALSE);
-		else
+		else if (account->rejected)
 			set_line (&self->account, CHECK_WARNING, _("The sign-in is no longer valid"), text, signed_in);
+		else
+			/* As with no network: nothing is known to be wrong. */
+			set_line (&self->account, CHECK_NOTHING, text,
+				  _("GitHub could not be reached to check the sign-in."), FALSE);
 		g_clear_pointer (&text, g_free);
 
 		if (account->in_keyring) {
@@ -471,7 +475,7 @@ update (GaDiagnosticsPage *self)
 		}
 		gtk_button_set_label (GTK_BUTTON (self->step.button), label);
 		set_line (&self->step, CHECK_WARNING, _("Git and GitHub CLI are not on the same account"), step,
-			  at_rest && account->valid);
+			  at_rest && !account->rejected);
 		return;
 	}
 	hide_line (&self->step);
