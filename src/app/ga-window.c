@@ -424,7 +424,7 @@ ga_window_new (GtkApplication *application,
 			     "application", application,
 			     "title", _("Git Accounts"),
 			     "default-width", 880,
-			     "default-height", 620,
+			     "default-height", 680,
 			     "width-request", 360,
 			     "height-request", 294,
 			     NULL);
