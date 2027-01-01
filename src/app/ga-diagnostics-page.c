@@ -398,6 +398,8 @@ update (GaDiagnosticsPage *self)
 	const GaProfile *in_use = ga_session_get_profile_in_use (self->session);
 	gboolean signed_in = state == GA_STATE_SIGNED_IN;
 	gboolean at_rest = signed_in || state == GA_STATE_FOUND_ACCOUNT;
+	/* With nobody signed in the change is to git alone. */
+	gboolean can_change = signed_in || state == GA_STATE_SIGNED_OUT;
 	g_autofree char *step = ga_out_of_step_text (self->session);
 	g_autofree char *text = NULL;
 
@@ -484,13 +486,13 @@ update (GaDiagnosticsPage *self)
 					  in_use != NULL ? in_use->id : "");
 	if (identity->name != NULL && identity->email != NULL) {
 		text = g_strdup_printf ("%s <%s>", identity->name, identity->email);
-		set_line (&self->identity, CHECK_OK, _("Commits have a name and an email"), text, signed_in);
+		set_line (&self->identity, CHECK_OK, _("Commits have a name and an email"), text, can_change);
 	} else {
 		set_line (&self->identity, CHECK_WARNING,
 			  identity->name == NULL && identity->email == NULL ? _("Git has no name and no email for commits")
 			  : identity->name == NULL ? _("Git has no name for commits")
 						   : _("Git has no email for commits"),
-			  _("Git refuses to commit without them."), signed_in);
+			  _("Git refuses to commit without them."), can_change);
 	}
 }
 

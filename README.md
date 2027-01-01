@@ -14,7 +14,7 @@ The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An i
 
 The window has three pages: Profiles, with one line for each account and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order, and which can check a repository of your choice: whose name and email a commit there would have, and who a push would be made as; and Settings, with those switches and a full reset, which signs out every GitHub account, removes the profiles and takes the name and email out of git.
 
-It handles accounts on github.com only. The design is in [docs/design.md](docs/design.md).
+If you do not use GitHub, you can set only the name and email of your commits, with no sign-in and no profile. The accounts it handles are on github.com only. The design is in [docs/design.md](docs/design.md).
 
 ## Build and run
 

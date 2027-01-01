@@ -804,6 +804,16 @@ ga_session_change_identity (GaSession *self,
 
 	g_return_if_fail (GA_IS_SESSION (self));
 
+	if (self->state == GA_STATE_SIGNED_OUT) {
+		/* Nobody's: git's name and email alone. Who signed in before
+		 * is not whom they are of. */
+		begin (self);
+		g_clear_pointer (&self->user, ga_user_free);
+		self->state = GA_STATE_SETTING_UP;
+		changed (self);
+		ga_git_get_identity_async (self->operation, setup_identity_cb, call_new (self, self->operation));
+		return;
+	}
 	if (self->state != GA_STATE_SIGNED_IN && self->state != GA_STATE_FOUND_ACCOUNT)
 		return;
 	if (profile_id != NULL)
@@ -837,8 +847,11 @@ ga_session_can_keep_identity (GaSession *self)
 
 	if (self->editing != NULL)
 		return FALSE;
+	/* With nobody signed in there is no other profile for it to be of. */
+	if (self->user == NULL)
+		return TRUE;
 	in_use = ga_profile_store_get_active (self->store);
-	return in_use == NULL || (self->user != NULL && same_login (in_use->github_login, self->user->login));
+	return in_use == NULL || same_login (in_use->github_login, self->user->login);
 }
 
 /* The identity. */
@@ -868,6 +881,12 @@ apply_read_cb (GObject *source,
 	}
 	ga_identity_free (self->identity);
 	self->identity = identity;
+	if (self->user == NULL) {
+		/* Chosen with nobody signed in: a profile is of an account, so
+		 * there is none to write. */
+		settle (self);
+		return;
+	}
 
 	/* The profile has what git was left with. An account has one profile,
 	 * named from its login when it is new. */

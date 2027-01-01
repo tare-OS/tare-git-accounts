@@ -1869,6 +1869,134 @@ test_reset_signed_out (void)
 	fixture_free (f);
 }
 
+/* Goes to the choice of git's name and email with nobody signed in. */
+static void
+signed_out_to_choice (Fixture *f)
+{
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	ga_session_change_identity (f->session, NULL);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+}
+
+static void
+test_git_only (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+	g_autofree char *helper = NULL;
+
+	signed_out_to_choice (f);
+	g_assert_null (ga_session_get_user (f->session));
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_no_error (ga_session_get_error (f->session));
+	assert_git ("Mona", "mona@example.org");
+	g_assert_cmpstr (ga_session_get_identity (f->session)->name, ==, "Mona");
+	g_assert_cmpstr (ga_session_get_identity (f->session)->email, ==, "mona@example.org");
+	/* git's name and email alone: no profile, and nothing of GitHub. */
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	helper = ga_test_git_get ("credential.https://github.com.helper");
+	g_assert_null (helper);
+	g_assert_cmpuint (count_calls (f, "auth login"), ==, 0);
+	g_assert_cmpuint (count_calls (f, "auth setup-git"), ==, 0);
+	g_assert_cmpuint (count_calls (f, "api"), ==, 0);
+	fixture_free (f);
+}
+
+static void
+test_git_only_keep (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	/* Changed at a terminal since the last read: the choice has it. */
+	ga_test_git_set ("user.name", "Mona");
+	ga_session_change_identity (f->session, NULL);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_cmpstr (ga_session_get_identity (f->session)->name, ==, "Mona");
+	g_assert_true (ga_session_can_keep_identity (f->session));
+	/* git has no email to keep. */
+	ga_session_apply_identity (f->session, NULL, NULL);
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_INVALID);
+	ga_session_apply_identity (f->session, NULL, "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	assert_git ("Mona", "mona@example.org");
+	fixture_free (f);
+}
+
+static void
+test_git_only_cancel (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	signed_out_to_choice (f);
+	ga_session_cancel (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_no_error (ga_session_get_error (f->session));
+	assert_git (NULL, NULL);
+	fixture_free (f);
+}
+
+static void
+test_git_only_fails (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	signed_out_to_choice (f);
+	make_git_fail_email (f);
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
+	/* The choice is still open: it can be tried again. */
+	ga_test_set_fake (f->home, "git-fails-email", NULL);
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	assert_git ("Mona", "mona@example.org");
+	fixture_free (f);
+}
+
+/* After a sign-out the session still knows whom GitHub said it was: the
+ * choice is not that account's, and makes no profile of it. */
+static void
+test_git_only_after_sign_out (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	sign_in_to_choice (f);
+	ga_session_apply_identity (f->session, "The Octocat", NOREPLY);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	ga_session_sign_out (f->session, "octo");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	ga_session_change_identity (f->session, NULL);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_null (ga_session_get_user (f->session));
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	assert_git ("Mona", "mona@example.org");
+	g_assert_cmpuint (ga_profile_store_get_profiles (f->store)->len, ==, 0);
+	fixture_free (f);
+}
+
+/* A later sign-in offers to keep what was set with no account. */
+static void
+test_git_only_then_sign_in (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	signed_out_to_choice (f);
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	sign_in_to_choice (f);
+	g_assert_true (ga_session_can_keep_identity (f->session));
+	ga_session_apply_identity (f->session, NULL, NULL);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	assert_git ("Mona", "mona@example.org");
+	g_assert_cmpstr (ga_session_get_profile_in_use (f->session)->email, ==, "mona@example.org");
+	fixture_free (f);
+}
+
 static void
 test_ignored_calls (void)
 {
@@ -2006,6 +2134,12 @@ main (int argc,
 	g_test_add_func ("/session/reset/unread", test_reset_unread);
 	g_test_add_func ("/session/reset/git-fails", test_reset_git_fails);
 	g_test_add_func ("/session/reset/signed-out", test_reset_signed_out);
+	g_test_add_func ("/session/git-only", test_git_only);
+	g_test_add_func ("/session/git-only/keep", test_git_only_keep);
+	g_test_add_func ("/session/git-only/cancel", test_git_only_cancel);
+	g_test_add_func ("/session/git-only/git-fails", test_git_only_fails);
+	g_test_add_func ("/session/git-only/after-sign-out", test_git_only_after_sign_out);
+	g_test_add_func ("/session/git-only/then-sign-in", test_git_only_then_sign_in);
 	g_test_add_func ("/session/ignored-calls", test_ignored_calls);
 	g_test_add_func ("/session/versions", test_versions);
 	return g_test_run ();

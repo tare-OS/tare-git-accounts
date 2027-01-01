@@ -122,7 +122,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  └─────────────────────┴──────────────────────────────────────────────────┘
 ```
 
-- **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
+- **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In" and, for the name and email alone, "Only Set Name and Email…". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
 - **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
 - **Settings**: the switches of the top-bar icon, of the start at login, of the check of git then and of the warning of an expired sign-in, and the full reset. About is in the main menu alone.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
@@ -169,6 +169,8 @@ The primary email is an extra: when it cannot be read, the window offers the res
 When git has neither a name nor an email, one button writes both with `git config --global`. When it has either, the window shows what git has beside what GitHub offers, with "Keep" selected, and replaces only what the user switches to "Replace". git is read and written only through `git config --global`, which follows `GIT_CONFIG_GLOBAL` and `~/.config/git/config`.
 
 That is so while no profile is in use, when what git has is nobody's yet. When a profile is in use, what git has is that profile's and stays in it, so the identity of a further profile has no "Keep": the window offers GitHub's values for the new account, and one button writes them.
+
+**With no account.** Somebody who keeps their code elsewhere, or nowhere, needs the name and the email and no sign-in. Chosen by the owner on 2027-01-01, over profiles with no account: a profile stays one of an account. Signed out, "Only Set Name and Email…" beside "Sign In", and "Change…" in Diagnostics, open the same dialog with no offer of GitHub's: the person types both, or keeps what git has. They are written to git's global settings alone; there is no profile, gh is not set up, and the top-bar icon and the start at login, which need a profile, stay as they are without one. The card then says "Commits use NAME <EMAIL>.", and the button "Change Name and Email…". A later sign-in finds them as what git has, with "Keep" selected.
 
 ## Signed in
 
@@ -231,7 +233,7 @@ gh says who is signed in; the file never does. When the app starts, or the windo
 
 | gh | The file | The window |
 |---|---|---|
-| No account | No profile | Sign in |
+| No account | No profile | Sign in, or the name and email alone |
 | An account | No profile for it | Its line says "Not set up", with "Use This Account". Nothing is written before the click. This is also where a sign-in that was left at the identity step comes back to |
 | An account | Its profile | Its line |
 | An account whose token GitHub refused | Its profile | Its line, with "The sign-in is no longer valid" and "Sign In Again" |

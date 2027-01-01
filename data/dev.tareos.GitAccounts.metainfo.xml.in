@@ -42,6 +42,7 @@
           <li>If no account is set up, a notification at login asks once whether to set up git and GitHub.</li>
           <li>A full reset signs out every GitHub account, removes the profiles and takes your name and email out of git.</li>
           <li>You can choose between GitHub’s private address and your own email for your commits, also when yours is not public. Signing in now asks GitHub for permission to read your email addresses.</li>
+          <li>You can set the name and email of your commits without signing in to GitHub.</li>
           <li>When you are offline, Git Accounts no longer says that your sign-in expired, and you can still switch accounts.</li>
           <li>The window opens tall enough for the Diagnostics page.</li>
           <li>Git Accounts is translated into many languages.</li>

@@ -13,6 +13,7 @@ tare-git-accounts (1.1.0-1) unstable; urgency=medium
     profiles and takes the name and email out of git.
   * The choice of email has the account's own beside GitHub's noreply address,
     also when it is not public. The sign-in asks for the permission to read it.
+  * The name and email of commits can be set with no sign-in to GitHub.
   * With no network a sign-in is no longer said to have expired, and switching
     between profiles works.
   * The window opens tall enough for the Diagnostics page.

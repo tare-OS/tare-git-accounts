@@ -57,7 +57,8 @@ const GaProfile	 *ga_session_get_profile_in_use	(GaSession	*self);
  * profile. Something outside the app did that, and the app writes nothing
  * until the person says which they want. */
 gboolean	  ga_session_is_out_of_step	(GaSession	*self);
-/* What GitHub says of the account, in CHOOSING_IDENTITY. */
+/* What GitHub says of the account, in CHOOSING_IDENTITY. NULL there when
+ * nobody is signed in, and the choice is of git's name and email alone. */
 const GaUser	 *ga_session_get_user		(GaSession	*self);
 /* What git has now. Never NULL; its fields are, when git has none. */
 const GaIdentity *ga_session_get_identity	(GaSession	*self);
@@ -96,7 +97,8 @@ void		  ga_session_use_account	(GaSession	*self,
 /* Goes to the choice of the identity of a profile; NULL is the profile of
  * the account gh uses. For the profile in use the choice is written to git
  * and to the profile; for another, to the profile alone, and git gets it
- * when the profile is switched to. */
+ * when the profile is switched to. In SIGNED_OUT there is no profile, and
+ * the choice is written to git alone. */
 void		  ga_session_change_identity	(GaSession	*self,
 						 const char	*profile_id);
 /* In CHOOSING_IDENTITY, whether what git has can be kept: it is nobody's
