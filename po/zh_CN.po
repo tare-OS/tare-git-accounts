@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"POT-Creation-Date: 2027-01-01 23:19+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Chinese (China)\n"
@@ -201,19 +201,24 @@ msgstr ""
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:45
 msgid ""
+"You can set the name and email of your commits without signing in to GitHub."
+msgstr "无需登录 GitHub 即可设置提交所用的姓名和邮箱。"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid ""
 "When you are offline, Git Accounts no longer says that your sign-in expired, "
 "and you can still switch accounts."
 msgstr "离线时，Git Accounts 不再提示登录已过期，您仍然可以切换账号。"
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "窗口打开时的高度足以容纳诊断页面。"
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts 已翻译成多种语言。"
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -314,7 +319,7 @@ msgstr "启动时不打开窗口，供顶栏图标使用"
 msgid "In order"
 msgstr "正常"
 
-#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:594
 msgid "Warning"
 msgstr "警告"
 
@@ -486,8 +491,8 @@ msgstr "%s。该处不使用此登录。"
 msgid "The remote is not on github.com"
 msgstr "远程仓库不在 github.com 上"
 
-#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
-#: src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:594
 msgid "Check a Repository"
 msgstr "检查仓库"
 
@@ -495,152 +500,156 @@ msgstr "检查仓库"
 msgid "_Check"
 msgstr "检查(_C)"
 
-#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+#: src/app/ga-diagnostics-page.c:420 src/app/ga-profiles-page.c:166
 msgid "No account is signed in"
 msgstr "没有已登录的账号"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:422
+#: src/app/ga-diagnostics-page.c:424
 #, c-format
 msgid "Signed in to GitHub as %s"
 msgstr "已以 %s 的身份登录 GitHub"
 
-#: src/app/ga-diagnostics-page.c:426
+#: src/app/ga-diagnostics-page.c:428
 msgid "The sign-in is no longer valid"
 msgstr "登录已失效"
 
-#: src/app/ga-diagnostics-page.c:430
+#: src/app/ga-diagnostics-page.c:432
 msgid "GitHub could not be reached to check the sign-in."
 msgstr "无法连接到 GitHub，因此无法检查登录。"
 
-#: src/app/ga-diagnostics-page.c:434
+#: src/app/ga-diagnostics-page.c:436
 msgid "The sign-in is kept in the keyring"
 msgstr "登录信息保存在密钥环中"
 
-#: src/app/ga-diagnostics-page.c:440
+#: src/app/ga-diagnostics-page.c:442
 #, c-format
 msgid "It is kept in %s. Anyone who can read your files can use your account."
 msgstr "登录信息保存在 %s 中。任何能读取您文件的人都可以使用您的账号。"
 
-#: src/app/ga-diagnostics-page.c:442
+#: src/app/ga-diagnostics-page.c:444
 msgid "The sign-in is not in the keyring"
 msgstr "登录信息不在密钥环中"
 
-#: src/app/ga-diagnostics-page.c:443
+#: src/app/ga-diagnostics-page.c:445
 msgid "Anyone who can read your files can use your account."
 msgstr "任何能读取您文件的人都可以使用您的账号。"
 
-#: src/app/ga-diagnostics-page.c:449
+#: src/app/ga-diagnostics-page.c:451
 msgid "Git uses GitHub CLI for github.com"
 msgstr "Git 对 github.com 使用 GitHub CLI"
 
-#: src/app/ga-diagnostics-page.c:450
+#: src/app/ga-diagnostics-page.c:452
 msgid "Pushing and pulling over HTTPS ask for no password."
 msgstr "通过 HTTPS 推送和拉取时不询问密码。"
 
-#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
-#: src/app/ga-profiles-page.c:568
+#: src/app/ga-diagnostics-page.c:454 src/app/ga-diagnostics-page.c:457
+#: src/app/ga-profiles-page.c:587
 msgid "Git is not set up to use GitHub CLI"
 msgstr "Git 未配置为使用 GitHub CLI"
 
-#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+#: src/app/ga-diagnostics-page.c:455 src/app/ga-profiles-page.c:588
 msgid "Pushing over HTTPS will ask for a password."
 msgstr "通过 HTTPS 推送时会询问密码。"
 
-#: src/app/ga-diagnostics-page.c:456
+#: src/app/ga-diagnostics-page.c:458
 msgid "Signing in sets it up."
 msgstr "登录后会自动配置。"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#: src/app/ga-diagnostics-page.c:470 src/app/ga-profiles-page.c:204
 #, c-format
 msgid "Use %s’s Name and Email"
 msgstr "使用 %s 的姓名和邮箱"
 
-#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+#: src/app/ga-diagnostics-page.c:474 src/app/ga-profiles-page.c:415
 msgid "Use This Account"
 msgstr "使用此账号"
 
-#: src/app/ga-diagnostics-page.c:477
+#: src/app/ga-diagnostics-page.c:479
 msgid "Git and GitHub CLI are not on the same account"
 msgstr "Git 和 GitHub CLI 使用的不是同一个账号"
 
-#: src/app/ga-diagnostics-page.c:487
+#: src/app/ga-diagnostics-page.c:489
 msgid "Commits have a name and an email"
 msgstr "提交有姓名和邮箱"
 
-#: src/app/ga-diagnostics-page.c:490
+#: src/app/ga-diagnostics-page.c:492
 msgid "Git has no name and no email for commits"
 msgstr "Git 没有用于提交的姓名和邮箱"
 
-#: src/app/ga-diagnostics-page.c:491
+#: src/app/ga-diagnostics-page.c:493
 msgid "Git has no name for commits"
 msgstr "Git 没有用于提交的姓名"
 
-#: src/app/ga-diagnostics-page.c:492
+#: src/app/ga-diagnostics-page.c:494
 msgid "Git has no email for commits"
 msgstr "Git 没有用于提交的邮箱"
 
-#: src/app/ga-diagnostics-page.c:493
+#: src/app/ga-diagnostics-page.c:495
 msgid "Git refuses to commit without them."
 msgstr "缺少这些信息时，Git 会拒绝提交。"
 
-#: src/app/ga-diagnostics-page.c:564
+#: src/app/ga-diagnostics-page.c:566
 msgid "Tools"
 msgstr "工具"
 
-#: src/app/ga-diagnostics-page.c:565
+#: src/app/ga-diagnostics-page.c:567
 msgid "Check Again"
 msgstr "重新检查"
 
-#: src/app/ga-diagnostics-page.c:574
+#: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "账号和 Git"
 
-#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:562
 msgid "Sign In _Again"
 msgstr "重新登录(_A)"
 
-#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+#: src/app/ga-diagnostics-page.c:579 src/app/ga-profiles-page.c:605
 msgid "Set _Up"
 msgstr "配置(_U)"
 
-#: src/app/ga-diagnostics-page.c:578
+#: src/app/ga-diagnostics-page.c:580
 msgid "_Change…"
 msgstr "更改(_C)…"
 
-#: src/app/ga-diagnostics-page.c:583
+#: src/app/ga-diagnostics-page.c:585
 msgid "Repository"
 msgstr "仓库"
 
-#: src/app/ga-identity-page.c:148
+#: src/app/ga-identity-page.c:149
 msgid "From GitHub, and keeps your own address private"
 msgstr "由 GitHub 提供，不会公开您自己的地址"
 
-#: src/app/ga-identity-page.c:150
+#: src/app/ga-identity-page.c:151
 msgid "Your public email on GitHub"
 msgstr "您在 GitHub 上公开的邮箱"
 
-#: src/app/ga-identity-page.c:151
+#: src/app/ga-identity-page.c:152
 msgid "Your own email on GitHub, which anyone can then see in your commits"
 msgstr "您在 GitHub 上的自有邮箱，使用后任何人都能在您的提交中看到它"
 
-#: src/app/ga-identity-page.c:160
+#: src/app/ga-identity-page.c:162
 msgid "Keep what git has now"
 msgstr "保留 git 现有的内容"
 
-#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
 #: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
 #: src/app/ga-window.c:291
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: src/app/ga-identity-page.c:184
+#: src/app/ga-identity-page.c:187
 msgid "Keep what the profile has now"
 msgstr "保留个人资料现有的内容"
 
+#: src/app/ga-identity-page.c:193
+msgid "Git writes this name and email in every commit you make."
+msgstr "Git 会将此姓名和邮箱写入您的每次提交。"
+
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:191
+#: src/app/ga-identity-page.c:196
 #, c-format
 msgid ""
 "The name and email of %s. Git writes them in every commit you make once you "
@@ -648,181 +657,191 @@ msgid ""
 msgstr "%s 的姓名和邮箱。切换到此个人资料后，Git 会将它们写入您的每次提交。"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:196
+#: src/app/ga-identity-page.c:201
 #, c-format
 msgid ""
 "Signed in as %s. Git writes this name and email in every commit you make."
 msgstr "已以 %s 的身份登录。Git 会将此姓名和邮箱写入您的每次提交。"
 
-#: src/app/ga-identity-page.c:199
+#: src/app/ga-identity-page.c:204
 msgid "Your Git Identity"
 msgstr "您的 Git 身份"
 
 #. The name: what there is is kept unless the person chooses the other.
-#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+#: src/app/ga-identity-page.c:211 src/app/ga-identity-page.c:221
 msgid "Name"
 msgstr "姓名"
 
-#: src/app/ga-identity-page.c:213
+#: src/app/ga-identity-page.c:218
 msgid "Another name"
 msgstr "其他姓名"
 
 #. The email: git's, then GitHub's private address, then the account's
 #. * own, then the public one, then any other.
-#: src/app/ga-identity-page.c:224
+#: src/app/ga-identity-page.c:230 src/app/ga-identity-page.c:255
 msgid "Email"
 msgstr "邮箱"
 
-#: src/app/ga-identity-page.c:245
+#: src/app/ga-identity-page.c:253
 msgid "Another address"
 msgstr "其他地址"
 
-#: src/app/ga-identity-page.c:255
+#: src/app/ga-identity-page.c:266
 msgid "_Apply"
 msgstr "应用(_A)"
 
 #. Translators: a name, an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:131
+#: src/app/ga-profiles-page.c:132
 #, c-format
 msgid "Commits use %s <%s>, which is not %s’s."
 msgstr "提交使用 %s <%s>，这不是 %s 的信息。"
 
 #. Translators: a name or an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:135
+#: src/app/ga-profiles-page.c:136
 #, c-format
 msgid "Commits use %s, which is not %s’s."
 msgstr "提交使用 %s，这不是 %s 的信息。"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-profiles-page.c:138
+#: src/app/ga-profiles-page.c:139
 #, c-format
 msgid "Git has no name and email for commits, and so not %s’s."
 msgstr "Git 没有用于提交的姓名和邮箱，因此也没有使用 %s 的信息。"
 
-#: src/app/ga-profiles-page.c:161
+#. Translators: a name, then an email address.
+#: src/app/ga-profiles-page.c:165
+#, c-format
+msgid "Commits use %s <%s>."
+msgstr "提交使用 %s <%s>。"
+
+#: src/app/ga-profiles-page.c:168
 msgid "Git and the GitHub CLI on this computer will use your account."
 msgstr "此计算机上的 Git 和 GitHub CLI 将使用您的账号。"
 
-#: src/app/ga-profiles-page.c:164
-msgid "Signed in to GitHub CLI, and not set up here yet."
-msgstr "已登录 GitHub CLI，但尚未在此处配置。"
-
-#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
-msgid "Not set up"
-msgstr "未配置"
-
-#: src/app/ga-profiles-page.c:174
-msgid "Sign-in expired"
-msgstr "登录已过期"
-
-#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
-msgid "Active"
-msgstr "使用中"
-
-#: src/app/ga-profiles-page.c:266
+#: src/app/ga-profiles-page.c:170 src/app/ga-profiles-page.c:276
 msgid "_Change Name and Email…"
 msgstr "更改姓名和邮箱(_C)…"
 
-#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:170
+msgid "Only Set _Name and Email…"
+msgstr "仅设置姓名和邮箱(_N)…"
+
+#: src/app/ga-profiles-page.c:173
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "已登录 GitHub CLI，但尚未在此处配置。"
+
+#: src/app/ga-profiles-page.c:174 src/app/ga-profiles-page.c:407
+msgid "Not set up"
+msgstr "未配置"
+
+#: src/app/ga-profiles-page.c:183
+msgid "Sign-in expired"
+msgstr "登录已过期"
+
+#: src/app/ga-profiles-page.c:185 src/app/ga-profiles-page.c:384
+msgid "Active"
+msgstr "使用中"
+
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
 msgid "_Sign Out"
 msgstr "登出(_S)"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Profile Menu"
 msgstr "个人资料菜单"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Account Menu"
 msgstr "账号菜单"
 
-#: src/app/ga-profiles-page.c:286
+#: src/app/ga-profiles-page.c:296
 msgid "Switching"
 msgstr "正在切换"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Profile"
 msgstr "个人资料"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Commits as"
 msgstr "提交身份"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Status"
 msgstr "状态"
 
-#: src/app/ga-profiles-page.c:331
+#: src/app/ga-profiles-page.c:341
 msgid "There are no profiles yet."
 msgstr "还没有个人资料。"
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No name"
 msgstr "没有姓名"
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No email"
 msgstr "没有邮箱"
 
 #. A switch to it would end in a push that GitHub refuses.
-#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+#: src/app/ga-profiles-page.c:380 src/app/ga-profiles-page.c:412
 msgid "Sign In Again"
 msgstr "重新登录"
 
-#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+#: src/app/ga-profiles-page.c:381 src/app/ga-profiles-page.c:413
 msgid "GitHub no longer takes this sign-in"
 msgstr "GitHub 不再接受此登录"
 
-#: src/app/ga-profiles-page.c:376
+#: src/app/ga-profiles-page.c:386
 msgid "Switch"
 msgstr "切换"
 
-#: src/app/ga-profiles-page.c:463
+#: src/app/ga-profiles-page.c:473
 msgid "Git Is Not Installed"
 msgstr "未安装 Git"
 
-#: src/app/ga-profiles-page.c:464
+#: src/app/ga-profiles-page.c:474
 msgid "Install the package “git”, then try again."
 msgstr "请安装软件包“git”，然后重试。"
 
-#: src/app/ga-profiles-page.c:466
+#: src/app/ga-profiles-page.c:476
 msgid "GitHub CLI Is Not Installed"
 msgstr "未安装 GitHub CLI"
 
-#: src/app/ga-profiles-page.c:467
+#: src/app/ga-profiles-page.c:477
 msgid "Install the package “gh”, then try again."
 msgstr "请安装软件包“gh”，然后重试。"
 
 #. Whom the first three are for is set with the account.
-#: src/app/ga-profiles-page.c:546
+#: src/app/ga-profiles-page.c:559
 msgid "Sign _Out"
 msgstr "登出(_O)"
 
-#: src/app/ga-profiles-page.c:547
+#: src/app/ga-profiles-page.c:560
 msgid "_Use This Account"
 msgstr "使用此账号(_U)"
 
-#: src/app/ga-profiles-page.c:550
+#: src/app/ga-profiles-page.c:568
 msgid "_Sign In"
 msgstr "登录(_S)"
 
-#: src/app/ga-profiles-page.c:605
+#: src/app/ga-profiles-page.c:624
 msgid "Active Account"
 msgstr "使用中的账号"
 
-#: src/app/ga-profiles-page.c:617
+#: src/app/ga-profiles-page.c:636
 msgid "Sign in another GitHub account"
 msgstr "登录另一个 GitHub 账号"
 
-#: src/app/ga-profiles-page.c:619
+#: src/app/ga-profiles-page.c:638
 msgid "Add Profile"
 msgstr "添加个人资料"
 
-#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
 #: src/app/ga-window.c:492
 msgid "Profiles"
 msgstr "个人资料"
 
-#: src/app/ga-profiles-page.c:642
+#: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "重试(_T)"
 
@@ -1126,12 +1145,12 @@ msgstr ""
 "%s 已在此处。要添加另一个账号，请在 GitHub 询问您的身份时，在浏览器中选择该账"
 "号。"
 
-#: src/core/ga-session.c:1170
+#: src/core/ga-session.c:1189
 #, c-format
 msgid "The reset did not finish. Still signed in: %s. %s"
 msgstr "重置未完成。仍处于登录状态：%s。%s"
 
-#: src/core/ga-session.c:1407
+#: src/core/ga-session.c:1426
 #, c-format
 msgid ""
 "GitHub no longer takes the sign-in of %s. Sign in again to switch to it."

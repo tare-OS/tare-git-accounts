@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"POT-Creation-Date: 2027-01-01 23:19+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Dutch\n"
@@ -220,21 +220,28 @@ msgstr ""
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:45
 msgid ""
+"You can set the name and email of your commits without signing in to GitHub."
+msgstr ""
+"U kunt de naam en het e-mailadres voor uw commits instellen zonder u aan te "
+"melden bij GitHub."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid ""
 "When you are offline, Git Accounts no longer says that your sign-in expired, "
 "and you can still switch accounts."
 msgstr ""
 "Als u offline bent, zegt Git Accounts niet meer dat uw aanmelding is "
 "verlopen, en u kunt nog steeds van account wisselen."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "Het venster opent hoog genoeg voor de pagina Diagnose."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts is in veel talen vertaald."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -342,7 +349,7 @@ msgstr "Starten zonder venster, voor het pictogram in de bovenste balk"
 msgid "In order"
 msgstr "In orde"
 
-#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:594
 msgid "Warning"
 msgstr "Waarschuwing"
 
@@ -518,8 +525,8 @@ msgstr "%s. Deze aanmelding wordt daar niet gebruikt."
 msgid "The remote is not on github.com"
 msgstr "De remote staat niet op github.com"
 
-#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
-#: src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:594
 msgid "Check a Repository"
 msgstr "Een repository controleren"
 
@@ -527,156 +534,160 @@ msgstr "Een repository controleren"
 msgid "_Check"
 msgstr "_Controleren"
 
-#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+#: src/app/ga-diagnostics-page.c:420 src/app/ga-profiles-page.c:166
 msgid "No account is signed in"
 msgstr "Er is geen account aangemeld"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:422
+#: src/app/ga-diagnostics-page.c:424
 #, c-format
 msgid "Signed in to GitHub as %s"
 msgstr "Aangemeld bij GitHub als %s"
 
-#: src/app/ga-diagnostics-page.c:426
+#: src/app/ga-diagnostics-page.c:428
 msgid "The sign-in is no longer valid"
 msgstr "De aanmelding is niet meer geldig"
 
-#: src/app/ga-diagnostics-page.c:430
+#: src/app/ga-diagnostics-page.c:432
 msgid "GitHub could not be reached to check the sign-in."
 msgstr ""
 "GitHub is niet bereikbaar, dus de aanmelding kon niet worden gecontroleerd."
 
-#: src/app/ga-diagnostics-page.c:434
+#: src/app/ga-diagnostics-page.c:436
 msgid "The sign-in is kept in the keyring"
 msgstr "De aanmelding wordt bewaard in de sleutelbos"
 
-#: src/app/ga-diagnostics-page.c:440
+#: src/app/ga-diagnostics-page.c:442
 #, c-format
 msgid "It is kept in %s. Anyone who can read your files can use your account."
 msgstr ""
 "Deze wordt bewaard in %s. Iedereen die uw bestanden kan lezen, kan uw "
 "account gebruiken."
 
-#: src/app/ga-diagnostics-page.c:442
+#: src/app/ga-diagnostics-page.c:444
 msgid "The sign-in is not in the keyring"
 msgstr "De aanmelding staat niet in de sleutelbos"
 
-#: src/app/ga-diagnostics-page.c:443
+#: src/app/ga-diagnostics-page.c:445
 msgid "Anyone who can read your files can use your account."
 msgstr "Iedereen die uw bestanden kan lezen, kan uw account gebruiken."
 
-#: src/app/ga-diagnostics-page.c:449
+#: src/app/ga-diagnostics-page.c:451
 msgid "Git uses GitHub CLI for github.com"
 msgstr "Git gebruikt GitHub CLI voor github.com"
 
-#: src/app/ga-diagnostics-page.c:450
+#: src/app/ga-diagnostics-page.c:452
 msgid "Pushing and pulling over HTTPS ask for no password."
 msgstr "Pushen en pullen via HTTPS vragen niet om een wachtwoord."
 
-#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
-#: src/app/ga-profiles-page.c:568
+#: src/app/ga-diagnostics-page.c:454 src/app/ga-diagnostics-page.c:457
+#: src/app/ga-profiles-page.c:587
 msgid "Git is not set up to use GitHub CLI"
 msgstr "Git is niet ingesteld om GitHub CLI te gebruiken"
 
-#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+#: src/app/ga-diagnostics-page.c:455 src/app/ga-profiles-page.c:588
 msgid "Pushing over HTTPS will ask for a password."
 msgstr "Pushen via HTTPS zal om een wachtwoord vragen."
 
-#: src/app/ga-diagnostics-page.c:456
+#: src/app/ga-diagnostics-page.c:458
 msgid "Signing in sets it up."
 msgstr "Door aan te melden wordt dit ingesteld."
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#: src/app/ga-diagnostics-page.c:470 src/app/ga-profiles-page.c:204
 #, c-format
 msgid "Use %s’s Name and Email"
 msgstr "Naam en e-mail van %s gebruiken"
 
-#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+#: src/app/ga-diagnostics-page.c:474 src/app/ga-profiles-page.c:415
 msgid "Use This Account"
 msgstr "Dit account gebruiken"
 
-#: src/app/ga-diagnostics-page.c:477
+#: src/app/ga-diagnostics-page.c:479
 msgid "Git and GitHub CLI are not on the same account"
 msgstr "Git en GitHub CLI gebruiken niet hetzelfde account"
 
-#: src/app/ga-diagnostics-page.c:487
+#: src/app/ga-diagnostics-page.c:489
 msgid "Commits have a name and an email"
 msgstr "Commits hebben een naam en een e-mailadres"
 
-#: src/app/ga-diagnostics-page.c:490
+#: src/app/ga-diagnostics-page.c:492
 msgid "Git has no name and no email for commits"
 msgstr "Git heeft geen naam en geen e-mailadres voor commits"
 
-#: src/app/ga-diagnostics-page.c:491
+#: src/app/ga-diagnostics-page.c:493
 msgid "Git has no name for commits"
 msgstr "Git heeft geen naam voor commits"
 
-#: src/app/ga-diagnostics-page.c:492
+#: src/app/ga-diagnostics-page.c:494
 msgid "Git has no email for commits"
 msgstr "Git heeft geen e-mailadres voor commits"
 
-#: src/app/ga-diagnostics-page.c:493
+#: src/app/ga-diagnostics-page.c:495
 msgid "Git refuses to commit without them."
 msgstr "Zonder deze gegevens weigert git te committen."
 
-#: src/app/ga-diagnostics-page.c:564
+#: src/app/ga-diagnostics-page.c:566
 msgid "Tools"
 msgstr "Hulpmiddelen"
 
-#: src/app/ga-diagnostics-page.c:565
+#: src/app/ga-diagnostics-page.c:567
 msgid "Check Again"
 msgstr "Opnieuw controleren"
 
-#: src/app/ga-diagnostics-page.c:574
+#: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "Account en Git"
 
-#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:562
 msgid "Sign In _Again"
 msgstr "_Opnieuw aanmelden"
 
-#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+#: src/app/ga-diagnostics-page.c:579 src/app/ga-profiles-page.c:605
 msgid "Set _Up"
 msgstr "_Instellen"
 
-#: src/app/ga-diagnostics-page.c:578
+#: src/app/ga-diagnostics-page.c:580
 msgid "_Change…"
 msgstr "_Wijzigen…"
 
-#: src/app/ga-diagnostics-page.c:583
+#: src/app/ga-diagnostics-page.c:585
 msgid "Repository"
 msgstr "Repository"
 
-#: src/app/ga-identity-page.c:148
+#: src/app/ga-identity-page.c:149
 msgid "From GitHub, and keeps your own address private"
 msgstr "Van GitHub, en houdt uw eigen adres privé"
 
-#: src/app/ga-identity-page.c:150
+#: src/app/ga-identity-page.c:151
 msgid "Your public email on GitHub"
 msgstr "Uw openbare e-mailadres op GitHub"
 
-#: src/app/ga-identity-page.c:151
+#: src/app/ga-identity-page.c:152
 msgid "Your own email on GitHub, which anyone can then see in your commits"
 msgstr ""
 "Uw eigen e-mailadres op GitHub, dat iedereen dan in uw commits kan zien"
 
-#: src/app/ga-identity-page.c:160
+#: src/app/ga-identity-page.c:162
 msgid "Keep what git has now"
 msgstr "Behouden wat git nu heeft"
 
-#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
 #: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
 #: src/app/ga-window.c:291
 msgid "_Cancel"
 msgstr "_Annuleren"
 
-#: src/app/ga-identity-page.c:184
+#: src/app/ga-identity-page.c:187
 msgid "Keep what the profile has now"
 msgstr "Behouden wat het profiel nu heeft"
 
+#: src/app/ga-identity-page.c:193
+msgid "Git writes this name and email in every commit you make."
+msgstr "Git schrijft deze naam en dit e-mailadres in elke commit die u maakt."
+
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:191
+#: src/app/ga-identity-page.c:196
 #, c-format
 msgid ""
 "The name and email of %s. Git writes them in every commit you make once you "
@@ -686,7 +697,7 @@ msgstr ""
 "maakt zodra u naar dit profiel wisselt."
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:196
+#: src/app/ga-identity-page.c:201
 #, c-format
 msgid ""
 "Signed in as %s. Git writes this name and email in every commit you make."
@@ -694,176 +705,186 @@ msgstr ""
 "Aangemeld als %s. Git schrijft deze naam en dit e-mailadres in elke commit "
 "die u maakt."
 
-#: src/app/ga-identity-page.c:199
+#: src/app/ga-identity-page.c:204
 msgid "Your Git Identity"
 msgstr "Uw git-identiteit"
 
 #. The name: what there is is kept unless the person chooses the other.
-#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+#: src/app/ga-identity-page.c:211 src/app/ga-identity-page.c:221
 msgid "Name"
 msgstr "Naam"
 
-#: src/app/ga-identity-page.c:213
+#: src/app/ga-identity-page.c:218
 msgid "Another name"
 msgstr "Een andere naam"
 
 #. The email: git's, then GitHub's private address, then the account's
 #. * own, then the public one, then any other.
-#: src/app/ga-identity-page.c:224
+#: src/app/ga-identity-page.c:230 src/app/ga-identity-page.c:255
 msgid "Email"
 msgstr "E-mail"
 
-#: src/app/ga-identity-page.c:245
+#: src/app/ga-identity-page.c:253
 msgid "Another address"
 msgstr "Een ander adres"
 
-#: src/app/ga-identity-page.c:255
+#: src/app/ga-identity-page.c:266
 msgid "_Apply"
 msgstr "_Toepassen"
 
 #. Translators: a name, an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:131
+#: src/app/ga-profiles-page.c:132
 #, c-format
 msgid "Commits use %s <%s>, which is not %s’s."
 msgstr "Commits gebruiken %s <%s>, en dat is niet van %s."
 
 #. Translators: a name or an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:135
+#: src/app/ga-profiles-page.c:136
 #, c-format
 msgid "Commits use %s, which is not %s’s."
 msgstr "Commits gebruiken %s, en dat is niet van %s."
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-profiles-page.c:138
+#: src/app/ga-profiles-page.c:139
 #, c-format
 msgid "Git has no name and email for commits, and so not %s’s."
 msgstr ""
 "Git heeft geen naam en e-mailadres voor commits, en dus ook niet die van %s."
 
-#: src/app/ga-profiles-page.c:161
+#. Translators: a name, then an email address.
+#: src/app/ga-profiles-page.c:165
+#, c-format
+msgid "Commits use %s <%s>."
+msgstr "Commits gebruiken %s <%s>."
+
+#: src/app/ga-profiles-page.c:168
 msgid "Git and the GitHub CLI on this computer will use your account."
 msgstr "Git en GitHub CLI op deze computer zullen uw account gebruiken."
 
-#: src/app/ga-profiles-page.c:164
-msgid "Signed in to GitHub CLI, and not set up here yet."
-msgstr "Aangemeld bij GitHub CLI, en hier nog niet ingesteld."
-
-#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
-msgid "Not set up"
-msgstr "Niet ingesteld"
-
-#: src/app/ga-profiles-page.c:174
-msgid "Sign-in expired"
-msgstr "Aanmelding verlopen"
-
-#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
-msgid "Active"
-msgstr "Actief"
-
-#: src/app/ga-profiles-page.c:266
+#: src/app/ga-profiles-page.c:170 src/app/ga-profiles-page.c:276
 msgid "_Change Name and Email…"
 msgstr "_Naam en e-mail wijzigen…"
 
-#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:170
+msgid "Only Set _Name and Email…"
+msgstr "Alleen _naam en e-mail instellen…"
+
+#: src/app/ga-profiles-page.c:173
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "Aangemeld bij GitHub CLI, en hier nog niet ingesteld."
+
+#: src/app/ga-profiles-page.c:174 src/app/ga-profiles-page.c:407
+msgid "Not set up"
+msgstr "Niet ingesteld"
+
+#: src/app/ga-profiles-page.c:183
+msgid "Sign-in expired"
+msgstr "Aanmelding verlopen"
+
+#: src/app/ga-profiles-page.c:185 src/app/ga-profiles-page.c:384
+msgid "Active"
+msgstr "Actief"
+
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
 msgid "_Sign Out"
 msgstr "Af_melden"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Profile Menu"
 msgstr "Profielmenu"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Account Menu"
 msgstr "Accountmenu"
 
-#: src/app/ga-profiles-page.c:286
+#: src/app/ga-profiles-page.c:296
 msgid "Switching"
 msgstr "Bezig met wisselen"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Profile"
 msgstr "Profiel"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Commits as"
 msgstr "Commits als"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Status"
 msgstr "Status"
 
-#: src/app/ga-profiles-page.c:331
+#: src/app/ga-profiles-page.c:341
 msgid "There are no profiles yet."
 msgstr "Er zijn nog geen profielen."
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No name"
 msgstr "Geen naam"
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No email"
 msgstr "Geen e-mailadres"
 
 #. A switch to it would end in a push that GitHub refuses.
-#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+#: src/app/ga-profiles-page.c:380 src/app/ga-profiles-page.c:412
 msgid "Sign In Again"
 msgstr "Opnieuw aanmelden"
 
-#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+#: src/app/ga-profiles-page.c:381 src/app/ga-profiles-page.c:413
 msgid "GitHub no longer takes this sign-in"
 msgstr "GitHub accepteert deze aanmelding niet meer"
 
-#: src/app/ga-profiles-page.c:376
+#: src/app/ga-profiles-page.c:386
 msgid "Switch"
 msgstr "Wisselen"
 
-#: src/app/ga-profiles-page.c:463
+#: src/app/ga-profiles-page.c:473
 msgid "Git Is Not Installed"
 msgstr "Git is niet geïnstalleerd"
 
-#: src/app/ga-profiles-page.c:464
+#: src/app/ga-profiles-page.c:474
 msgid "Install the package “git”, then try again."
 msgstr "Installeer het pakket ‘git’ en probeer het opnieuw."
 
-#: src/app/ga-profiles-page.c:466
+#: src/app/ga-profiles-page.c:476
 msgid "GitHub CLI Is Not Installed"
 msgstr "GitHub CLI is niet geïnstalleerd"
 
-#: src/app/ga-profiles-page.c:467
+#: src/app/ga-profiles-page.c:477
 msgid "Install the package “gh”, then try again."
 msgstr "Installeer het pakket ‘gh’ en probeer het opnieuw."
 
 #. Whom the first three are for is set with the account.
-#: src/app/ga-profiles-page.c:546
+#: src/app/ga-profiles-page.c:559
 msgid "Sign _Out"
 msgstr "Af_melden"
 
-#: src/app/ga-profiles-page.c:547
+#: src/app/ga-profiles-page.c:560
 msgid "_Use This Account"
 msgstr "_Dit account gebruiken"
 
-#: src/app/ga-profiles-page.c:550
+#: src/app/ga-profiles-page.c:568
 msgid "_Sign In"
 msgstr "_Aanmelden"
 
-#: src/app/ga-profiles-page.c:605
+#: src/app/ga-profiles-page.c:624
 msgid "Active Account"
 msgstr "Actief account"
 
-#: src/app/ga-profiles-page.c:617
+#: src/app/ga-profiles-page.c:636
 msgid "Sign in another GitHub account"
 msgstr "Een ander GitHub-account aanmelden"
 
-#: src/app/ga-profiles-page.c:619
+#: src/app/ga-profiles-page.c:638
 msgid "Add Profile"
 msgstr "Profiel toevoegen"
 
-#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
 #: src/app/ga-window.c:492
 msgid "Profiles"
 msgstr "Profielen"
 
-#: src/app/ga-profiles-page.c:642
+#: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "_Opnieuw proberen"
 
@@ -1176,12 +1197,12 @@ msgstr ""
 "%s staat hier al. Om een ander account toe te voegen, kiest u het in de "
 "browser wanneer GitHub vraagt wie u bent."
 
-#: src/core/ga-session.c:1170
+#: src/core/ga-session.c:1189
 #, c-format
 msgid "The reset did not finish. Still signed in: %s. %s"
 msgstr "De reset is niet voltooid. Nog aangemeld: %s. %s"
 
-#: src/core/ga-session.c:1407
+#: src/core/ga-session.c:1426
 #, c-format
 msgid ""
 "GitHub no longer takes the sign-in of %s. Sign in again to switch to it."

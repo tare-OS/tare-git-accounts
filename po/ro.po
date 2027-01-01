@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"POT-Creation-Date: 2027-01-01 23:19+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Romanian\n"
@@ -218,21 +218,28 @@ msgstr ""
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:45
 msgid ""
+"You can set the name and email of your commits without signing in to GitHub."
+msgstr ""
+"Puteți seta numele și e-mailul pentru commit-urile dumneavoastră fără să vă "
+"autentificați în GitHub."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid ""
 "When you are offline, Git Accounts no longer says that your sign-in expired, "
 "and you can still switch accounts."
 msgstr ""
 "Când nu aveți conexiune la rețea, Git Accounts nu mai spune că "
 "autentificarea a expirat și puteți în continuare să comutați între conturi."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "Fereastra se deschide suficient de înaltă pentru pagina Diagnosticare."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts este tradus în multe limbi."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -340,7 +347,7 @@ msgstr "Pornește fără fereastră, pentru pictograma din bara de sus"
 msgid "In order"
 msgstr "În regulă"
 
-#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:594
 msgid "Warning"
 msgstr "Avertisment"
 
@@ -515,8 +522,8 @@ msgstr "%s. Această autentificare nu este folosită acolo."
 msgid "The remote is not on github.com"
 msgstr "Depozitul la distanță nu este pe github.com"
 
-#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
-#: src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:594
 msgid "Check a Repository"
 msgstr "Verificarea unui depozit"
 
@@ -524,155 +531,160 @@ msgstr "Verificarea unui depozit"
 msgid "_Check"
 msgstr "_Verifică"
 
-#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+#: src/app/ga-diagnostics-page.c:420 src/app/ga-profiles-page.c:166
 msgid "No account is signed in"
 msgstr "Niciun cont nu este autentificat"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:422
+#: src/app/ga-diagnostics-page.c:424
 #, c-format
 msgid "Signed in to GitHub as %s"
 msgstr "Autentificat în GitHub ca %s"
 
-#: src/app/ga-diagnostics-page.c:426
+#: src/app/ga-diagnostics-page.c:428
 msgid "The sign-in is no longer valid"
 msgstr "Autentificarea nu mai este validă"
 
-#: src/app/ga-diagnostics-page.c:430
+#: src/app/ga-diagnostics-page.c:432
 msgid "GitHub could not be reached to check the sign-in."
 msgstr "GitHub nu a putut fi contactat pentru a verifica autentificarea."
 
-#: src/app/ga-diagnostics-page.c:434
+#: src/app/ga-diagnostics-page.c:436
 msgid "The sign-in is kept in the keyring"
 msgstr "Autentificarea este păstrată în inelul de chei"
 
-#: src/app/ga-diagnostics-page.c:440
+#: src/app/ga-diagnostics-page.c:442
 #, c-format
 msgid "It is kept in %s. Anyone who can read your files can use your account."
 msgstr ""
 "Este păstrată în %s. Oricine vă poate citi fișierele vă poate folosi contul."
 
-#: src/app/ga-diagnostics-page.c:442
+#: src/app/ga-diagnostics-page.c:444
 msgid "The sign-in is not in the keyring"
 msgstr "Autentificarea nu este în inelul de chei"
 
-#: src/app/ga-diagnostics-page.c:443
+#: src/app/ga-diagnostics-page.c:445
 msgid "Anyone who can read your files can use your account."
 msgstr "Oricine vă poate citi fișierele vă poate folosi contul."
 
-#: src/app/ga-diagnostics-page.c:449
+#: src/app/ga-diagnostics-page.c:451
 msgid "Git uses GitHub CLI for github.com"
 msgstr "Git folosește GitHub CLI pentru github.com"
 
-#: src/app/ga-diagnostics-page.c:450
+#: src/app/ga-diagnostics-page.c:452
 msgid "Pushing and pulling over HTTPS ask for no password."
 msgstr "Operațiile push și pull prin HTTPS nu cer parolă."
 
-#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
-#: src/app/ga-profiles-page.c:568
+#: src/app/ga-diagnostics-page.c:454 src/app/ga-diagnostics-page.c:457
+#: src/app/ga-profiles-page.c:587
 msgid "Git is not set up to use GitHub CLI"
 msgstr "Git nu este configurat să folosească GitHub CLI"
 
-#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+#: src/app/ga-diagnostics-page.c:455 src/app/ga-profiles-page.c:588
 msgid "Pushing over HTTPS will ask for a password."
 msgstr "Un push prin HTTPS va cere o parolă."
 
-#: src/app/ga-diagnostics-page.c:456
+#: src/app/ga-diagnostics-page.c:458
 msgid "Signing in sets it up."
 msgstr "Autentificarea face această configurare."
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#: src/app/ga-diagnostics-page.c:470 src/app/ga-profiles-page.c:204
 #, c-format
 msgid "Use %s’s Name and Email"
 msgstr "Folosește numele și e-mailul contului %s"
 
-#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+#: src/app/ga-diagnostics-page.c:474 src/app/ga-profiles-page.c:415
 msgid "Use This Account"
 msgstr "Folosește acest cont"
 
-#: src/app/ga-diagnostics-page.c:477
+#: src/app/ga-diagnostics-page.c:479
 msgid "Git and GitHub CLI are not on the same account"
 msgstr "Git și GitHub CLI nu sunt pe același cont"
 
-#: src/app/ga-diagnostics-page.c:487
+#: src/app/ga-diagnostics-page.c:489
 msgid "Commits have a name and an email"
 msgstr "Commit-urile au un nume și un e-mail"
 
-#: src/app/ga-diagnostics-page.c:490
+#: src/app/ga-diagnostics-page.c:492
 msgid "Git has no name and no email for commits"
 msgstr "Git nu are nici nume, nici e-mail pentru commit-uri"
 
-#: src/app/ga-diagnostics-page.c:491
+#: src/app/ga-diagnostics-page.c:493
 msgid "Git has no name for commits"
 msgstr "Git nu are un nume pentru commit-uri"
 
-#: src/app/ga-diagnostics-page.c:492
+#: src/app/ga-diagnostics-page.c:494
 msgid "Git has no email for commits"
 msgstr "Git nu are un e-mail pentru commit-uri"
 
-#: src/app/ga-diagnostics-page.c:493
+#: src/app/ga-diagnostics-page.c:495
 msgid "Git refuses to commit without them."
 msgstr "Git refuză să facă un commit fără acestea."
 
-#: src/app/ga-diagnostics-page.c:564
+#: src/app/ga-diagnostics-page.c:566
 msgid "Tools"
 msgstr "Instrumente"
 
-#: src/app/ga-diagnostics-page.c:565
+#: src/app/ga-diagnostics-page.c:567
 msgid "Check Again"
 msgstr "Verifică din nou"
 
-#: src/app/ga-diagnostics-page.c:574
+#: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "Cont și git"
 
-#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:562
 msgid "Sign In _Again"
 msgstr "Autentificare din _nou"
 
-#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+#: src/app/ga-diagnostics-page.c:579 src/app/ga-profiles-page.c:605
 msgid "Set _Up"
 msgstr "_Configurează"
 
-#: src/app/ga-diagnostics-page.c:578
+#: src/app/ga-diagnostics-page.c:580
 msgid "_Change…"
 msgstr "_Schimbă…"
 
-#: src/app/ga-diagnostics-page.c:583
+#: src/app/ga-diagnostics-page.c:585
 msgid "Repository"
 msgstr "Depozit"
 
-#: src/app/ga-identity-page.c:148
+#: src/app/ga-identity-page.c:149
 msgid "From GitHub, and keeps your own address private"
 msgstr "De la GitHub, iar adresa proprie rămâne privată"
 
-#: src/app/ga-identity-page.c:150
+#: src/app/ga-identity-page.c:151
 msgid "Your public email on GitHub"
 msgstr "E-mailul dumneavoastră public de pe GitHub"
 
-#: src/app/ga-identity-page.c:151
+#: src/app/ga-identity-page.c:152
 msgid "Your own email on GitHub, which anyone can then see in your commits"
 msgstr ""
 "E-mailul propriu de pe GitHub, pe care oricine îl poate vedea apoi în commit-"
 "urile dumneavoastră"
 
-#: src/app/ga-identity-page.c:160
+#: src/app/ga-identity-page.c:162
 msgid "Keep what git has now"
 msgstr "Păstrează ce are git acum"
 
-#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
 #: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
 #: src/app/ga-window.c:291
 msgid "_Cancel"
 msgstr "_Anulează"
 
-#: src/app/ga-identity-page.c:184
+#: src/app/ga-identity-page.c:187
 msgid "Keep what the profile has now"
 msgstr "Păstrează ce are profilul acum"
 
+#: src/app/ga-identity-page.c:193
+msgid "Git writes this name and email in every commit you make."
+msgstr ""
+"Git scrie acest nume și acest e-mail în fiecare commit pe care îl faceți."
+
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:191
+#: src/app/ga-identity-page.c:196
 #, c-format
 msgid ""
 "The name and email of %s. Git writes them in every commit you make once you "
@@ -682,7 +694,7 @@ msgstr ""
 "faceți după ce comutați la acest profil."
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:196
+#: src/app/ga-identity-page.c:201
 #, c-format
 msgid ""
 "Signed in as %s. Git writes this name and email in every commit you make."
@@ -690,178 +702,188 @@ msgstr ""
 "Autentificat ca %s. Git scrie acest nume și acest e-mail în fiecare commit "
 "pe care îl faceți."
 
-#: src/app/ga-identity-page.c:199
+#: src/app/ga-identity-page.c:204
 msgid "Your Git Identity"
 msgstr "Identitatea dumneavoastră git"
 
 #. The name: what there is is kept unless the person chooses the other.
-#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+#: src/app/ga-identity-page.c:211 src/app/ga-identity-page.c:221
 msgid "Name"
 msgstr "Nume"
 
-#: src/app/ga-identity-page.c:213
+#: src/app/ga-identity-page.c:218
 msgid "Another name"
 msgstr "Alt nume"
 
 #. The email: git's, then GitHub's private address, then the account's
 #. * own, then the public one, then any other.
-#: src/app/ga-identity-page.c:224
+#: src/app/ga-identity-page.c:230 src/app/ga-identity-page.c:255
 msgid "Email"
 msgstr "E-mail"
 
-#: src/app/ga-identity-page.c:245
+#: src/app/ga-identity-page.c:253
 msgid "Another address"
 msgstr "Altă adresă"
 
-#: src/app/ga-identity-page.c:255
+#: src/app/ga-identity-page.c:266
 msgid "_Apply"
 msgstr "A_plică"
 
 #. Translators: a name, an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:131
+#: src/app/ga-profiles-page.c:132
 #, c-format
 msgid "Commits use %s <%s>, which is not %s’s."
 msgstr "Commit-urile folosesc %s <%s>, care nu aparține contului %s."
 
 #. Translators: a name or an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:135
+#: src/app/ga-profiles-page.c:136
 #, c-format
 msgid "Commits use %s, which is not %s’s."
 msgstr "Commit-urile folosesc %s, care nu aparține contului %s."
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-profiles-page.c:138
+#: src/app/ga-profiles-page.c:139
 #, c-format
 msgid "Git has no name and email for commits, and so not %s’s."
 msgstr ""
 "Git nu are nume și e-mail pentru commit-uri, deci nici pe cele ale contului "
 "%s."
 
-#: src/app/ga-profiles-page.c:161
+#. Translators: a name, then an email address.
+#: src/app/ga-profiles-page.c:165
+#, c-format
+msgid "Commits use %s <%s>."
+msgstr "Commit-urile folosesc %s <%s>."
+
+#: src/app/ga-profiles-page.c:168
 msgid "Git and the GitHub CLI on this computer will use your account."
 msgstr ""
 "Git și GitHub CLI de pe acest calculator vor folosi contul dumneavoastră."
 
-#: src/app/ga-profiles-page.c:164
-msgid "Signed in to GitHub CLI, and not set up here yet."
-msgstr "Autentificat în GitHub CLI, dar încă neconfigurat aici."
-
-#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
-msgid "Not set up"
-msgstr "Neconfigurat"
-
-#: src/app/ga-profiles-page.c:174
-msgid "Sign-in expired"
-msgstr "Autentificare expirată"
-
-#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
-msgid "Active"
-msgstr "Activ"
-
-#: src/app/ga-profiles-page.c:266
+#: src/app/ga-profiles-page.c:170 src/app/ga-profiles-page.c:276
 msgid "_Change Name and Email…"
 msgstr "_Schimbă numele și e-mailul…"
 
-#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:170
+msgid "Only Set _Name and Email…"
+msgstr "Setează doar _numele și e-mailul…"
+
+#: src/app/ga-profiles-page.c:173
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "Autentificat în GitHub CLI, dar încă neconfigurat aici."
+
+#: src/app/ga-profiles-page.c:174 src/app/ga-profiles-page.c:407
+msgid "Not set up"
+msgstr "Neconfigurat"
+
+#: src/app/ga-profiles-page.c:183
+msgid "Sign-in expired"
+msgstr "Autentificare expirată"
+
+#: src/app/ga-profiles-page.c:185 src/app/ga-profiles-page.c:384
+msgid "Active"
+msgstr "Activ"
+
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
 msgid "_Sign Out"
 msgstr "_Deconectare"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Profile Menu"
 msgstr "Meniul profilului"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Account Menu"
 msgstr "Meniul contului"
 
-#: src/app/ga-profiles-page.c:286
+#: src/app/ga-profiles-page.c:296
 msgid "Switching"
 msgstr "Se comută"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Profile"
 msgstr "Profil"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Commits as"
 msgstr "Commit-uri ca"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Status"
 msgstr "Stare"
 
-#: src/app/ga-profiles-page.c:331
+#: src/app/ga-profiles-page.c:341
 msgid "There are no profiles yet."
 msgstr "Nu există încă niciun profil."
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No name"
 msgstr "Fără nume"
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No email"
 msgstr "Fără e-mail"
 
 #. A switch to it would end in a push that GitHub refuses.
-#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+#: src/app/ga-profiles-page.c:380 src/app/ga-profiles-page.c:412
 msgid "Sign In Again"
 msgstr "Autentificare din nou"
 
-#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+#: src/app/ga-profiles-page.c:381 src/app/ga-profiles-page.c:413
 msgid "GitHub no longer takes this sign-in"
 msgstr "GitHub nu mai acceptă această autentificare"
 
-#: src/app/ga-profiles-page.c:376
+#: src/app/ga-profiles-page.c:386
 msgid "Switch"
 msgstr "Comută"
 
-#: src/app/ga-profiles-page.c:463
+#: src/app/ga-profiles-page.c:473
 msgid "Git Is Not Installed"
 msgstr "Git nu este instalat"
 
-#: src/app/ga-profiles-page.c:464
+#: src/app/ga-profiles-page.c:474
 msgid "Install the package “git”, then try again."
 msgstr "Instalați pachetul „git”, apoi încercați din nou."
 
-#: src/app/ga-profiles-page.c:466
+#: src/app/ga-profiles-page.c:476
 msgid "GitHub CLI Is Not Installed"
 msgstr "GitHub CLI nu este instalat"
 
-#: src/app/ga-profiles-page.c:467
+#: src/app/ga-profiles-page.c:477
 msgid "Install the package “gh”, then try again."
 msgstr "Instalați pachetul „gh”, apoi încercați din nou."
 
 #. Whom the first three are for is set with the account.
-#: src/app/ga-profiles-page.c:546
+#: src/app/ga-profiles-page.c:559
 msgid "Sign _Out"
 msgstr "_Deconectare"
 
-#: src/app/ga-profiles-page.c:547
+#: src/app/ga-profiles-page.c:560
 msgid "_Use This Account"
 msgstr "_Folosește acest cont"
 
-#: src/app/ga-profiles-page.c:550
+#: src/app/ga-profiles-page.c:568
 msgid "_Sign In"
 msgstr "_Autentificare"
 
-#: src/app/ga-profiles-page.c:605
+#: src/app/ga-profiles-page.c:624
 msgid "Active Account"
 msgstr "Cont activ"
 
-#: src/app/ga-profiles-page.c:617
+#: src/app/ga-profiles-page.c:636
 msgid "Sign in another GitHub account"
 msgstr "Autentificați alt cont GitHub"
 
-#: src/app/ga-profiles-page.c:619
+#: src/app/ga-profiles-page.c:638
 msgid "Add Profile"
 msgstr "Adaugă un profil"
 
-#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
 #: src/app/ga-window.c:492
 msgid "Profiles"
 msgstr "Profiluri"
 
-#: src/app/ga-profiles-page.c:642
+#: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "Î_ncearcă din nou"
 
@@ -1173,12 +1195,12 @@ msgstr ""
 "%s este deja aici. Pentru a adăuga alt cont, alegeți-l în navigator când "
 "GitHub întreabă cine sunteți."
 
-#: src/core/ga-session.c:1170
+#: src/core/ga-session.c:1189
 #, c-format
 msgid "The reset did not finish. Still signed in: %s. %s"
 msgstr "Resetarea nu s-a încheiat. Încă autentificate: %s. %s"
 
-#: src/core/ga-session.c:1407
+#: src/core/ga-session.c:1426
 #, c-format
 msgid ""
 "GitHub no longer takes the sign-in of %s. Sign in again to switch to it."

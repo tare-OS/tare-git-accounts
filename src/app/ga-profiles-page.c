@@ -562,6 +562,9 @@ build_account (GaProfilesPage *self)
 	self->again_button = action_button (_("Sign In _Again"), "win.sign-in-again", "", "suggested-action");
 	/* For who does not use GitHub: its label is set with the account. */
 	self->git_only_button = action_button ("", "win.change-identity", "", NULL);
+	/* In some languages it is longer than a narrow window: it takes two lines. */
+	gtk_label_set_wrap (GTK_LABEL (gtk_button_get_child (GTK_BUTTON (self->git_only_button))), TRUE);
+	gtk_label_set_justify (GTK_LABEL (gtk_button_get_child (GTK_BUTTON (self->git_only_button))), GTK_JUSTIFY_CENTER);
 	self->sign_in_button = action_button (_("_Sign In"), "win.sign-in", NULL, "suggested-action");
 	adw_wrap_box_append (ADW_WRAP_BOX (self->buttons), self->sign_out_button);
 	adw_wrap_box_append (ADW_WRAP_BOX (self->buttons), self->use_button);

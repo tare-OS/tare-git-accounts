@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:03+0000\n"
+"POT-Creation-Date: 2027-01-01 23:19+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Japanese\n"
@@ -217,21 +217,28 @@ msgstr ""
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:45
 msgid ""
+"You can set the name and email of your commits without signing in to GitHub."
+msgstr ""
+"GitHub にサインインしなくても、コミットに使う名前とメールアドレスを設定できる"
+"ようになりました。"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid ""
 "When you are offline, Git Accounts no longer says that your sign-in expired, "
 "and you can still switch accounts."
 msgstr ""
 "オフラインのときに、サインインが期限切れになったと表示されなくなりました。ア"
 "カウントの切り替えもできます。"
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "ウィンドウが、診断ページの収まる高さで開くようになりました。"
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts が多くの言語に翻訳されました。"
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:53
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -340,7 +347,7 @@ msgstr "トップバーのアイコン用に、ウィンドウを開かずに起
 msgid "In order"
 msgstr "問題なし"
 
-#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:575
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:594
 msgid "Warning"
 msgstr "警告"
 
@@ -516,8 +523,8 @@ msgstr "%s。そこではこのサインインは使われません。"
 msgid "The remote is not on github.com"
 msgstr "リモートは github.com 上にありません"
 
-#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:590
-#: src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:594
 msgid "Check a Repository"
 msgstr "リポジトリの確認"
 
@@ -525,156 +532,160 @@ msgstr "リポジトリの確認"
 msgid "_Check"
 msgstr "確認(_C)"
 
-#: src/app/ga-diagnostics-page.c:418 src/app/ga-profiles-page.c:159
+#: src/app/ga-diagnostics-page.c:420 src/app/ga-profiles-page.c:166
 msgid "No account is signed in"
 msgstr "サインインしているアカウントはありません"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:422
+#: src/app/ga-diagnostics-page.c:424
 #, c-format
 msgid "Signed in to GitHub as %s"
 msgstr "GitHub に %s としてサインインしています"
 
-#: src/app/ga-diagnostics-page.c:426
+#: src/app/ga-diagnostics-page.c:428
 msgid "The sign-in is no longer valid"
 msgstr "サインインが無効になっています"
 
-#: src/app/ga-diagnostics-page.c:430
+#: src/app/ga-diagnostics-page.c:432
 msgid "GitHub could not be reached to check the sign-in."
 msgstr "GitHub に接続できず、サインインを確認できませんでした。"
 
-#: src/app/ga-diagnostics-page.c:434
+#: src/app/ga-diagnostics-page.c:436
 msgid "The sign-in is kept in the keyring"
 msgstr "サインイン情報はキーリングに保管されています"
 
-#: src/app/ga-diagnostics-page.c:440
+#: src/app/ga-diagnostics-page.c:442
 #, c-format
 msgid "It is kept in %s. Anyone who can read your files can use your account."
 msgstr ""
 "%s に保管されています。あなたのファイルを読み取れる人は誰でも、あなたのアカウ"
 "ントを使えます。"
 
-#: src/app/ga-diagnostics-page.c:442
+#: src/app/ga-diagnostics-page.c:444
 msgid "The sign-in is not in the keyring"
 msgstr "サインイン情報がキーリングにありません"
 
-#: src/app/ga-diagnostics-page.c:443
+#: src/app/ga-diagnostics-page.c:445
 msgid "Anyone who can read your files can use your account."
 msgstr "あなたのファイルを読み取れる人は誰でも、あなたのアカウントを使えます。"
 
-#: src/app/ga-diagnostics-page.c:449
+#: src/app/ga-diagnostics-page.c:451
 msgid "Git uses GitHub CLI for github.com"
 msgstr "Git は github.com に GitHub CLI を使います"
 
-#: src/app/ga-diagnostics-page.c:450
+#: src/app/ga-diagnostics-page.c:452
 msgid "Pushing and pulling over HTTPS ask for no password."
 msgstr "HTTPS でのプッシュやプルでパスワードを求められません。"
 
-#: src/app/ga-diagnostics-page.c:452 src/app/ga-diagnostics-page.c:455
-#: src/app/ga-profiles-page.c:568
+#: src/app/ga-diagnostics-page.c:454 src/app/ga-diagnostics-page.c:457
+#: src/app/ga-profiles-page.c:587
 msgid "Git is not set up to use GitHub CLI"
 msgstr "Git が GitHub CLI を使うようにセットアップされていません"
 
-#: src/app/ga-diagnostics-page.c:453 src/app/ga-profiles-page.c:569
+#: src/app/ga-diagnostics-page.c:455 src/app/ga-profiles-page.c:588
 msgid "Pushing over HTTPS will ask for a password."
 msgstr "HTTPS でプッシュするとパスワードを求められます。"
 
-#: src/app/ga-diagnostics-page.c:456
+#: src/app/ga-diagnostics-page.c:458
 msgid "Signing in sets it up."
 msgstr "サインインするとセットアップされます。"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-diagnostics-page.c:468 src/app/ga-profiles-page.c:195
+#: src/app/ga-diagnostics-page.c:470 src/app/ga-profiles-page.c:204
 #, c-format
 msgid "Use %s’s Name and Email"
 msgstr "%s の名前とメールアドレスを使う"
 
-#: src/app/ga-diagnostics-page.c:472 src/app/ga-profiles-page.c:405
+#: src/app/ga-diagnostics-page.c:474 src/app/ga-profiles-page.c:415
 msgid "Use This Account"
 msgstr "このアカウントを使う"
 
-#: src/app/ga-diagnostics-page.c:477
+#: src/app/ga-diagnostics-page.c:479
 msgid "Git and GitHub CLI are not on the same account"
 msgstr "Git と GitHub CLI のアカウントが一致していません"
 
-#: src/app/ga-diagnostics-page.c:487
+#: src/app/ga-diagnostics-page.c:489
 msgid "Commits have a name and an email"
 msgstr "コミット用の名前とメールアドレスがあります"
 
-#: src/app/ga-diagnostics-page.c:490
+#: src/app/ga-diagnostics-page.c:492
 msgid "Git has no name and no email for commits"
 msgstr "Git にコミット用の名前とメールアドレスがありません"
 
-#: src/app/ga-diagnostics-page.c:491
+#: src/app/ga-diagnostics-page.c:493
 msgid "Git has no name for commits"
 msgstr "Git にコミット用の名前がありません"
 
-#: src/app/ga-diagnostics-page.c:492
+#: src/app/ga-diagnostics-page.c:494
 msgid "Git has no email for commits"
 msgstr "Git にコミット用のメールアドレスがありません"
 
-#: src/app/ga-diagnostics-page.c:493
+#: src/app/ga-diagnostics-page.c:495
 msgid "Git refuses to commit without them."
 msgstr "これらがないと Git はコミットを拒否します。"
 
-#: src/app/ga-diagnostics-page.c:564
+#: src/app/ga-diagnostics-page.c:566
 msgid "Tools"
 msgstr "ツール"
 
-#: src/app/ga-diagnostics-page.c:565
+#: src/app/ga-diagnostics-page.c:567
 msgid "Check Again"
 msgstr "再確認"
 
-#: src/app/ga-diagnostics-page.c:574
+#: src/app/ga-diagnostics-page.c:576
 msgid "Account and Git"
 msgstr "アカウントと Git"
 
-#: src/app/ga-diagnostics-page.c:575 src/app/ga-profiles-page.c:549
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:562
 msgid "Sign In _Again"
 msgstr "再度サインイン(_A)"
 
-#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:586
+#: src/app/ga-diagnostics-page.c:579 src/app/ga-profiles-page.c:605
 msgid "Set _Up"
 msgstr "セットアップ(_U)"
 
-#: src/app/ga-diagnostics-page.c:578
+#: src/app/ga-diagnostics-page.c:580
 msgid "_Change…"
 msgstr "変更(_C)…"
 
-#: src/app/ga-diagnostics-page.c:583
+#: src/app/ga-diagnostics-page.c:585
 msgid "Repository"
 msgstr "リポジトリ"
 
-#: src/app/ga-identity-page.c:148
+#: src/app/ga-identity-page.c:149
 msgid "From GitHub, and keeps your own address private"
 msgstr "GitHub が提供するアドレスで、自分のアドレスは非公開のままになります"
 
-#: src/app/ga-identity-page.c:150
+#: src/app/ga-identity-page.c:151
 msgid "Your public email on GitHub"
 msgstr "GitHub で公開しているメールアドレス"
 
-#: src/app/ga-identity-page.c:151
+#: src/app/ga-identity-page.c:152
 msgid "Your own email on GitHub, which anyone can then see in your commits"
 msgstr ""
 "GitHub に登録した自分のメールアドレス。コミットを見る人は誰でも見られるように"
 "なります"
 
-#: src/app/ga-identity-page.c:160
+#: src/app/ga-identity-page.c:162
 msgid "Keep what git has now"
 msgstr "git の現在の設定をそのまま使う"
 
-#: src/app/ga-identity-page.c:167 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
 #: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
 #: src/app/ga-window.c:291
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
 
-#: src/app/ga-identity-page.c:184
+#: src/app/ga-identity-page.c:187
 msgid "Keep what the profile has now"
 msgstr "プロファイルの現在の設定をそのまま使う"
 
+#: src/app/ga-identity-page.c:193
+msgid "Git writes this name and email in every commit you make."
+msgstr "すべてのコミットに、Git がこの名前とメールアドレスを書き込みます。"
+
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:191
+#: src/app/ga-identity-page.c:196
 #, c-format
 msgid ""
 "The name and email of %s. Git writes them in every commit you make once you "
@@ -684,7 +695,7 @@ msgstr ""
 "ミットに Git がこれらを書き込みます。"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-identity-page.c:196
+#: src/app/ga-identity-page.c:201
 #, c-format
 msgid ""
 "Signed in as %s. Git writes this name and email in every commit you make."
@@ -692,179 +703,189 @@ msgstr ""
 "%s としてサインインしています。すべてのコミットに、Git がこの名前とメールアド"
 "レスを書き込みます。"
 
-#: src/app/ga-identity-page.c:199
+#: src/app/ga-identity-page.c:204
 msgid "Your Git Identity"
 msgstr "Git でのユーザー情報"
 
 #. The name: what there is is kept unless the person chooses the other.
-#: src/app/ga-identity-page.c:206 src/app/ga-identity-page.c:216
+#: src/app/ga-identity-page.c:211 src/app/ga-identity-page.c:221
 msgid "Name"
 msgstr "名前"
 
-#: src/app/ga-identity-page.c:213
+#: src/app/ga-identity-page.c:218
 msgid "Another name"
 msgstr "別の名前"
 
 #. The email: git's, then GitHub's private address, then the account's
 #. * own, then the public one, then any other.
-#: src/app/ga-identity-page.c:224
+#: src/app/ga-identity-page.c:230 src/app/ga-identity-page.c:255
 msgid "Email"
 msgstr "メールアドレス"
 
-#: src/app/ga-identity-page.c:245
+#: src/app/ga-identity-page.c:253
 msgid "Another address"
 msgstr "別のアドレス"
 
-#: src/app/ga-identity-page.c:255
+#: src/app/ga-identity-page.c:266
 msgid "_Apply"
 msgstr "適用(_A)"
 
 #. Translators: a name, an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:131
+#: src/app/ga-profiles-page.c:132
 #, c-format
 msgid "Commits use %s <%s>, which is not %s’s."
 msgstr "コミットには %s <%s> が使われますが、これは %s のものではありません。"
 
 #. Translators: a name or an email address, then the login of a GitHub account.
-#: src/app/ga-profiles-page.c:135
+#: src/app/ga-profiles-page.c:136
 #, c-format
 msgid "Commits use %s, which is not %s’s."
 msgstr "コミットには %s が使われますが、これは %s のものではありません。"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-profiles-page.c:138
+#: src/app/ga-profiles-page.c:139
 #, c-format
 msgid "Git has no name and email for commits, and so not %s’s."
 msgstr ""
 "Git にコミット用の名前とメールアドレスがないため、%s のものは使われません。"
 
-#: src/app/ga-profiles-page.c:161
+#. Translators: a name, then an email address.
+#: src/app/ga-profiles-page.c:165
+#, c-format
+msgid "Commits use %s <%s>."
+msgstr "コミットには %s <%s> が使われます。"
+
+#: src/app/ga-profiles-page.c:168
 msgid "Git and the GitHub CLI on this computer will use your account."
 msgstr ""
 "このコンピューターの Git と GitHub CLI があなたのアカウントを使うようになりま"
 "す。"
 
-#: src/app/ga-profiles-page.c:164
+#: src/app/ga-profiles-page.c:170 src/app/ga-profiles-page.c:276
+msgid "_Change Name and Email…"
+msgstr "名前とメールアドレスを変更(_C)…"
+
+#: src/app/ga-profiles-page.c:170
+msgid "Only Set _Name and Email…"
+msgstr "名前とメールアドレスのみを設定(_N)…"
+
+#: src/app/ga-profiles-page.c:173
 msgid "Signed in to GitHub CLI, and not set up here yet."
 msgstr ""
 "GitHub CLI にサインインしていますが、ここではまだセットアップされていません。"
 
-#: src/app/ga-profiles-page.c:165 src/app/ga-profiles-page.c:397
+#: src/app/ga-profiles-page.c:174 src/app/ga-profiles-page.c:407
 msgid "Not set up"
 msgstr "未設定"
 
-#: src/app/ga-profiles-page.c:174
+#: src/app/ga-profiles-page.c:183
 msgid "Sign-in expired"
 msgstr "サインインの期限切れ"
 
-#: src/app/ga-profiles-page.c:176 src/app/ga-profiles-page.c:374
+#: src/app/ga-profiles-page.c:185 src/app/ga-profiles-page.c:384
 msgid "Active"
 msgstr "使用中"
 
-#: src/app/ga-profiles-page.c:266
-msgid "_Change Name and Email…"
-msgstr "名前とメールアドレスを変更(_C)…"
-
-#: src/app/ga-profiles-page.c:267 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
 msgid "_Sign Out"
 msgstr "サインアウト(_S)"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Profile Menu"
 msgstr "プロファイルメニュー"
 
-#: src/app/ga-profiles-page.c:271
+#: src/app/ga-profiles-page.c:281
 msgid "Account Menu"
 msgstr "アカウントメニュー"
 
-#: src/app/ga-profiles-page.c:286
+#: src/app/ga-profiles-page.c:296
 msgid "Switching"
 msgstr "切り替え中"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Profile"
 msgstr "プロファイル"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Commits as"
 msgstr "コミットの名義"
 
-#: src/app/ga-profiles-page.c:319
+#: src/app/ga-profiles-page.c:329
 msgid "Status"
 msgstr "状態"
 
-#: src/app/ga-profiles-page.c:331
+#: src/app/ga-profiles-page.c:341
 msgid "There are no profiles yet."
 msgstr "プロファイルはまだありません。"
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No name"
 msgstr "名前なし"
 
-#: src/app/ga-profiles-page.c:363
+#: src/app/ga-profiles-page.c:373
 msgid "No email"
 msgstr "メールアドレスなし"
 
 #. A switch to it would end in a push that GitHub refuses.
-#: src/app/ga-profiles-page.c:370 src/app/ga-profiles-page.c:402
+#: src/app/ga-profiles-page.c:380 src/app/ga-profiles-page.c:412
 msgid "Sign In Again"
 msgstr "再度サインイン"
 
-#: src/app/ga-profiles-page.c:371 src/app/ga-profiles-page.c:403
+#: src/app/ga-profiles-page.c:381 src/app/ga-profiles-page.c:413
 msgid "GitHub no longer takes this sign-in"
 msgstr "このサインインは GitHub で受け付けられなくなりました"
 
-#: src/app/ga-profiles-page.c:376
+#: src/app/ga-profiles-page.c:386
 msgid "Switch"
 msgstr "切り替え"
 
-#: src/app/ga-profiles-page.c:463
+#: src/app/ga-profiles-page.c:473
 msgid "Git Is Not Installed"
 msgstr "Git がインストールされていません"
 
-#: src/app/ga-profiles-page.c:464
+#: src/app/ga-profiles-page.c:474
 msgid "Install the package “git”, then try again."
 msgstr "パッケージ “git” をインストールしてから、もう一度試してください。"
 
-#: src/app/ga-profiles-page.c:466
+#: src/app/ga-profiles-page.c:476
 msgid "GitHub CLI Is Not Installed"
 msgstr "GitHub CLI がインストールされていません"
 
-#: src/app/ga-profiles-page.c:467
+#: src/app/ga-profiles-page.c:477
 msgid "Install the package “gh”, then try again."
 msgstr "パッケージ “gh” をインストールしてから、もう一度試してください。"
 
 #. Whom the first three are for is set with the account.
-#: src/app/ga-profiles-page.c:546
+#: src/app/ga-profiles-page.c:559
 msgid "Sign _Out"
 msgstr "サインアウト(_O)"
 
-#: src/app/ga-profiles-page.c:547
+#: src/app/ga-profiles-page.c:560
 msgid "_Use This Account"
 msgstr "このアカウントを使う(_U)"
 
-#: src/app/ga-profiles-page.c:550
+#: src/app/ga-profiles-page.c:568
 msgid "_Sign In"
 msgstr "サインイン(_S)"
 
-#: src/app/ga-profiles-page.c:605
+#: src/app/ga-profiles-page.c:624
 msgid "Active Account"
 msgstr "使用中のアカウント"
 
-#: src/app/ga-profiles-page.c:617
+#: src/app/ga-profiles-page.c:636
 msgid "Sign in another GitHub account"
 msgstr "別の GitHub アカウントでサインインします"
 
-#: src/app/ga-profiles-page.c:619
+#: src/app/ga-profiles-page.c:638
 msgid "Add Profile"
 msgstr "プロファイルを追加"
 
-#: src/app/ga-profiles-page.c:620 src/app/ga-window.c:489
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
 #: src/app/ga-window.c:492
 msgid "Profiles"
 msgstr "プロファイル"
 
-#: src/app/ga-profiles-page.c:642
+#: src/app/ga-profiles-page.c:661
 msgid "_Try Again"
 msgstr "もう一度試す(_T)"
 
@@ -1179,12 +1200,12 @@ msgstr ""
 "%s はすでに追加されています。別のアカウントを追加するには、GitHub が誰である"
 "かを尋ねたときに、ブラウザーでそのアカウントを選択してください。"
 
-#: src/core/ga-session.c:1170
+#: src/core/ga-session.c:1189
 #, c-format
 msgid "The reset did not finish. Still signed in: %s. %s"
 msgstr "リセットは完了しませんでした。まだサインインしているアカウント: %s。%s"
 
-#: src/core/ga-session.c:1407
+#: src/core/ga-session.c:1426
 #, c-format
 msgid ""
 "GitHub no longer takes the sign-in of %s. Sign in again to switch to it."
