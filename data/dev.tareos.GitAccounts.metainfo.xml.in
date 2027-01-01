@@ -32,6 +32,17 @@
     <binary>tare-git-accounts</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2027-01-01">
+      <description>
+        <p>More control over how Git Accounts runs, and a way to start over:</p>
+        <ul>
+          <li>Starting at login has its own switch in Settings.</li>
+          <li>If no account is set up, a notification at login asks once whether to set up git and GitHub.</li>
+          <li>A full reset signs out every GitHub account, removes the profiles and takes your name and email out of git.</li>
+          <li>The window opens tall enough for the Diagnostics page.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-31">
       <description>
         <p>The first release: GitHub accounts signed in from the window, with git set up to use the one you choose, and a switch between them.</p>

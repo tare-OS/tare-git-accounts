@@ -1,3 +1,14 @@
+tare-git-accounts (1.1.0-1) unstable; urgency=medium
+
+  * The start at login has a switch of its own in Settings.
+  * A new user is asked once, with a notification at login, whether to set up
+    git and GitHub.
+  * A full reset in Settings signs out every GitHub account, removes the
+    profiles and takes the name and email out of git.
+  * The window opens tall enough for the Diagnostics page.
+
+ -- Miguel Mariz <mordilloSan@users.noreply.github.com>  Fri, 01 Jan 2027 12:00:00 +0000
+
 tare-git-accounts (1.0.0-1) unstable; urgency=medium
 
   * The first version: sign in to GitHub from a window, git set up to use the
