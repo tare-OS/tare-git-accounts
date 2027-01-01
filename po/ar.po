@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:19+0000\n"
+"POT-Creation-Date: 2027-01-01 23:21+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Arabic\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:494 src/app/ga-application.c:509
-#: src/app/ga-window.c:488 src/app/ga-window.c:545
+#: src/app/ga-application.c:513 src/app/ga-application.c:528
+#: src/app/ga-window.c:523 src/app/ga-window.c:580
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -223,14 +223,22 @@ msgstr ""
 "انتهت، ويظل بإمكانك التبديل بين الحسابات."
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"اختصارات جديدة للوحة المفاتيح: Ctrl+W يغلق النافذة، وCtrl+, يفتح الإعدادات، "
+"وF5 يفحص الحسابات من جديد، وCtrl+Shift+P يبدّل إلى ملف التعريف التالي."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "تُفتح النافذة بارتفاع يكفي لصفحة التشخيص."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
 msgid "Git Accounts is translated into many languages."
 msgstr "تُرجم Git Accounts إلى لغات كثيرة."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -290,42 +298,42 @@ msgstr ""
 "Conservancy، تحتفظ بهما لصالح مشروع Git. ليس Git Accounts جزءًا من مشروع Git "
 "ولا يحظى بتأييده."
 
-#: src/app/ga-application.c:538
+#: src/app/ga-application.c:557
 msgid "Set up git and GitHub?"
 msgstr "أتريد إعداد git وGitHub؟"
 
-#: src/app/ga-application.c:539
+#: src/app/ga-application.c:558
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "سجّل الدخول مرة واحدة، فيصبح git جاهزًا لعمل push ويضع اسمك على إيداعاتك."
 
-#: src/app/ga-application.c:540
+#: src/app/ga-application.c:559
 msgid "Set Up"
 msgstr "ابدأ الإعداد"
 
-#: src/app/ga-application.c:560
+#: src/app/ga-application.c:579
 msgid "Git needs attention"
 msgstr "يحتاج git إلى انتباهك"
 
-#: src/app/ga-application.c:580
+#: src/app/ga-application.c:599
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr "لا يستخدم GitHub CLI مع github.com، لذا قد يطلب push كلمة سر."
 
-#: src/app/ga-application.c:598
+#: src/app/ga-application.c:617
 msgid "It has no email for your commits."
 msgstr "ليس فيه بريد إلكتروني لإيداعاتك."
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:618
 msgid "It has no name for your commits."
 msgstr "ليس فيه اسم لإيداعاتك."
 
-#: src/app/ga-application.c:600
+#: src/app/ga-application.c:619
 msgid "It has no name and no email for your commits."
 msgstr "ليس فيه اسم ولا بريد إلكتروني لإيداعاتك."
 
-#: src/app/ga-application.c:688
+#: src/app/ga-application.c:707
 msgid "Start without a window, for the icon in the top bar"
 msgstr "ابدأ من دون نافذة، لأجل الأيقونة في الشريط العلوي"
 
@@ -649,8 +657,8 @@ msgid "Keep what git has now"
 msgstr "أبقِ ما في git الآن"
 
 #: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
-#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
-#: src/app/ga-window.c:291
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
 msgid "_Cancel"
 msgstr "أ_لغِ"
 
@@ -759,7 +767,7 @@ msgstr "انتهت صلاحية تسجيل الدخول"
 msgid "Active"
 msgstr "نشِط"
 
-#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
 msgid "_Sign Out"
 msgstr "_سجّل الخروج"
 
@@ -853,8 +861,8 @@ msgstr "سجّل الدخول بحساب GitHub آخر"
 msgid "Add Profile"
 msgstr "أضف ملف تعريف"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
-#: src/app/ga-window.c:492
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
+#: src/app/ga-window.c:527
 msgid "Profiles"
 msgstr "ملفات التعريف"
 
@@ -952,19 +960,19 @@ msgstr "انسخ الرمز وا_فتح GitHub"
 msgid "Copy Code"
 msgstr "انسخ الرمز"
 
-#: src/app/ga-window.c:45
+#: src/app/ga-window.c:46
 msgid "GitHub could not be reached. Check the network and try again."
 msgstr "تعذّر الوصول إلى GitHub. تحقق من الشبكة وأعِد المحاولة."
 
-#: src/app/ga-window.c:47
+#: src/app/ga-window.c:48
 msgid "The sign-in ran out of time. Try again."
 msgstr "انتهت مهلة تسجيل الدخول. أعِد المحاولة."
 
-#: src/app/ga-window.c:112
+#: src/app/ga-window.c:113
 msgid "Start at Login?"
 msgstr "أتريد البدء عند بدء جلسة الحاسوب؟"
 
-#: src/app/ga-window.c:113
+#: src/app/ga-window.c:114
 msgid ""
 "Git Accounts can start in the background when you log in, with its icon in "
 "the top bar to switch accounts."
@@ -972,40 +980,40 @@ msgstr ""
 "يمكن أن يبدأ Git Accounts في الخلفية عند بدء جلستك على الحاسوب، بأيقونته في "
 "الشريط العلوي للتبديل بين الحسابات."
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Not Now"
 msgstr "_ليس الآن"
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Start at Login"
 msgstr "ا_بدأ عند بدء الجلسة"
 
-#: src/app/ga-window.c:150
+#: src/app/ga-window.c:151
 msgid "_Dismiss"
 msgstr "_تجاهل"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-window.c:233
+#: src/app/ga-window.c:234
 #, c-format
 msgid ""
 "%s is signed out of GitHub CLI on this computer and its token is revoked."
 msgstr "سيُسجَّل خروج %s من GitHub CLI على هذا الحاسوب ويُبطَل رمز وصوله."
 
-#: src/app/ga-window.c:238
+#: src/app/ga-window.c:239
 msgid ""
 "Signing out makes another account the active one, with its name and email."
 msgstr "يجعل تسجيل الخروج حسابًا آخر هو النشِط، باسمه وبريده الإلكتروني."
 
-#: src/app/ga-window.c:241
+#: src/app/ga-window.c:242
 msgid "Your name and email stay in git."
 msgstr "يبقى اسمك وبريدك الإلكتروني في git."
 
-#: src/app/ga-window.c:244
+#: src/app/ga-window.c:245
 msgid "Sign Out of GitHub?"
 msgstr "أتريد تسجيل الخروج من GitHub؟"
 
 #. Translators: %s is the logins of one or more GitHub accounts.
-#: src/app/ga-window.c:284
+#: src/app/ga-window.c:285
 #, c-format
 msgid ""
 "Every GitHub account is signed out of GitHub CLI on this computer, also in "
@@ -1014,7 +1022,7 @@ msgstr ""
 "سيُسجَّل خروج كل حسابات GitHub من GitHub CLI على هذا الحاسوب، وفي الطرفية أيضًا، "
 "ويُبطَل رمز وصول كل منها: %s."
 
-#: src/app/ga-window.c:288
+#: src/app/ga-window.c:289
 msgid ""
 "All profiles are removed, and the name and email are taken out of git’s "
 "global settings, also ones you set yourself. This cannot be undone."
@@ -1022,35 +1030,35 @@ msgstr ""
 "ستُزال كل ملفات التعريف، ويُحذف الاسم والبريد الإلكتروني من إعدادات git "
 "العامة، حتى ما ضبطته بنفسك. لا يمكن التراجع عن هذا."
 
-#: src/app/ga-window.c:290
+#: src/app/ga-window.c:291
 msgid "Reset Git Accounts?"
 msgstr "أتريد تصفير Git Accounts؟"
 
-#: src/app/ga-window.c:291
+#: src/app/ga-window.c:292
 msgid "_Reset"
 msgstr "_صفّر"
 
-#: src/app/ga-window.c:439
+#: src/app/ga-window.c:474
 msgid "_About Git Accounts"
 msgstr "_عن Git Accounts"
 
-#: src/app/ga-window.c:440
+#: src/app/ga-window.c:475
 msgid "_Quit"
 msgstr "أ_نهِ"
 
-#: src/app/ga-window.c:444
+#: src/app/ga-window.c:479
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
-#: src/app/ga-window.c:450
+#: src/app/ga-window.c:485
 msgid "Pages"
 msgstr "الصفحات"
 
-#: src/app/ga-window.c:494
+#: src/app/ga-window.c:529
 msgid "Diagnostics"
 msgstr "التشخيص"
 
-#: src/app/ga-window.c:496
+#: src/app/ga-window.c:531
 msgid "Settings"
 msgstr "الإعدادات"
 

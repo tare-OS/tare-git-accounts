@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:19+0000\n"
+"POT-Creation-Date: 2027-01-01 23:21+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Portuguese\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:494 src/app/ga-application.c:509
-#: src/app/ga-window.c:488 src/app/ga-window.c:545
+#: src/app/ga-application.c:513 src/app/ga-application.c:528
+#: src/app/ga-window.c:523 src/app/ga-window.c:580
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -229,14 +229,22 @@ msgstr ""
 "continua a poder mudar de conta."
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"Novos atalhos de teclado: Ctrl+W fecha a janela, Ctrl+, abre as definições, "
+"F5 volta a verificar as contas e Ctrl+Shift+P muda para o perfil seguinte."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "A janela abre com altura suficiente para a página Diagnóstico."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
 msgid "Git Accounts is translated into many languages."
 msgstr "O Git Accounts está traduzido em muitas línguas."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -298,45 +306,45 @@ msgstr ""
 "Software Freedom Conservancy, detidas em nome do projeto Git. O Git Accounts "
 "não faz parte do projeto Git nem é apoiado por ele."
 
-#: src/app/ga-application.c:538
+#: src/app/ga-application.c:557
 msgid "Set up git and GitHub?"
 msgstr "Configurar o git e o GitHub?"
 
-#: src/app/ga-application.c:539
+#: src/app/ga-application.c:558
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Inicie sessão uma vez, e o git fica pronto para fazer push e põe o seu nome "
 "nos seus commits."
 
-#: src/app/ga-application.c:540
+#: src/app/ga-application.c:559
 msgid "Set Up"
 msgstr "Configurar"
 
-#: src/app/ga-application.c:560
+#: src/app/ga-application.c:579
 msgid "Git needs attention"
 msgstr "O git precisa de atenção"
 
-#: src/app/ga-application.c:580
+#: src/app/ga-application.c:599
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Não usa a GitHub CLI para o github.com, pelo que um push pode pedir uma "
 "palavra-passe."
 
-#: src/app/ga-application.c:598
+#: src/app/ga-application.c:617
 msgid "It has no email for your commits."
 msgstr "Não tem um email para os seus commits."
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:618
 msgid "It has no name for your commits."
 msgstr "Não tem um nome para os seus commits."
 
-#: src/app/ga-application.c:600
+#: src/app/ga-application.c:619
 msgid "It has no name and no email for your commits."
 msgstr "Não tem nome nem email para os seus commits."
 
-#: src/app/ga-application.c:688
+#: src/app/ga-application.c:707
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Abrir sem janela, para o ícone na barra superior"
 
@@ -667,8 +675,8 @@ msgid "Keep what git has now"
 msgstr "Manter o que o git tem agora"
 
 #: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
-#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
-#: src/app/ga-window.c:291
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
 msgid "_Cancel"
 msgstr "_Cancelar"
 
@@ -779,7 +787,7 @@ msgstr "Sessão expirada"
 msgid "Active"
 msgstr "Ativo"
 
-#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
 msgid "_Sign Out"
 msgstr "_Terminar sessão"
 
@@ -873,8 +881,8 @@ msgstr "Iniciar sessão com outra conta do GitHub"
 msgid "Add Profile"
 msgstr "Adicionar perfil"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
-#: src/app/ga-window.c:492
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
+#: src/app/ga-window.c:527
 msgid "Profiles"
 msgstr "Perfis"
 
@@ -975,20 +983,20 @@ msgstr "Copiar código e _abrir o GitHub"
 msgid "Copy Code"
 msgstr "Copiar código"
 
-#: src/app/ga-window.c:45
+#: src/app/ga-window.c:46
 msgid "GitHub could not be reached. Check the network and try again."
 msgstr ""
 "Não foi possível contactar o GitHub. Verifique a rede e tente novamente."
 
-#: src/app/ga-window.c:47
+#: src/app/ga-window.c:48
 msgid "The sign-in ran out of time. Try again."
 msgstr "O início de sessão excedeu o tempo limite. Tente novamente."
 
-#: src/app/ga-window.c:112
+#: src/app/ga-window.c:113
 msgid "Start at Login?"
 msgstr "Abrir no arranque da sessão?"
 
-#: src/app/ga-window.c:113
+#: src/app/ga-window.c:114
 msgid ""
 "Git Accounts can start in the background when you log in, with its icon in "
 "the top bar to switch accounts."
@@ -996,20 +1004,20 @@ msgstr ""
 "O Git Accounts pode abrir em segundo plano no arranque da sessão, com o "
 "ícone na barra superior para mudar de conta."
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Not Now"
 msgstr "Agora _não"
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Start at Login"
 msgstr "_Abrir no arranque"
 
-#: src/app/ga-window.c:150
+#: src/app/ga-window.c:151
 msgid "_Dismiss"
 msgstr "_Dispensar"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-window.c:233
+#: src/app/ga-window.c:234
 #, c-format
 msgid ""
 "%s is signed out of GitHub CLI on this computer and its token is revoked."
@@ -1017,23 +1025,23 @@ msgstr ""
 "A sessão de %s na GitHub CLI é terminada neste computador e o respetivo "
 "token é revogado."
 
-#: src/app/ga-window.c:238
+#: src/app/ga-window.c:239
 msgid ""
 "Signing out makes another account the active one, with its name and email."
 msgstr ""
 "Ao terminar a sessão, outra conta passa a ser a ativa, com o nome e email "
 "dela."
 
-#: src/app/ga-window.c:241
+#: src/app/ga-window.c:242
 msgid "Your name and email stay in git."
 msgstr "O seu nome e email continuam no git."
 
-#: src/app/ga-window.c:244
+#: src/app/ga-window.c:245
 msgid "Sign Out of GitHub?"
 msgstr "Terminar sessão no GitHub?"
 
 #. Translators: %s is the logins of one or more GitHub accounts.
-#: src/app/ga-window.c:284
+#: src/app/ga-window.c:285
 #, c-format
 msgid ""
 "Every GitHub account is signed out of GitHub CLI on this computer, also in "
@@ -1042,7 +1050,7 @@ msgstr ""
 "A sessão de todas as contas do GitHub na GitHub CLI é terminada neste "
 "computador, também no terminal, e os respetivos tokens são revogados: %s."
 
-#: src/app/ga-window.c:288
+#: src/app/ga-window.c:289
 msgid ""
 "All profiles are removed, and the name and email are taken out of git’s "
 "global settings, also ones you set yourself. This cannot be undone."
@@ -1051,35 +1059,35 @@ msgstr ""
 "globais do git, mesmo que os tenha definido manualmente. Esta ação não pode "
 "ser anulada."
 
-#: src/app/ga-window.c:290
+#: src/app/ga-window.c:291
 msgid "Reset Git Accounts?"
 msgstr "Repor o Git Accounts?"
 
-#: src/app/ga-window.c:291
+#: src/app/ga-window.c:292
 msgid "_Reset"
 msgstr "_Repor"
 
-#: src/app/ga-window.c:439
+#: src/app/ga-window.c:474
 msgid "_About Git Accounts"
 msgstr "_Acerca do Git Accounts"
 
-#: src/app/ga-window.c:440
+#: src/app/ga-window.c:475
 msgid "_Quit"
 msgstr "_Sair"
 
-#: src/app/ga-window.c:444
+#: src/app/ga-window.c:479
 msgid "Main Menu"
 msgstr "Menu principal"
 
-#: src/app/ga-window.c:450
+#: src/app/ga-window.c:485
 msgid "Pages"
 msgstr "Páginas"
 
-#: src/app/ga-window.c:494
+#: src/app/ga-window.c:529
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
-#: src/app/ga-window.c:496
+#: src/app/ga-window.c:531
 msgid "Settings"
 msgstr "Definições"
 

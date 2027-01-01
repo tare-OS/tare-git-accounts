@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:19+0000\n"
+"POT-Creation-Date: 2027-01-01 23:21+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Vietnamese\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:494 src/app/ga-application.c:509
-#: src/app/ga-window.c:488 src/app/ga-window.c:545
+#: src/app/ga-application.c:513 src/app/ga-application.c:528
+#: src/app/ga-window.c:523 src/app/ga-window.c:580
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -232,14 +232,22 @@ msgstr ""
 "hết hạn, và bạn vẫn có thể chuyển tài khoản."
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"Phím tắt mới: Ctrl+W đóng cửa sổ, Ctrl+, mở Cài đặt, F5 kiểm tra lại các tài "
+"khoản và Ctrl+Shift+P chuyển sang hồ sơ tiếp theo."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "Cửa sổ mở ra đủ cao cho trang Chẩn đoán."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts được dịch sang nhiều ngôn ngữ."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -301,44 +309,44 @@ msgstr ""
 "Freedom Conservancy, được nắm giữ cho dự án Git. Git Accounts không thuộc dự "
 "án Git và không được dự án này chứng thực."
 
-#: src/app/ga-application.c:538
+#: src/app/ga-application.c:557
 msgid "Set up git and GitHub?"
 msgstr "Thiết lập git và GitHub?"
 
-#: src/app/ga-application.c:539
+#: src/app/ga-application.c:558
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Đăng nhập một lần, git sẽ sẵn sàng để push và ghi tên bạn vào các commit của "
 "bạn."
 
-#: src/app/ga-application.c:540
+#: src/app/ga-application.c:559
 msgid "Set Up"
 msgstr "Thiết lập"
 
-#: src/app/ga-application.c:560
+#: src/app/ga-application.c:579
 msgid "Git needs attention"
 msgstr "Git cần được chú ý"
 
-#: src/app/ga-application.c:580
+#: src/app/ga-application.c:599
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Git không dùng GitHub CLI cho github.com, nên push có thể hỏi mật khẩu."
 
-#: src/app/ga-application.c:598
+#: src/app/ga-application.c:617
 msgid "It has no email for your commits."
 msgstr "Git không có email cho các commit của bạn."
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:618
 msgid "It has no name for your commits."
 msgstr "Git không có tên cho các commit của bạn."
 
-#: src/app/ga-application.c:600
+#: src/app/ga-application.c:619
 msgid "It has no name and no email for your commits."
 msgstr "Git không có tên và không có email cho các commit của bạn."
 
-#: src/app/ga-application.c:688
+#: src/app/ga-application.c:707
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Khởi động không có cửa sổ, dành cho biểu tượng trên thanh đỉnh"
 
@@ -670,8 +678,8 @@ msgid "Keep what git has now"
 msgstr "Giữ những gì git đang có"
 
 #: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
-#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
-#: src/app/ga-window.c:291
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
 msgid "_Cancel"
 msgstr "T_hôi"
 
@@ -780,7 +788,7 @@ msgstr "Đăng nhập đã hết hạn"
 msgid "Active"
 msgstr "Đang dùng"
 
-#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
 msgid "_Sign Out"
 msgstr "Đăng _xuất"
 
@@ -874,8 +882,8 @@ msgstr "Đăng nhập một tài khoản GitHub khác"
 msgid "Add Profile"
 msgstr "Thêm hồ sơ"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
-#: src/app/ga-window.c:492
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
+#: src/app/ga-window.c:527
 msgid "Profiles"
 msgstr "Hồ sơ"
 
@@ -974,19 +982,19 @@ msgstr "Chép mã và _mở GitHub"
 msgid "Copy Code"
 msgstr "Chép mã"
 
-#: src/app/ga-window.c:45
+#: src/app/ga-window.c:46
 msgid "GitHub could not be reached. Check the network and try again."
 msgstr "Không thể kết nối tới GitHub. Hãy kiểm tra mạng rồi thử lại."
 
-#: src/app/ga-window.c:47
+#: src/app/ga-window.c:48
 msgid "The sign-in ran out of time. Try again."
 msgstr "Đã hết thời gian đăng nhập. Hãy thử lại."
 
-#: src/app/ga-window.c:112
+#: src/app/ga-window.c:113
 msgid "Start at Login?"
 msgstr "Khởi động cùng phiên làm việc?"
 
-#: src/app/ga-window.c:113
+#: src/app/ga-window.c:114
 msgid ""
 "Git Accounts can start in the background when you log in, with its icon in "
 "the top bar to switch accounts."
@@ -994,20 +1002,20 @@ msgstr ""
 "Git Accounts có thể khởi động dưới nền khi bạn bắt đầu phiên làm việc trên "
 "máy, có biểu tượng trên thanh đỉnh để chuyển tài khoản."
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Not Now"
 msgstr "_Không phải bây giờ"
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Start at Login"
 msgstr "Khởi động cùng _phiên làm việc"
 
-#: src/app/ga-window.c:150
+#: src/app/ga-window.c:151
 msgid "_Dismiss"
 msgstr "_Bỏ qua"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-window.c:233
+#: src/app/ga-window.c:234
 #, c-format
 msgid ""
 "%s is signed out of GitHub CLI on this computer and its token is revoked."
@@ -1015,23 +1023,23 @@ msgstr ""
 "%s sẽ bị đăng xuất khỏi GitHub CLI trên máy tính này và token của tài khoản "
 "sẽ bị thu hồi."
 
-#: src/app/ga-window.c:238
+#: src/app/ga-window.c:239
 msgid ""
 "Signing out makes another account the active one, with its name and email."
 msgstr ""
 "Khi đăng xuất, một tài khoản khác trở thành tài khoản đang dùng, cùng với "
 "tên và email của nó."
 
-#: src/app/ga-window.c:241
+#: src/app/ga-window.c:242
 msgid "Your name and email stay in git."
 msgstr "Tên và email của bạn vẫn ở trong git."
 
-#: src/app/ga-window.c:244
+#: src/app/ga-window.c:245
 msgid "Sign Out of GitHub?"
 msgstr "Đăng xuất khỏi GitHub?"
 
 #. Translators: %s is the logins of one or more GitHub accounts.
-#: src/app/ga-window.c:284
+#: src/app/ga-window.c:285
 #, c-format
 msgid ""
 "Every GitHub account is signed out of GitHub CLI on this computer, also in "
@@ -1040,7 +1048,7 @@ msgstr ""
 "Mọi tài khoản GitHub sẽ bị đăng xuất khỏi GitHub CLI trên máy tính này, kể "
 "cả trong terminal, và token của chúng sẽ bị thu hồi: %s."
 
-#: src/app/ga-window.c:288
+#: src/app/ga-window.c:289
 msgid ""
 "All profiles are removed, and the name and email are taken out of git’s "
 "global settings, also ones you set yourself. This cannot be undone."
@@ -1048,35 +1056,35 @@ msgstr ""
 "Tất cả hồ sơ sẽ bị xóa, còn tên và email sẽ bị gỡ khỏi cài đặt toàn cục của "
 "git, kể cả những gì bạn tự đặt. Không thể hoàn tác thao tác này."
 
-#: src/app/ga-window.c:290
+#: src/app/ga-window.c:291
 msgid "Reset Git Accounts?"
 msgstr "Đặt lại Git Accounts?"
 
-#: src/app/ga-window.c:291
+#: src/app/ga-window.c:292
 msgid "_Reset"
 msgstr "Đặ_t lại"
 
-#: src/app/ga-window.c:439
+#: src/app/ga-window.c:474
 msgid "_About Git Accounts"
 msgstr "_Giới thiệu Git Accounts"
 
-#: src/app/ga-window.c:440
+#: src/app/ga-window.c:475
 msgid "_Quit"
 msgstr "_Thoát"
 
-#: src/app/ga-window.c:444
+#: src/app/ga-window.c:479
 msgid "Main Menu"
 msgstr "Trình đơn chính"
 
-#: src/app/ga-window.c:450
+#: src/app/ga-window.c:485
 msgid "Pages"
 msgstr "Trang"
 
-#: src/app/ga-window.c:494
+#: src/app/ga-window.c:529
 msgid "Diagnostics"
 msgstr "Chẩn đoán"
 
-#: src/app/ga-window.c:496
+#: src/app/ga-window.c:531
 msgid "Settings"
 msgstr "Cài đặt"
 

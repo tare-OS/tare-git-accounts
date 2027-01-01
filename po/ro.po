@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:19+0000\n"
+"POT-Creation-Date: 2027-01-01 23:21+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Romanian\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:494 src/app/ga-application.c:509
-#: src/app/ga-window.c:488 src/app/ga-window.c:545
+#: src/app/ga-application.c:513 src/app/ga-application.c:528
+#: src/app/ga-window.c:523 src/app/ga-window.c:580
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -232,14 +232,23 @@ msgstr ""
 "autentificarea a expirat și puteți în continuare să comutați între conturi."
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"Scurtături noi de tastatură: Ctrl+W închide fereastra, Ctrl+, deschide "
+"preferințele, F5 verifică din nou conturile, iar Ctrl+Shift+P comută la "
+"profilul următor."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "Fereastra se deschide suficient de înaltă pentru pagina Diagnosticare."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts este tradus în multe limbi."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -301,45 +310,45 @@ msgstr ""
 "Software Freedom Conservancy, deținute pentru proiectul Git. Git Accounts nu "
 "face parte din proiectul Git și nu este susținut de acesta."
 
-#: src/app/ga-application.c:538
+#: src/app/ga-application.c:557
 msgid "Set up git and GitHub?"
 msgstr "Configurați git și GitHub?"
 
-#: src/app/ga-application.c:539
+#: src/app/ga-application.c:558
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Autentificați-vă o dată, iar git este gata de push și vă pune numele pe "
 "commit-uri."
 
-#: src/app/ga-application.c:540
+#: src/app/ga-application.c:559
 msgid "Set Up"
 msgstr "Configurează"
 
-#: src/app/ga-application.c:560
+#: src/app/ga-application.c:579
 msgid "Git needs attention"
 msgstr "Git necesită atenție"
 
-#: src/app/ga-application.c:580
+#: src/app/ga-application.c:599
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Nu folosește GitHub CLI pentru github.com, așa că un push poate cere o "
 "parolă."
 
-#: src/app/ga-application.c:598
+#: src/app/ga-application.c:617
 msgid "It has no email for your commits."
 msgstr "Nu are un e-mail pentru commit-urile dumneavoastră."
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:618
 msgid "It has no name for your commits."
 msgstr "Nu are un nume pentru commit-urile dumneavoastră."
 
-#: src/app/ga-application.c:600
+#: src/app/ga-application.c:619
 msgid "It has no name and no email for your commits."
 msgstr "Nu are nici nume, nici e-mail pentru commit-urile dumneavoastră."
 
-#: src/app/ga-application.c:688
+#: src/app/ga-application.c:707
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Pornește fără fereastră, pentru pictograma din bara de sus"
 
@@ -669,8 +678,8 @@ msgid "Keep what git has now"
 msgstr "Păstrează ce are git acum"
 
 #: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
-#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
-#: src/app/ga-window.c:291
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
 msgid "_Cancel"
 msgstr "_Anulează"
 
@@ -784,7 +793,7 @@ msgstr "Autentificare expirată"
 msgid "Active"
 msgstr "Activ"
 
-#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
 msgid "_Sign Out"
 msgstr "_Deconectare"
 
@@ -878,8 +887,8 @@ msgstr "Autentificați alt cont GitHub"
 msgid "Add Profile"
 msgstr "Adaugă un profil"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
-#: src/app/ga-window.c:492
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
+#: src/app/ga-window.c:527
 msgid "Profiles"
 msgstr "Profiluri"
 
@@ -980,20 +989,20 @@ msgstr "Copiază codul și _deschide GitHub"
 msgid "Copy Code"
 msgstr "Copiază codul"
 
-#: src/app/ga-window.c:45
+#: src/app/ga-window.c:46
 msgid "GitHub could not be reached. Check the network and try again."
 msgstr ""
 "GitHub nu a putut fi contactat. Verificați rețeaua și încercați din nou."
 
-#: src/app/ga-window.c:47
+#: src/app/ga-window.c:48
 msgid "The sign-in ran out of time. Try again."
 msgstr "Timpul pentru autentificare a expirat. Încercați din nou."
 
-#: src/app/ga-window.c:112
+#: src/app/ga-window.c:113
 msgid "Start at Login?"
 msgstr "Pornește la intrarea în sesiune?"
 
-#: src/app/ga-window.c:113
+#: src/app/ga-window.c:114
 msgid ""
 "Git Accounts can start in the background when you log in, with its icon in "
 "the top bar to switch accounts."
@@ -1001,20 +1010,20 @@ msgstr ""
 "Git Accounts poate porni în fundal când intrați în sesiune pe calculator, cu "
 "pictograma în bara de sus pentru a comuta între conturi."
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Not Now"
 msgstr "_Nu acum"
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Start at Login"
 msgstr "_Pornește la intrarea în sesiune"
 
-#: src/app/ga-window.c:150
+#: src/app/ga-window.c:151
 msgid "_Dismiss"
 msgstr "_Ignoră"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-window.c:233
+#: src/app/ga-window.c:234
 #, c-format
 msgid ""
 "%s is signed out of GitHub CLI on this computer and its token is revoked."
@@ -1022,21 +1031,21 @@ msgstr ""
 "Contul %s este deconectat de la GitHub CLI pe acest calculator, iar tokenul "
 "său este revocat."
 
-#: src/app/ga-window.c:238
+#: src/app/ga-window.c:239
 msgid ""
 "Signing out makes another account the active one, with its name and email."
 msgstr "Deconectarea face activ alt cont, cu numele și e-mailul acestuia."
 
-#: src/app/ga-window.c:241
+#: src/app/ga-window.c:242
 msgid "Your name and email stay in git."
 msgstr "Numele și e-mailul dumneavoastră rămân în git."
 
-#: src/app/ga-window.c:244
+#: src/app/ga-window.c:245
 msgid "Sign Out of GitHub?"
 msgstr "Vă deconectați de la GitHub?"
 
 #. Translators: %s is the logins of one or more GitHub accounts.
-#: src/app/ga-window.c:284
+#: src/app/ga-window.c:285
 #, c-format
 msgid ""
 "Every GitHub account is signed out of GitHub CLI on this computer, also in "
@@ -1045,7 +1054,7 @@ msgstr ""
 "Fiecare cont GitHub este deconectat de la GitHub CLI pe acest calculator, "
 "inclusiv în terminal, iar tokenul său este revocat: %s."
 
-#: src/app/ga-window.c:288
+#: src/app/ga-window.c:289
 msgid ""
 "All profiles are removed, and the name and email are taken out of git’s "
 "global settings, also ones you set yourself. This cannot be undone."
@@ -1054,35 +1063,35 @@ msgstr ""
 "configurările globale ale git, inclusiv cele stabilite chiar de "
 "dumneavoastră. Această acțiune nu poate fi anulată."
 
-#: src/app/ga-window.c:290
+#: src/app/ga-window.c:291
 msgid "Reset Git Accounts?"
 msgstr "Resetați Git Accounts?"
 
-#: src/app/ga-window.c:291
+#: src/app/ga-window.c:292
 msgid "_Reset"
 msgstr "_Resetează"
 
-#: src/app/ga-window.c:439
+#: src/app/ga-window.c:474
 msgid "_About Git Accounts"
 msgstr "_Despre Git Accounts"
 
-#: src/app/ga-window.c:440
+#: src/app/ga-window.c:475
 msgid "_Quit"
 msgstr "_Ieșire"
 
-#: src/app/ga-window.c:444
+#: src/app/ga-window.c:479
 msgid "Main Menu"
 msgstr "Meniu principal"
 
-#: src/app/ga-window.c:450
+#: src/app/ga-window.c:485
 msgid "Pages"
 msgstr "Pagini"
 
-#: src/app/ga-window.c:494
+#: src/app/ga-window.c:529
 msgid "Diagnostics"
 msgstr "Diagnosticare"
 
-#: src/app/ga-window.c:496
+#: src/app/ga-window.c:531
 msgid "Settings"
 msgstr "Preferințe"
 

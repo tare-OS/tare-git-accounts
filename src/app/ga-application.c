@@ -480,13 +480,32 @@ static const GActionEntry actions[] = {
 	{ "diagnostics", diagnostics_cb },
 };
 
+/* The keyboard's shortcuts. Closing the window leaves the icon in the top bar,
+ * when it is on; quitting takes it too. */
+static void
+set_shortcuts (GtkApplication *application)
+{
+	static const struct {
+		const char	*action;
+		const char	*accels[3];
+	} shortcuts[] = {
+		{ "app.quit", { "<Control>q" } },
+		{ "window.close", { "<Control>w" } },
+		{ "win.settings", { "<Control>comma" } },
+		{ "win.refresh", { "F5", "<Control>r" } },
+		{ "win.next-profile", { "<Control><Shift>p" } },
+	};
+
+	for (guint i = 0; i < G_N_ELEMENTS (shortcuts); i++)
+		gtk_application_set_accels_for_action (application, shortcuts[i].action, shortcuts[i].accels);
+}
+
 static void
 ga_application_startup (GApplication *application)
 {
 	GaApplication *self = GA_APPLICATION (application);
 	g_autoptr(GaGh) gh = ga_gh_new ();
 	g_autoptr(GaProfileStore) store = ga_profile_store_new (NULL);
-	const char *const quit_accels[] = { "<Control>q", NULL };
 	GDBusConnection *connection;
 
 	G_APPLICATION_CLASS (ga_application_parent_class)->startup (application);
@@ -498,7 +517,7 @@ ga_application_startup (GApplication *application)
 	self->github = GA_GITHUB (g_object_ref (gh));
 	self->session = ga_session_new (self->github, store);
 	g_action_map_add_action_entries (G_ACTION_MAP (self), actions, G_N_ELEMENTS (actions), self);
-	gtk_application_set_accels_for_action (GTK_APPLICATION (self), "app.quit", quit_accels);
+	set_shortcuts (GTK_APPLICATION (self));
 	g_signal_connect (self->session, "changed", G_CALLBACK (session_changed_cb), self);
 	g_signal_connect (self->settings, "changed::status-icon", G_CALLBACK (status_icon_changed_cb), self);
 	g_signal_connect (self->settings, "changed::check-sign-in", G_CALLBACK (check_sign_in_changed_cb), self);

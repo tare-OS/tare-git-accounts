@@ -27,6 +27,7 @@ struct _GaWindow {
 	AdwNavigationPage	*content;
 	GtkListBox		*pages_list;
 	GtkListBoxRow		*diagnostics_row;
+	GtkListBoxRow		*settings_row;
 	GtkStack		*stack;
 	AdwBanner		*banner;
 	AdwDialog		*dialog;	/* over the window while the session is in a sign-in */
@@ -350,6 +351,38 @@ refresh_cb (GSimpleAction *action,
 	ga_session_refresh (GA_WINDOW (user_data)->session);
 }
 
+/* These two are for the keyboard alone. A shortcut works under a dialog too,
+ * where the page behind it is not to change. */
+static void
+next_profile_cb (GSimpleAction *action,
+		 GVariant *parameter,
+		 gpointer user_data)
+{
+	GaWindow *self = user_data;
+	const GaProfile *next = ga_session_get_next_profile (self->session);
+
+	if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self)) != NULL)
+		return;
+	/* Whose name and email the commits have from now on is to be seen, and
+	 * with no profile to go to, the page says why. */
+	ga_window_show_profiles (self);
+	if (next != NULL)
+		ga_session_switch (self->session, next->id);
+}
+
+static void
+settings_cb (GSimpleAction *action,
+	     GVariant *parameter,
+	     gpointer user_data)
+{
+	GaWindow *self = user_data;
+
+	if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self)) != NULL)
+		return;
+	gtk_list_box_select_row (self->pages_list, self->settings_row);
+	adw_navigation_split_view_set_show_content (self->split, TRUE);
+}
+
 /* What the pages' buttons do. The session ignores what makes no sense in
  * the state that it is in. */
 static const GActionEntry actions[] = {
@@ -361,6 +394,8 @@ static const GActionEntry actions[] = {
 	{ "sign-out", sign_out_cb, "s" },
 	{ "reset", reset_cb },
 	{ "refresh", refresh_cb },
+	{ "next-profile", next_profile_cb },
+	{ "settings", settings_cb },
 };
 
 static void
@@ -493,8 +528,8 @@ build (GaWindow *self,
 			  ga_profiles_page_new (self->session));
 	self->diagnostics_row = add_page (self, self->pages_list, "diagnostics", _("Diagnostics"),
 					  "checkbox-checked-symbolic", ga_diagnostics_page_new (self->session));
-	add_page (self, self->pages_list, "settings", _("Settings"), "preferences-system-symbolic",
-		  ga_settings_page_new (settings, item));
+	self->settings_row = add_page (self, self->pages_list, "settings", _("Settings"),
+				       "preferences-system-symbolic", ga_settings_page_new (settings, item));
 	gtk_list_box_select_row (self->pages_list, first);
 	/* A narrow window starts on the page, not on the list. */
 	adw_navigation_split_view_set_show_content (self->split, TRUE);

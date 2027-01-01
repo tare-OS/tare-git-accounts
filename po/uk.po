@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:19+0000\n"
+"POT-Creation-Date: 2027-01-01 23:21+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Ukrainian\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:494 src/app/ga-application.c:509
-#: src/app/ga-window.c:488 src/app/ga-window.c:545
+#: src/app/ga-application.c:513 src/app/ga-application.c:528
+#: src/app/ga-window.c:523 src/app/ga-window.c:580
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -233,15 +233,24 @@ msgstr ""
 "входу минув, і ви все одно можете перемикати облікові записи."
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"Нові комбінації клавіш: Ctrl+W закриває вікно, Ctrl+, відкриває параметри, "
+"F5 знову перевіряє облікові записи, а Ctrl+Shift+P перемикає на наступний "
+"профіль."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr ""
 "Вікно відкривається достатньо високим, щоб умістити сторінку діагностики."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts перекладено багатьма мовами."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -302,45 +311,45 @@ msgstr ""
 "Freedom Conservancy, якими вона володіє в інтересах проєкту Git. Git "
 "Accounts не є частиною проєкту Git і не схвалено ним."
 
-#: src/app/ga-application.c:538
+#: src/app/ga-application.c:557
 msgid "Set up git and GitHub?"
 msgstr "Налаштувати git і GitHub?"
 
-#: src/app/ga-application.c:539
+#: src/app/ga-application.c:558
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "Увійдіть до GitHub один раз — і git буде готовий до push та вказуватиме ваше "
 "ім'я у комітах."
 
-#: src/app/ga-application.c:540
+#: src/app/ga-application.c:559
 msgid "Set Up"
 msgstr "Налаштувати"
 
-#: src/app/ga-application.c:560
+#: src/app/ga-application.c:579
 msgid "Git needs attention"
 msgstr "Git потребує уваги"
 
-#: src/app/ga-application.c:580
+#: src/app/ga-application.c:599
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "Він не використовує GitHub CLI для github.com, тому під час push може "
 "знадобитися пароль."
 
-#: src/app/ga-application.c:598
+#: src/app/ga-application.c:617
 msgid "It has no email for your commits."
 msgstr "У ньому не вказано адреси електронної пошти для комітів."
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:618
 msgid "It has no name for your commits."
 msgstr "У ньому не вказано імені для комітів."
 
-#: src/app/ga-application.c:600
+#: src/app/ga-application.c:619
 msgid "It has no name and no email for your commits."
 msgstr "У ньому не вказано ні імені, ні адреси електронної пошти для комітів."
 
-#: src/app/ga-application.c:688
+#: src/app/ga-application.c:707
 msgid "Start without a window, for the icon in the top bar"
 msgstr "Запустити без вікна, лише з піктограмою на верхній панелі"
 
@@ -672,8 +681,8 @@ msgid "Keep what git has now"
 msgstr "Залишити те, що зараз задано в git"
 
 #: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
-#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
-#: src/app/ga-window.c:291
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
 msgid "_Cancel"
 msgstr "_Скасувати"
 
@@ -787,7 +796,7 @@ msgstr "Строк дії входу минув"
 msgid "Active"
 msgstr "Активний"
 
-#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
 msgid "_Sign Out"
 msgstr "_Вийти"
 
@@ -881,8 +890,8 @@ msgstr "Увійти до іншого облікового запису GitHub"
 msgid "Add Profile"
 msgstr "Додати профіль"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
-#: src/app/ga-window.c:492
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
+#: src/app/ga-window.c:527
 msgid "Profiles"
 msgstr "Профілі"
 
@@ -983,19 +992,19 @@ msgstr "Скопіювати код і _відкрити GitHub"
 msgid "Copy Code"
 msgstr "Скопіювати код"
 
-#: src/app/ga-window.c:45
+#: src/app/ga-window.c:46
 msgid "GitHub could not be reached. Check the network and try again."
 msgstr "Не вдалося зв'язатися з GitHub. Перевірте мережу і повторіть спробу."
 
-#: src/app/ga-window.c:47
+#: src/app/ga-window.c:48
 msgid "The sign-in ran out of time. Try again."
 msgstr "Час на вхід до GitHub вичерпано. Повторіть спробу."
 
-#: src/app/ga-window.c:112
+#: src/app/ga-window.c:113
 msgid "Start at Login?"
 msgstr "Запускати під час входу до системи?"
 
-#: src/app/ga-window.c:113
+#: src/app/ga-window.c:114
 msgid ""
 "Git Accounts can start in the background when you log in, with its icon in "
 "the top bar to switch accounts."
@@ -1003,20 +1012,20 @@ msgstr ""
 "Git Accounts може запускатися у фоновому режимі під час входу до системи і "
 "показувати на верхній панелі піктограму для перемикання облікових записів."
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Not Now"
 msgstr "_Не зараз"
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Start at Login"
 msgstr "_Запускати під час входу до системи"
 
-#: src/app/ga-window.c:150
+#: src/app/ga-window.c:151
 msgid "_Dismiss"
 msgstr "_Закрити"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-window.c:233
+#: src/app/ga-window.c:234
 #, c-format
 msgid ""
 "%s is signed out of GitHub CLI on this computer and its token is revoked."
@@ -1024,23 +1033,23 @@ msgstr ""
 "На цьому комп'ютері буде виконано вихід з облікового запису %s у GitHub CLI, "
 "а його токен буде відкликано."
 
-#: src/app/ga-window.c:238
+#: src/app/ga-window.c:239
 msgid ""
 "Signing out makes another account the active one, with its name and email."
 msgstr ""
 "Після виходу активним стане інший обліковий запис зі своїм ім'ям та адресою "
 "електронної пошти."
 
-#: src/app/ga-window.c:241
+#: src/app/ga-window.c:242
 msgid "Your name and email stay in git."
 msgstr "Ваше ім'я та адреса електронної пошти залишаться в git."
 
-#: src/app/ga-window.c:244
+#: src/app/ga-window.c:245
 msgid "Sign Out of GitHub?"
 msgstr "Вийти з GitHub?"
 
 #. Translators: %s is the logins of one or more GitHub accounts.
-#: src/app/ga-window.c:284
+#: src/app/ga-window.c:285
 #, c-format
 msgid ""
 "Every GitHub account is signed out of GitHub CLI on this computer, also in "
@@ -1049,7 +1058,7 @@ msgstr ""
 "На цьому комп'ютері буде виконано вихід з усіх облікових записів GitHub у "
 "GitHub CLI, зокрема й у терміналі, а їхні токени буде відкликано: %s."
 
-#: src/app/ga-window.c:288
+#: src/app/ga-window.c:289
 msgid ""
 "All profiles are removed, and the name and email are taken out of git’s "
 "global settings, also ones you set yourself. This cannot be undone."
@@ -1058,35 +1067,35 @@ msgstr ""
 "загальних параметрів git, навіть якщо ви задали їх самостійно. Цю дію не "
 "можна скасувати."
 
-#: src/app/ga-window.c:290
+#: src/app/ga-window.c:291
 msgid "Reset Git Accounts?"
 msgstr "Скинути Git Accounts?"
 
-#: src/app/ga-window.c:291
+#: src/app/ga-window.c:292
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/app/ga-window.c:439
+#: src/app/ga-window.c:474
 msgid "_About Git Accounts"
 msgstr "_Про Git Accounts"
 
-#: src/app/ga-window.c:440
+#: src/app/ga-window.c:475
 msgid "_Quit"
 msgstr "_Завершити"
 
-#: src/app/ga-window.c:444
+#: src/app/ga-window.c:479
 msgid "Main Menu"
 msgstr "Головне меню"
 
-#: src/app/ga-window.c:450
+#: src/app/ga-window.c:485
 msgid "Pages"
 msgstr "Сторінки"
 
-#: src/app/ga-window.c:494
+#: src/app/ga-window.c:529
 msgid "Diagnostics"
 msgstr "Діагностика"
 
-#: src/app/ga-window.c:496
+#: src/app/ga-window.c:531
 msgid "Settings"
 msgstr "Параметри"
 

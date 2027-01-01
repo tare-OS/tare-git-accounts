@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tare-git-accounts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:19+0000\n"
+"POT-Creation-Date: 2027-01-01 23:21+0000\n"
 "PO-Revision-Date: 2027-01-01 12:00+0000\n"
 "Last-Translator: Tare\n"
 "Language-Team: Korean\n"
@@ -16,8 +16,8 @@ msgstr ""
 #: data/autostart/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.desktop.in:3
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
-#: src/app/ga-application.c:494 src/app/ga-application.c:509
-#: src/app/ga-window.c:488 src/app/ga-window.c:545
+#: src/app/ga-application.c:513 src/app/ga-application.c:528
+#: src/app/ga-window.c:523 src/app/ga-window.c:580
 msgid "Git Accounts"
 msgstr "Git Accounts"
 
@@ -228,14 +228,22 @@ msgstr ""
 "계정도 계속 전환할 수 있습니다."
 
 #: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"새 키보드 단축키: Ctrl+W는 창을 닫고, Ctrl+,는 설정을 열고, F5는 계정을 다시 "
+"확인하고, Ctrl+Shift+P는 다음 프로필로 전환합니다."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
 msgid "The window opens tall enough for the Diagnostics page."
 msgstr "진단 페이지가 다 들어가는 높이로 창이 열립니다."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
 msgid "Git Accounts is translated into many languages."
 msgstr "Git Accounts를 여러 언어로 번역했습니다."
 
-#: data/dev.tareos.GitAccounts.metainfo.xml.in:54
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
 msgid ""
 "The first release: GitHub accounts signed in from the window, with git set "
 "up to use the one you choose, and a switch between them."
@@ -297,43 +305,43 @@ msgstr ""
 "가 Git 프로젝트를 위해 보유한 상표입니다. Git Accounts는 Git 프로젝트의 일부"
 "가 아니며, Git 프로젝트의 보증을 받지 않았습니다."
 
-#: src/app/ga-application.c:538
+#: src/app/ga-application.c:557
 msgid "Set up git and GitHub?"
 msgstr "git과 GitHub를 설정하시겠습니까?"
 
-#: src/app/ga-application.c:539
+#: src/app/ga-application.c:558
 msgid ""
 "Sign in once, and git is ready to push and puts your name on your commits."
 msgstr ""
 "한 번만 로그인하면 git으로 푸시할 준비가 되고, 커밋에 내 이름이 들어갑니다."
 
-#: src/app/ga-application.c:540
+#: src/app/ga-application.c:559
 msgid "Set Up"
 msgstr "설정하기"
 
-#: src/app/ga-application.c:560
+#: src/app/ga-application.c:579
 msgid "Git needs attention"
 msgstr "Git을 확인해야 합니다"
 
-#: src/app/ga-application.c:580
+#: src/app/ga-application.c:599
 msgid ""
 "It does not use GitHub CLI for github.com, so a push may ask for a password."
 msgstr ""
 "github.com에 GitHub CLI를 사용하지 않아서, 푸시할 때 암호를 물을 수 있습니다."
 
-#: src/app/ga-application.c:598
+#: src/app/ga-application.c:617
 msgid "It has no email for your commits."
 msgstr "커밋에 사용할 전자메일이 없습니다."
 
-#: src/app/ga-application.c:599
+#: src/app/ga-application.c:618
 msgid "It has no name for your commits."
 msgstr "커밋에 사용할 이름이 없습니다."
 
-#: src/app/ga-application.c:600
+#: src/app/ga-application.c:619
 msgid "It has no name and no email for your commits."
 msgstr "커밋에 사용할 이름과 전자메일이 없습니다."
 
-#: src/app/ga-application.c:688
+#: src/app/ga-application.c:707
 msgid "Start without a window, for the icon in the top bar"
 msgstr "맨 위 표시줄 아이콘을 위해 창 없이 시작"
 
@@ -664,8 +672,8 @@ msgid "Keep what git has now"
 msgstr "git에 지금 있는 값 유지"
 
 #: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
-#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:246
-#: src/app/ga-window.c:291
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
 msgid "_Cancel"
 msgstr "취소(_C)"
 
@@ -776,7 +784,7 @@ msgstr "로그인 만료됨"
 msgid "Active"
 msgstr "사용 중"
 
-#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:246
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
 msgid "_Sign Out"
 msgstr "로그아웃(_S)"
 
@@ -870,8 +878,8 @@ msgstr "다른 GitHub 계정으로 로그인합니다"
 msgid "Add Profile"
 msgstr "프로필 추가"
 
-#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:489
-#: src/app/ga-window.c:492
+#: src/app/ga-profiles-page.c:639 src/app/ga-window.c:524
+#: src/app/ga-window.c:527
 msgid "Profiles"
 msgstr "프로필"
 
@@ -971,19 +979,19 @@ msgstr "코드 복사하고 GitHub 열기(_O)"
 msgid "Copy Code"
 msgstr "코드 복사"
 
-#: src/app/ga-window.c:45
+#: src/app/ga-window.c:46
 msgid "GitHub could not be reached. Check the network and try again."
 msgstr "GitHub에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하십시오."
 
-#: src/app/ga-window.c:47
+#: src/app/ga-window.c:48
 msgid "The sign-in ran out of time. Try again."
 msgstr "로그인 시간이 초과되었습니다. 다시 시도하십시오."
 
-#: src/app/ga-window.c:112
+#: src/app/ga-window.c:113
 msgid "Start at Login?"
 msgstr "컴퓨터에 로그인할 때 시작하시겠습니까?"
 
-#: src/app/ga-window.c:113
+#: src/app/ga-window.c:114
 msgid ""
 "Git Accounts can start in the background when you log in, with its icon in "
 "the top bar to switch accounts."
@@ -991,42 +999,42 @@ msgstr ""
 "컴퓨터에 로그인할 때 Git Accounts를 백그라운드에서 시작할 수 있습니다. 맨 위 "
 "표시줄에 계정을 전환하는 아이콘이 표시됩니다."
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Not Now"
 msgstr "나중에(_N)"
 
-#: src/app/ga-window.c:114
+#: src/app/ga-window.c:115
 msgid "_Start at Login"
 msgstr "컴퓨터에 로그인할 때 시작(_S)"
 
-#: src/app/ga-window.c:150
+#: src/app/ga-window.c:151
 msgid "_Dismiss"
 msgstr "닫기(_D)"
 
 #. Translators: %s is the login of a GitHub account.
-#: src/app/ga-window.c:233
+#: src/app/ga-window.c:234
 #, c-format
 msgid ""
 "%s is signed out of GitHub CLI on this computer and its token is revoked."
 msgstr ""
 "%s 계정이 이 컴퓨터의 GitHub CLI에서 로그아웃되고 해당 토큰이 폐기됩니다."
 
-#: src/app/ga-window.c:238
+#: src/app/ga-window.c:239
 msgid ""
 "Signing out makes another account the active one, with its name and email."
 msgstr ""
 "로그아웃하면 다른 계정이 그 이름 및 전자메일과 함께 사용 중인 계정이 됩니다."
 
-#: src/app/ga-window.c:241
+#: src/app/ga-window.c:242
 msgid "Your name and email stay in git."
 msgstr "이름과 전자메일은 git에 남아 있습니다."
 
-#: src/app/ga-window.c:244
+#: src/app/ga-window.c:245
 msgid "Sign Out of GitHub?"
 msgstr "GitHub에서 로그아웃하시겠습니까?"
 
 #. Translators: %s is the logins of one or more GitHub accounts.
-#: src/app/ga-window.c:284
+#: src/app/ga-window.c:285
 #, c-format
 msgid ""
 "Every GitHub account is signed out of GitHub CLI on this computer, also in "
@@ -1035,7 +1043,7 @@ msgstr ""
 "모든 GitHub 계정이 이 컴퓨터의 GitHub CLI에서 로그아웃되고(터미널에서도 마찬"
 "가지), 각 계정의 토큰이 폐기됩니다: %s."
 
-#: src/app/ga-window.c:288
+#: src/app/ga-window.c:289
 msgid ""
 "All profiles are removed, and the name and email are taken out of git’s "
 "global settings, also ones you set yourself. This cannot be undone."
@@ -1043,35 +1051,35 @@ msgstr ""
 "모든 프로필이 제거되고, 직접 설정한 것을 포함해 이름과 전자메일이 git의 전역 "
 "설정에서 제거됩니다. 이 작업은 되돌릴 수 없습니다."
 
-#: src/app/ga-window.c:290
+#: src/app/ga-window.c:291
 msgid "Reset Git Accounts?"
 msgstr "Git Accounts를 초기화하시겠습니까?"
 
-#: src/app/ga-window.c:291
+#: src/app/ga-window.c:292
 msgid "_Reset"
 msgstr "초기화(_R)"
 
-#: src/app/ga-window.c:439
+#: src/app/ga-window.c:474
 msgid "_About Git Accounts"
 msgstr "Git Accounts 정보(_A)"
 
-#: src/app/ga-window.c:440
+#: src/app/ga-window.c:475
 msgid "_Quit"
 msgstr "끝내기(_Q)"
 
-#: src/app/ga-window.c:444
+#: src/app/ga-window.c:479
 msgid "Main Menu"
 msgstr "주 메뉴"
 
-#: src/app/ga-window.c:450
+#: src/app/ga-window.c:485
 msgid "Pages"
 msgstr "페이지"
 
-#: src/app/ga-window.c:494
+#: src/app/ga-window.c:529
 msgid "Diagnostics"
 msgstr "진단"
 
-#: src/app/ga-window.c:496
+#: src/app/ga-window.c:531
 msgid "Settings"
 msgstr "설정"
 

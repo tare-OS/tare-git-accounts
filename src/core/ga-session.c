@@ -1460,6 +1460,29 @@ ga_session_switch (GaSession *self,
 	switch_to (self, profile_id);
 }
 
+const GaProfile *
+ga_session_get_next_profile (GaSession *self)
+{
+	GPtrArray *profiles;
+	guint in_use;
+
+	g_return_val_if_fail (GA_IS_SESSION (self), NULL);
+
+	if (self->state != GA_STATE_SIGNED_IN || !in_step (self))
+		return NULL;
+	profiles = ga_profile_store_get_profiles (self->store);
+	if (!g_ptr_array_find (profiles, ga_profile_store_get_active (self->store), &in_use))
+		return NULL;
+	for (guint i = 1; i < profiles->len; i++) {
+		const GaProfile *profile = g_ptr_array_index (profiles, (in_use + i) % profiles->len);
+		const GaAccount *account = ga_accounts_find (self->accounts, profile->github_login);
+
+		if (account != NULL && !account->rejected)
+			return profile;
+	}
+	return NULL;
+}
+
 const char *
 ga_session_get_switching (GaSession *self)
 {

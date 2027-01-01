@@ -1299,6 +1299,46 @@ test_switch_busy (void)
 	fixture_free (f);
 }
 
+static void
+test_next_profile (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	/* Nothing was read yet. */
+	g_assert_null (ga_session_get_next_profile (f->session));
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_cmpstr (ga_session_get_next_profile (f->session)->id, ==, "hubot");
+
+	ga_session_switch (f->session, "hubot");
+	g_assert_null (ga_session_get_next_profile (f->session));
+	wait_in_use (f, "hubot");
+	/* After the last one comes the first. */
+	g_assert_cmpstr (ga_session_get_next_profile (f->session)->id, ==, "personal");
+	fixture_free (f);
+}
+
+static void
+test_next_profile_none (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	/* The only other one has a sign-in that GitHub no longer takes. */
+	ga_test_set_fake (f->home, "invalid", "hubot\n");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_null (ga_session_get_next_profile (f->session));
+	fixture_free (f);
+
+	/* Out of step: the person says which of the two they want. */
+	f = fixture_two ("hubot", "octo");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_true (ga_session_is_out_of_step (f->session));
+	g_assert_null (ga_session_get_next_profile (f->session));
+	fixture_free (f);
+}
+
 /* One more account, leaving, signing out, another profile's identity. */
 
 /* The Octocat signed in and in use, and Hubot the one who signs in next. */
@@ -2111,6 +2151,8 @@ main (int argc,
 	g_test_add_func ("/session/switch/back", test_switch_back);
 	g_test_add_func ("/session/switch/finish", test_switch_finish);
 	g_test_add_func ("/session/switch/busy", test_switch_busy);
+	g_test_add_func ("/session/next-profile", test_next_profile);
+	g_test_add_func ("/session/next-profile/none", test_next_profile_none);
 	g_test_add_func ("/session/add", test_add);
 	g_test_add_func ("/session/add/keep-refused", test_add_keep_refused);
 	g_test_add_func ("/session/add/same", test_add_same);

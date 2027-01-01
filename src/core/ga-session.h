@@ -119,6 +119,11 @@ void		  ga_session_apply_identity	(GaSession	*self,
  * The state is SWITCHING until it has ended and all was read again. */
 void		  ga_session_switch		(GaSession	*self,
 						 const char	*profile_id);
+/* The profile after the one in use, in the file's order, and after the last the
+ * first: what a switch with no profile named goes to. One whose sign-in GitHub
+ * no longer takes is passed over. NULL when there is no other, outside
+ * SIGNED_IN, and out of step, where the person says which they want. */
+const GaProfile	 *ga_session_get_next_profile	(GaSession	*self);
 /* The profile a switch is going to, in SWITCHING; NULL elsewhere. */
 const char	 *ga_session_get_switching	(GaSession	*self);
 /* Leaves a sign-in, a setup or the choice of the identity. */
