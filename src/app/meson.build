@@ -12,7 +12,7 @@ app_sources = files(
   'main.c',
 )
 
-executable(meson.project_name(), app_sources,
+app = executable(meson.project_name(), app_sources,
   dependencies : [
     core_dep,
     tray_dep,

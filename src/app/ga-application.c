@@ -363,11 +363,13 @@ ga_application_command_line (GApplication *application,
 	}
 
 	/* The start at login. An app that is running already has nothing to do;
-	 * one that has no icon to show, or nobody to show it for, ends here,
-	 * since nothing holds it. It has run neither git nor gh. */
+	 * one that is not to start then, has no icon to show, or nobody to show
+	 * it for, ends here, since nothing holds it. It has run neither git nor
+	 * gh. */
 	if (g_application_command_line_get_is_remote (command_line))
 		return 0;
-	if (self->item == NULL || !g_settings_get_boolean (self->settings, "status-icon") || !has_profile (self))
+	if (self->item == NULL || !g_settings_get_boolean (self->settings, "start-at-login") ||
+	    !g_settings_get_boolean (self->settings, "status-icon") || !has_profile (self))
 		return 0;
 	if (!ga_status_item_get_registered (self->item) && self->waiting == 0)
 		self->waiting = g_timeout_add_seconds (WATCHER_WAIT_SECONDS, waited_cb, self);

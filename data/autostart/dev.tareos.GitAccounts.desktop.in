@@ -2,7 +2,8 @@
 Type=Application
 Name=Git Accounts
 Comment=Show the Git Accounts icon in the top bar
-# The app quits at once unless its icon is turned on and somebody is signed in.
+# The app quits at once unless its icon and its start at login are turned on and
+# somebody is signed in.
 Exec=tare-git-accounts --background
 Icon=dev.tareos.GitAccounts
 Terminal=false

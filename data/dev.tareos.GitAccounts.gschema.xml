@@ -4,7 +4,12 @@
     <key name="status-icon" type="b">
       <default>true</default>
       <summary>Show an icon in the top bar</summary>
-      <description>With the icon, Git Accounts keeps running in the background when its window is closed, and starts when the person logs in. Without it, closing the window quits.</description>
+      <description>With the icon, Git Accounts keeps running in the background when its window is closed. Without it, closing the window quits.</description>
+    </key>
+    <key name="start-at-login" type="b">
+      <default>true</default>
+      <summary>Start when the person logs in</summary>
+      <description>Git Accounts starts in the background, with its icon in the top bar and no window. This has no effect without the icon, or while no account is set up.</description>
     </key>
   </schema>
 </schemalist>

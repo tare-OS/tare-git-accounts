@@ -24,6 +24,8 @@ i18n.merge_file(
 )
 
 install_data(app_id + '.gschema.xml', install_dir : datadir / 'glib-2.0' / 'schemas')
+# Compiled here too, for the test that starts the app from the build folder.
+schemas = gnome.compile_schemas(depend_files : files(app_id + '.gschema.xml'))
 
 install_data('icons/hicolor/scalable/apps' / app_id + '.svg',
   install_dir : datadir / 'icons' / 'hicolor' / 'scalable' / 'apps')

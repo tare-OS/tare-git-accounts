@@ -11,6 +11,7 @@ struct _GaSettingsPage {
 
 	GaStatusItem	*item;
 	AdwActionRow	*icon_row;
+	GtkWidget	*login_row;
 };
 
 G_DEFINE_FINAL_TYPE (GaSettingsPage, ga_settings_page, ADW_TYPE_BIN)
@@ -23,8 +24,11 @@ update (GaSettingsPage *self)
 	/* The switch stays as it was set: it counts again where icons are shown. */
 	gtk_widget_set_sensitive (GTK_WIDGET (self->icon_row), shown);
 	adw_action_row_set_subtitle (self->icon_row,
-				     shown ? _("Keeps Git Accounts running in the background and starts it when you log in")
+				     shown ? _("Keeps Git Accounts running when you close its window")
 					   : _("Nothing on this computer shows status icons."));
+	/* Without the icon the app would start and end at once. */
+	gtk_widget_set_sensitive (self->login_row,
+				  shown && adw_switch_row_get_active (ADW_SWITCH_ROW (self->icon_row)));
 }
 
 static void
@@ -53,8 +57,9 @@ ga_settings_page_new (GSettings *settings,
 {
 	GaSettingsPage *self;
 	GtkWidget *page = adw_preferences_page_new ();
-	GtkWidget *bar = adw_preferences_group_new ();
+	GtkWidget *background = adw_preferences_group_new ();
 	GtkWidget *icon_row = adw_switch_row_new ();
+	GtkWidget *login_row = adw_switch_row_new ();
 	GtkWidget *last = adw_preferences_group_new ();
 	GtkWidget *reset_row = adw_action_row_new ();
 	GtkWidget *reset_button = gtk_button_new_from_icon_name ("user-trash-symbolic");
@@ -65,15 +70,23 @@ ga_settings_page_new (GSettings *settings,
 	self = g_object_new (GA_TYPE_SETTINGS_PAGE, NULL);
 	self->item = item != NULL ? g_object_ref (item) : NULL;
 	self->icon_row = ADW_ACTION_ROW (icon_row);
+	self->login_row = login_row;
 
-	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (bar), _("Top Bar"));
+	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (background), _("Background"));
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (icon_row), _("_Show Icon in the Top Bar"));
 	adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (icon_row), TRUE);
-	/* The page says itself when the switch can be used. */
+	/* The page says itself when the switches can be used. */
 	g_settings_bind (settings, "status-icon", icon_row, "active",
 			 G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_NO_SENSITIVITY);
-	adw_preferences_group_add (ADW_PREFERENCES_GROUP (bar), icon_row);
-	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (bar));
+	adw_preferences_group_add (ADW_PREFERENCES_GROUP (background), icon_row);
+
+	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (login_row), _("Start at _Login"));
+	adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (login_row), TRUE);
+	adw_action_row_set_subtitle (ADW_ACTION_ROW (login_row), _("Starts in the background, with only the icon"));
+	g_settings_bind (settings, "start-at-login", login_row, "active",
+			 G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_NO_SENSITIVITY);
+	adw_preferences_group_add (ADW_PREFERENCES_GROUP (background), login_row);
+	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (background));
 
 	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (reset_row), _("Full Reset"));
 	adw_action_row_set_subtitle (ADW_ACTION_ROW (reset_row),
@@ -92,6 +105,7 @@ ga_settings_page_new (GSettings *settings,
 	if (item != NULL)
 		g_signal_connect_object (item, "notify::watcher-present", G_CALLBACK (update), self,
 					 G_CONNECT_SWAPPED);
+	g_signal_connect_object (icon_row, "notify::active", G_CALLBACK (update), self, G_CONNECT_SWAPPED);
 	update (self);
 	return GTK_WIDGET (self);
 }
