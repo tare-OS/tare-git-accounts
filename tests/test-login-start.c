@@ -242,9 +242,11 @@ int
 main (int argc,
       char **argv)
 {
-	static const Start by_default = { NULL, one_profile, TRUE, FALSE };
-	static const Start login_off = { "start-at-login=false\n", one_profile, FALSE, FALSE };
-	static const Start icon_off = { "status-icon=false\n", one_profile, FALSE, FALSE };
+	/* Nobody has said yes yet. */
+	static const Start by_default = { NULL, one_profile, FALSE, FALSE };
+	static const Start login_on = { "start-at-login=true\n", one_profile, TRUE, FALSE };
+	static const Start icon_off = { "status-icon=false\nstart-at-login=true\n", one_profile, FALSE, FALSE };
+	static const Start login_on_nobody = { "start-at-login=true\n", NULL, FALSE, TRUE };
 	static const Start nobody = { NULL, NULL, FALSE, TRUE };
 	static const Start nobody_all_off = { "status-icon=false\nstart-at-login=false\n", NULL, FALSE, TRUE };
 	static const Start question_off = { "setup-reminder=false\n", NULL, FALSE, FALSE };
@@ -262,9 +264,10 @@ main (int argc,
 
 #define ADD(path, start) g_test_add (path, Fixture, start, set_up, test_start, tear_down)
 	ADD ("/login-start/default", &by_default);
-	ADD ("/login-start/login-off", &login_off);
+	ADD ("/login-start/login-on", &login_on);
 	ADD ("/login-start/icon-off", &icon_off);
 	ADD ("/login-start/no-profile", &nobody);
+	ADD ("/login-start/no-profile/login-on", &login_on_nobody);
 	ADD ("/login-start/no-profile/others-off", &nobody_all_off);
 	ADD ("/login-start/no-profile/question-off", &question_off);
 	ADD ("/login-start/unusable-file", &unusable);

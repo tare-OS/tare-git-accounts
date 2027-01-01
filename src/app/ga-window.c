@@ -20,6 +20,8 @@ struct _GaWindow {
 	AdwApplicationWindow parent_instance;
 
 	GaSession		*session;
+	GSettings		*settings;
+	GaStatusItem		*item;		/* NULL without a bus */
 
 	AdwNavigationSplitView	*split;
 	AdwNavigationPage	*content;
@@ -28,6 +30,7 @@ struct _GaWindow {
 	AdwBanner		*banner;
 	AdwDialog		*dialog;	/* over the window while the session is in a sign-in */
 	gboolean		 resetting;
+	gboolean		 asking_login;	/* whether to start at login */
 };
 
 G_DEFINE_FINAL_TYPE (GaWindow, ga_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -70,6 +73,51 @@ reset_done (GaWindow *self)
 }
 
 static void
+start_at_login_response_cb (GObject *source,
+			    GAsyncResult *result,
+			    gpointer user_data)
+{
+	g_autoptr(GaWindow) self = user_data;
+	const char *response = adw_alert_dialog_choose_finish (ADW_ALERT_DIALOG (source), result);
+
+	self->asking_login = FALSE;
+	/* A no is written too: what is written was asked. */
+	if (self->settings != NULL)
+		g_settings_set_boolean (self->settings, "start-at-login", g_strcmp0 (response, "start") == 0);
+}
+
+/* Asks whether to start at login, once: when somebody is set up, the icon can
+ * be seen, and neither the person nor the system's default has said it yet. */
+static void
+ask_start_at_login (GaWindow *self)
+{
+	g_autoptr(GVariant) answer = NULL;
+	AdwAlertDialog *dialog;
+
+	if (self->asking_login || self->resetting || self->dialog != NULL ||
+	    ga_session_get_state (self->session) != GA_STATE_SIGNED_IN ||
+	    ga_profile_store_get_profiles (ga_session_get_store (self->session))->len == 0)
+		return;
+	if (self->item == NULL || !ga_status_item_get_watcher_present (self->item) ||
+	    !g_settings_get_boolean (self->settings, "status-icon"))
+		return;
+	answer = g_settings_get_user_value (self->settings, "start-at-login");
+	if (answer != NULL || g_settings_get_boolean (self->settings, "start-at-login") ||
+	    !g_settings_is_writable (self->settings, "start-at-login"))
+		return;
+
+	self->asking_login = TRUE;
+	dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (
+		_("Start at Login?"),
+		_("Git Accounts can start in the background when you log in, with its icon in the top bar to switch accounts.")));
+	adw_alert_dialog_add_responses (dialog, "no", _("_Not Now"), "start", _("_Start at Login"), NULL);
+	adw_alert_dialog_set_response_appearance (dialog, "start", ADW_RESPONSE_SUGGESTED);
+	adw_alert_dialog_set_default_response (dialog, "start");
+	adw_alert_dialog_set_close_response (dialog, "no");
+	adw_alert_dialog_choose (dialog, GTK_WIDGET (self), NULL, start_at_login_response_cb, g_object_ref (self));
+}
+
+static void
 update (GaWindow *self)
 {
 	GaState state = ga_session_get_state (self->session);
@@ -104,6 +152,8 @@ update (GaWindow *self)
 		adw_banner_set_button_label (self->banner, NULL);
 	}
 	adw_banner_set_revealed (self->banner, (error != NULL && !wanted) || (error == NULL && problem != NULL));
+
+	ask_start_at_login (self);
 }
 
 static void
@@ -461,6 +511,8 @@ ga_window_dispose (GObject *object)
 	GaWindow *self = GA_WINDOW (object);
 
 	g_clear_object (&self->dialog);
+	g_clear_object (&self->item);
+	g_clear_object (&self->settings);
 	g_clear_object (&self->session);
 	G_OBJECT_CLASS (ga_window_parent_class)->dispose (object);
 }
@@ -496,9 +548,14 @@ ga_window_new (GtkApplication *application,
 			     "height-request", 294,
 			     NULL);
 	self->session = g_object_ref (session);
+	self->settings = g_object_ref (settings);
+	self->item = item != NULL ? g_object_ref (item) : NULL;
 	g_action_map_add_action_entries (G_ACTION_MAP (self), actions, G_N_ELEMENTS (actions), self);
 	build (self, settings, item);
 	g_signal_connect_object (session, "changed", G_CALLBACK (update), self, G_CONNECT_SWAPPED);
+	if (item != NULL)
+		g_signal_connect_object (item, "notify::watcher-present", G_CALLBACK (update), self,
+					 G_CONNECT_SWAPPED);
 	g_signal_connect (self, "notify::is-active", G_CALLBACK (active_cb), NULL);
 	g_signal_connect (self, "close-request", G_CALLBACK (close_request_cb), NULL);
 	update (self);
