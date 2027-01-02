@@ -77,7 +77,7 @@ Tare builds its package from that archive, pinned by version and SHA-256 in Tare
 
 Please report a problem in the [issue tracker](https://github.com/tare-OS/tare-git-accounts/issues). Say what you did, what happened and what you expected, which version you have (it is in the app's About window), and what the Diagnostics page says. Never paste a token.
 
-Please don't report a security problem in a public issue. Use GitHub's [private vulnerability reporting](https://github.com/tare-OS/tare-git-accounts/security/advisories/new), as the [security policy](SECURITY.md) says.
+Please don't report a security problem in a public issue. Use GitHub's [private vulnerability reporting](https://github.com/tare-OS/tare-git-accounts/security/advisories/new), as the [security policy](https://github.com/tare-OS/.github/blob/main/SECURITY.md) says.
 
 ## Use of AI
 
