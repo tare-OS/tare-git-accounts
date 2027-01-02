@@ -32,6 +32,11 @@
     <binary>tare-git-accounts</binary>
   </provides>
   <releases>
+    <release version="1.1.1" date="2027-01-02">
+      <description>
+        <p>Git Accounts works as before. Only its documentation changed.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2027-01-01">
       <description>
         <p>More control over how Git Accounts runs, and a way to start over:</p>
