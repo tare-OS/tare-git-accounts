@@ -6,6 +6,7 @@
 
 #include <glib/gi18n.h>
 
+#include "ga-avatars.h"
 #include "ga-diagnostics-page.h"
 #include "ga-error.h"
 #include "ga-profiles-page.h"
@@ -19,13 +20,19 @@ struct _GaWindow {
 	AdwApplicationWindow parent_instance;
 
 	GaSession		*session;
+	GSettings		*settings;
+	GaStatusItem		*item;		/* NULL without a bus */
 
 	AdwNavigationSplitView	*split;
 	AdwNavigationPage	*content;
 	GtkListBox		*pages_list;
+	GtkListBoxRow		*diagnostics_row;
+	GtkListBoxRow		*settings_row;
 	GtkStack		*stack;
 	AdwBanner		*banner;
 	AdwDialog		*dialog;	/* over the window while the session is in a sign-in */
+	gboolean		 resetting;
+	gboolean		 asking_login;	/* whether to start at login */
 };
 
 G_DEFINE_FINAL_TYPE (GaWindow, ga_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -55,12 +62,76 @@ dialog_closed_cb (AdwDialog *dialog,
 	ga_session_cancel (self->session);
 }
 
+/* The end of a reset. One that failed is said by the banner. */
+static void
+reset_done (GaWindow *self)
+{
+	self->resetting = FALSE;
+	if (ga_session_get_state (self->session) != GA_STATE_SIGNED_OUT || ga_session_get_error (self->session) != NULL)
+		return;
+	ga_avatars_forget ();
+	/* Where there is now only the sign-in: it shows that it was done. */
+	gtk_list_box_select_row (self->pages_list, gtk_list_box_get_row_at_index (self->pages_list, 0));
+}
+
+static void
+start_at_login_response_cb (GObject *source,
+			    GAsyncResult *result,
+			    gpointer user_data)
+{
+	g_autoptr(GaWindow) self = user_data;
+	const char *response = adw_alert_dialog_choose_finish (ADW_ALERT_DIALOG (source), result);
+
+	self->asking_login = FALSE;
+	/* A no is written too: what is written was asked. */
+	if (self->settings != NULL)
+		g_settings_set_boolean (self->settings, "start-at-login", g_strcmp0 (response, "start") == 0);
+}
+
+/* Asks whether to start at login, once: when somebody is set up, the icon can
+ * be seen, and neither the person nor the system's default has said it yet. */
+static void
+ask_start_at_login (GaWindow *self)
+{
+	g_autoptr(GVariant) answer = NULL;
+	AdwAlertDialog *dialog;
+
+	if (self->asking_login || self->resetting || self->dialog != NULL ||
+	    ga_session_get_state (self->session) != GA_STATE_SIGNED_IN ||
+	    ga_profile_store_get_profiles (ga_session_get_store (self->session))->len == 0)
+		return;
+	if (self->item == NULL || !ga_status_item_get_watcher_present (self->item) ||
+	    !g_settings_get_boolean (self->settings, "status-icon"))
+		return;
+	answer = g_settings_get_user_value (self->settings, "start-at-login");
+	if (answer != NULL || g_settings_get_boolean (self->settings, "start-at-login") ||
+	    !g_settings_is_writable (self->settings, "start-at-login"))
+		return;
+
+	self->asking_login = TRUE;
+	dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (
+		_("Start at Login?"),
+		_("Git Accounts can start in the background when you log in, with its icon in the top bar to switch accounts.")));
+	adw_alert_dialog_add_responses (dialog, "no", _("_Not Now"), "start", _("_Start at Login"), NULL);
+	adw_alert_dialog_set_response_appearance (dialog, "start", ADW_RESPONSE_SUGGESTED);
+	adw_alert_dialog_set_default_response (dialog, "start");
+	adw_alert_dialog_set_close_response (dialog, "no");
+	adw_alert_dialog_choose (dialog, GTK_WIDGET (self), NULL, start_at_login_response_cb, g_object_ref (self));
+}
+
 static void
 update (GaWindow *self)
 {
+	GaState state = ga_session_get_state (self->session);
+	GAction *reset = g_action_map_lookup_action (G_ACTION_MAP (self), "reset");
 	const GError *error = ga_session_get_error (self->session);
 	const char *problem = ga_profile_store_get_problem (ga_session_get_store (self->session));
 	gboolean wanted = ga_sign_in_dialog_wanted (self->session);
+
+	g_simple_action_set_enabled (G_SIMPLE_ACTION (reset), state == GA_STATE_SIGNED_IN ||
+				     state == GA_STATE_FOUND_ACCOUNT || state == GA_STATE_SIGNED_OUT);
+	if (self->resetting && state != GA_STATE_LOADING)
+		reset_done (self);
 
 	/* The sign-in is over the window for as long as the session is in one. */
 	if (wanted && self->dialog == NULL) {
@@ -83,6 +154,8 @@ update (GaWindow *self)
 		adw_banner_set_button_label (self->banner, NULL);
 	}
 	adw_banner_set_revealed (self->banner, (error != NULL && !wanted) || (error == NULL && problem != NULL));
+
+	ask_start_at_login (self);
 }
 
 static void
@@ -179,6 +252,51 @@ sign_out_cb (GSimpleAction *action,
 }
 
 static void
+reset_response_cb (GObject *source,
+		   GAsyncResult *result,
+		   gpointer user_data)
+{
+	g_autoptr(GaWindow) self = user_data;
+	const char *response = adw_alert_dialog_choose_finish (ADW_ALERT_DIALOG (source), result);
+
+	if (g_strcmp0 (response, "reset") == 0 && self->session != NULL)
+		self->resetting = ga_session_reset (self->session);
+}
+
+static void
+reset_cb (GSimpleAction *action,
+	  GVariant *parameter,
+	  gpointer user_data)
+{
+	GaWindow *self = user_data;
+	GPtrArray *accounts = ga_session_get_accounts (self->session);
+	g_autoptr(GString) body = g_string_new (NULL);
+	AdwAlertDialog *dialog;
+
+	if (accounts->len > 0) {
+		g_autoptr(GString) logins = g_string_new (NULL);
+
+		for (guint i = 0; i < accounts->len; i++) {
+			const GaAccount *account = g_ptr_array_index (accounts, i);
+
+			g_string_append_printf (logins, "%s%s", i > 0 ? ", " : "", account->login);
+		}
+		/* Translators: %s is the logins of one or more GitHub accounts. */
+		g_string_append_printf (body, _("Every GitHub account is signed out of GitHub CLI on this computer, also in the terminal, and its token is revoked: %s."),
+					logins->str);
+		g_string_append (body, "\n\n");
+	}
+	g_string_append (body, _("All profiles are removed, and the name and email are taken out of git’s global settings, also ones you set yourself. This cannot be undone."));
+
+	dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (_("Reset Git Accounts?"), body->str));
+	adw_alert_dialog_add_responses (dialog, "cancel", _("_Cancel"), "reset", _("_Reset"), NULL);
+	adw_alert_dialog_set_response_appearance (dialog, "reset", ADW_RESPONSE_DESTRUCTIVE);
+	adw_alert_dialog_set_default_response (dialog, "cancel");
+	adw_alert_dialog_set_close_response (dialog, "cancel");
+	adw_alert_dialog_choose (dialog, GTK_WIDGET (self), NULL, reset_response_cb, g_object_ref (self));
+}
+
+static void
 sign_in_cb (GSimpleAction *action,
 	    GVariant *parameter,
 	    gpointer user_data)
@@ -233,6 +351,38 @@ refresh_cb (GSimpleAction *action,
 	ga_session_refresh (GA_WINDOW (user_data)->session);
 }
 
+/* These two are for the keyboard alone. A shortcut works under a dialog too,
+ * where the page behind it is not to change. */
+static void
+next_profile_cb (GSimpleAction *action,
+		 GVariant *parameter,
+		 gpointer user_data)
+{
+	GaWindow *self = user_data;
+	const GaProfile *next = ga_session_get_next_profile (self->session);
+
+	if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self)) != NULL)
+		return;
+	/* Whose name and email the commits have from now on is to be seen, and
+	 * with no profile to go to, the page says why. */
+	ga_window_show_profiles (self);
+	if (next != NULL)
+		ga_session_switch (self->session, next->id);
+}
+
+static void
+settings_cb (GSimpleAction *action,
+	     GVariant *parameter,
+	     gpointer user_data)
+{
+	GaWindow *self = user_data;
+
+	if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self)) != NULL)
+		return;
+	gtk_list_box_select_row (self->pages_list, self->settings_row);
+	adw_navigation_split_view_set_show_content (self->split, TRUE);
+}
+
 /* What the pages' buttons do. The session ignores what makes no sense in
  * the state that it is in. */
 static const GActionEntry actions[] = {
@@ -242,7 +392,10 @@ static const GActionEntry actions[] = {
 	{ "change-identity", change_identity_cb, "s" },
 	{ "switch", switch_cb, "s" },
 	{ "sign-out", sign_out_cb, "s" },
+	{ "reset", reset_cb },
 	{ "refresh", refresh_cb },
+	{ "next-profile", next_profile_cb },
+	{ "settings", settings_cb },
 };
 
 static void
@@ -318,6 +471,7 @@ build_sidebar (GaWindow *self)
 	GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	g_autoptr(GMenu) menu = g_menu_new ();
 
+	g_menu_append (menu, _("_Keyboard Shortcuts"), "app.shortcuts");
 	g_menu_append (menu, _("_About Git Accounts"), "app.about");
 	g_menu_append (menu, _("_Quit"), "app.quit");
 	gtk_menu_button_set_icon_name (GTK_MENU_BUTTON (menu_button), "open-menu-symbolic");
@@ -373,10 +527,10 @@ build (GaWindow *self,
 
 	first = add_page (self, self->pages_list, "profiles", _("Profiles"), "system-users-symbolic",
 			  ga_profiles_page_new (self->session));
-	add_page (self, self->pages_list, "diagnostics", _("Diagnostics"), "checkbox-checked-symbolic",
-		  ga_diagnostics_page_new (self->session));
-	add_page (self, self->pages_list, "settings", _("Settings"), "preferences-system-symbolic",
-		  ga_settings_page_new (settings, item));
+	self->diagnostics_row = add_page (self, self->pages_list, "diagnostics", _("Diagnostics"),
+					  "checkbox-checked-symbolic", ga_diagnostics_page_new (self->session));
+	self->settings_row = add_page (self, self->pages_list, "settings", _("Settings"),
+				       "preferences-system-symbolic", ga_settings_page_new (settings, item));
 	gtk_list_box_select_row (self->pages_list, first);
 	/* A narrow window starts on the page, not on the list. */
 	adw_navigation_split_view_set_show_content (self->split, TRUE);
@@ -394,6 +548,8 @@ ga_window_dispose (GObject *object)
 	GaWindow *self = GA_WINDOW (object);
 
 	g_clear_object (&self->dialog);
+	g_clear_object (&self->item);
+	g_clear_object (&self->settings);
 	g_clear_object (&self->session);
 	G_OBJECT_CLASS (ga_window_parent_class)->dispose (object);
 }
@@ -424,16 +580,39 @@ ga_window_new (GtkApplication *application,
 			     "application", application,
 			     "title", _("Git Accounts"),
 			     "default-width", 880,
-			     "default-height", 620,
+			     "default-height", 680,
 			     "width-request", 360,
 			     "height-request", 294,
 			     NULL);
 	self->session = g_object_ref (session);
+	self->settings = g_object_ref (settings);
+	self->item = item != NULL ? g_object_ref (item) : NULL;
 	g_action_map_add_action_entries (G_ACTION_MAP (self), actions, G_N_ELEMENTS (actions), self);
 	build (self, settings, item);
 	g_signal_connect_object (session, "changed", G_CALLBACK (update), self, G_CONNECT_SWAPPED);
+	if (item != NULL)
+		g_signal_connect_object (item, "notify::watcher-present", G_CALLBACK (update), self,
+					 G_CONNECT_SWAPPED);
 	g_signal_connect (self, "notify::is-active", G_CALLBACK (active_cb), NULL);
 	g_signal_connect (self, "close-request", G_CALLBACK (close_request_cb), NULL);
 	update (self);
 	return self;
+}
+
+void
+ga_window_show_profiles (GaWindow *self)
+{
+	g_return_if_fail (GA_IS_WINDOW (self));
+
+	gtk_list_box_select_row (self->pages_list, gtk_list_box_get_row_at_index (self->pages_list, 0));
+	adw_navigation_split_view_set_show_content (self->split, TRUE);
+}
+
+void
+ga_window_show_diagnostics (GaWindow *self)
+{
+	g_return_if_fail (GA_IS_WINDOW (self));
+
+	gtk_list_box_select_row (self->pages_list, self->diagnostics_row);
+	adw_navigation_split_view_set_show_content (self->split, TRUE);
 }

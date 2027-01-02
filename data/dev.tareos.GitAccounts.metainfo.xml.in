@@ -7,7 +7,7 @@
   <summary>Sign in to GitHub and set up git</summary>
   <description>
     <p>Git Accounts signs you in to GitHub and leaves git ready to use: after it, pushing and pulling over HTTPS ask for no password, and your commits carry your name and email.</p>
-    <p>You sign in through the browser, with a one-time code that the window shows. Git Accounts then offers your name and the private email address that GitHub gives every account, and never replaces a name or email that git already has without asking. It keeps no password itself: the GitHub CLI holds the sign-in, in the keyring.</p>
+    <p>You sign in through the browser, with a one-time code that the window shows. Git Accounts then offers your name and a choice of email, the private address that GitHub gives every account or your own, and never replaces a name or email that git already has without asking. It keeps no password itself: the GitHub CLI holds the sign-in, in the keyring.</p>
     <p>You can sign in more than one account, such as a personal and a work one, and switch between them. A switch changes the account that GitHub’s tools use and the name and email of your commits together, for the whole computer.</p>
     <p>An icon in the top bar shows which account is in use, and its menu switches to another. Git Accounts can also check a repository: whose name and email a commit there would have, and who a push would be made as.</p>
   </description>
@@ -32,6 +32,24 @@
     <binary>tare-git-accounts</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2027-01-01">
+      <description>
+        <p>More control over how Git Accounts runs, and a way to start over:</p>
+        <ul>
+          <li>Git Accounts starts at login only if you say yes. It asks once an account is set up, and Settings has a switch for it.</li>
+          <li>When it starts at login, it checks git and notifies you if something needs attention. You can turn that off in Settings.</li>
+          <li>While it runs in the background, it notifies you if a GitHub sign-in expires. You can turn that off in Settings.</li>
+          <li>If no account is set up, a notification at login asks once whether to set up git and GitHub.</li>
+          <li>A full reset signs out every GitHub account, removes the profiles and takes your name and email out of git.</li>
+          <li>You can choose between GitHub’s private address and your own email for your commits, also when yours is not public. Signing in now asks GitHub for permission to read your email addresses.</li>
+          <li>You can set the name and email of your commits without signing in to GitHub.</li>
+          <li>When you are offline, Git Accounts no longer says that your sign-in expired, and you can still switch accounts.</li>
+          <li>New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 checks the accounts again, and Ctrl+Shift+P switches to the next profile.</li>
+          <li>The window opens tall enough for the Diagnostics page.</li>
+          <li>Git Accounts is translated into many languages.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-31">
       <description>
         <p>The first release: GitHub accounts signed in from the window, with git set up to use the one you choose, and a switch between them.</p>

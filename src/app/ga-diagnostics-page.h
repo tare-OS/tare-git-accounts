@@ -18,7 +18,7 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (GaDiagnosticsPage, ga_diagnostics_page, GA, DIAGNOSTICS_PAGE, AdwBin)
 
 GtkWidget	*ga_diagnostics_page_new	(GaSession	*session);
-/* Checks a folder, as "Check a Repository…" does with the one that was
+/* Checks a folder, as the folder button does with the one that was
  * chosen. */
 void		 ga_diagnostics_page_check	(GaDiagnosticsPage	*self,
 						 const char		*folder);

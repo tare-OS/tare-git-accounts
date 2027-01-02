@@ -1,0 +1,1232 @@
+# Turkish translation of Git Accounts.
+# This file is distributed under the same license as the tare-git-accounts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-git-accounts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
+"PO-Revision-Date: 2027-01-01 12:00+0000\n"
+"Last-Translator: Tare\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
+msgid "Git Accounts"
+msgstr "Git Accounts"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:4
+msgid "Show the Git Accounts icon in the top bar"
+msgstr "Git Accounts simgesini üst çubukta göster"
+
+#: data/dev.tareos.GitAccounts.desktop.in:4
+msgid "GitHub Sign-In"
+msgstr "GitHub Girişi"
+
+#: data/dev.tareos.GitAccounts.desktop.in:5
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:7
+msgid "Sign in to GitHub and set up git"
+msgstr "GitHub’a giriş yapın ve git’i yapılandırın"
+
+#. Translators: search terms to find this app. Do not translate or localize the semicolons. The list must end with a semicolon.
+#: data/dev.tareos.GitAccounts.desktop.in:7
+msgid "git;github;gh;account;identity;sign in;login;commit;"
+msgstr "git;github;gh;hesap;kimlik;giriş yap;oturum aç;commit;"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:6
+msgid "Show an icon in the top bar"
+msgstr "Üst çubukta simge göster"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:7
+msgid ""
+"With the icon, Git Accounts keeps running in the background when its window "
+"is closed. Without it, closing the window quits."
+msgstr ""
+"Simge varken Git Accounts, penceresi kapatıldığında arka planda çalışmayı "
+"sürdürür. Simge yokken pencereyi kapatmak uygulamadan çıkar."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:11
+msgid "Start when the person logs in"
+msgstr "Kişi bilgisayarda oturum açtığında başlat"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:12
+msgid ""
+"Git Accounts starts in the background, with its icon in the top bar and no "
+"window. This has no effect without the icon, or while no account is set up. "
+"While nobody has set it, the window asks once an account is set up."
+msgstr ""
+"Git Accounts arka planda, üst çubuktaki simgesiyle ve penceresiz başlar. "
+"Simge yokken veya hiçbir hesap yapılandırılmamışken bunun etkisi yoktur. "
+"Bunu kimse ayarlamamışken, bir hesap yapılandırılır yapılandırılmaz pencere "
+"sorar."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:16
+msgid "Check git when starting at login"
+msgstr "Oturum açılışında başlarken git’i denetle"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:17
+msgid ""
+"Git Accounts sends a notification if git is not installed, has no name or "
+"email, or does not use GitHub CLI for github.com. This has no effect unless "
+"it starts at login."
+msgstr ""
+"Git kurulu değilse, adı veya e-postası yoksa ya da github.com için GitHub "
+"CLI kullanmıyorsa Git Accounts bildirim gönderir. Uygulama oturum açılışında "
+"başlamıyorsa bunun etkisi yoktur."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:21
+msgid "Warn when a GitHub sign-in expires"
+msgstr "GitHub girişinin süresi dolduğunda uyar"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:22
+msgid ""
+"While Git Accounts runs in the background, it asks GitHub once an hour "
+"whether it still takes the sign-in of each profile, and sends a notification "
+"if not. This has no effect without the icon."
+msgstr ""
+"Git Accounts arka planda çalışırken saatte bir GitHub’a her profilin "
+"girişini hâlâ kabul edip etmediğini sorar ve kabul etmiyorsa bildirim "
+"gönderir. Simge yokken bunun etkisi yoktur."
+
+#: data/dev.tareos.GitAccounts.gschema.xml:26
+msgid "Ask a new user whether to set up git and GitHub"
+msgstr ""
+"Yeni kullanıcıya git ve GitHub’ı yapılandırmak isteyip istemediğini sor"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:27
+msgid ""
+"At login, one notification asks it if no account is set up. Git Accounts "
+"then turns this off, so that it does not ask again. The window has no switch "
+"for it."
+msgstr ""
+"Bilgisayarda oturum açıldığında, hiçbir hesap yapılandırılmamışsa bunu tek "
+"bir bildirim sorar. Git Accounts daha sonra yeniden sormamak için bunu "
+"kapatır. Pencerede bunun için bir anahtar yoktur."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:9
+msgid ""
+"Git Accounts signs you in to GitHub and leaves git ready to use: after it, "
+"pushing and pulling over HTTPS ask for no password, and your commits carry "
+"your name and email."
+msgstr ""
+"Git Accounts, GitHub’a giriş yapmanızı sağlar ve git’i kullanıma hazır "
+"bırakır: sonrasında HTTPS üzerinden push ve pull parola sormaz, "
+"commit’leriniz de adınızı ve e-postanızı taşır."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:10
+msgid ""
+"You sign in through the browser, with a one-time code that the window shows. "
+"Git Accounts then offers your name and a choice of email, the private "
+"address that GitHub gives every account or your own, and never replaces a "
+"name or email that git already has without asking. It keeps no password "
+"itself: the GitHub CLI holds the sign-in, in the keyring."
+msgstr ""
+"Girişi tarayıcıda, pencerenin gösterdiği tek kullanımlık kodla yaparsınız. "
+"Ardından Git Accounts adınızı önerir ve e-posta için GitHub’ın her hesaba "
+"verdiği gizli adres ile kendi adresiniz arasında seçim sunar; git’te zaten "
+"bulunan bir adı veya e-postayı sormadan asla değiştirmez. Kendisi parola "
+"saklamaz: girişi GitHub CLI, anahtarlıkta tutar."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:11
+msgid ""
+"You can sign in more than one account, such as a personal and a work one, "
+"and switch between them. A switch changes the account that GitHub’s tools "
+"use and the name and email of your commits together, for the whole computer."
+msgstr ""
+"Kişisel ve iş hesabı gibi birden çok hesapla giriş yapabilir ve aralarında "
+"geçiş yapabilirsiniz. Geçiş, GitHub araçlarının kullandığı hesabı ve "
+"commit’lerinizin adını ve e-postasını tüm bilgisayar için birlikte "
+"değiştirir."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:12
+msgid ""
+"An icon in the top bar shows which account is in use, and its menu switches "
+"to another. Git Accounts can also check a repository: whose name and email a "
+"commit there would have, and who a push would be made as."
+msgstr ""
+"Üst çubuktaki simge hangi hesabın kullanıldığını gösterir, menüsü de başka "
+"bir hesaba geçirir. Git Accounts bir depoyu da denetleyebilir: oradaki bir "
+"commit’in kimin adını ve e-postasını taşıyacağını ve push’un kimin adına "
+"yapılacağını gösterir."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:17
+msgid "Tare"
+msgstr "Tare"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:37
+msgid "More control over how Git Accounts runs, and a way to start over:"
+msgstr ""
+"Git Accounts uygulamasının çalışması üzerinde daha çok denetim ve baştan "
+"başlamanın bir yolu:"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:39
+msgid ""
+"Git Accounts starts at login only if you say yes. It asks once an account is "
+"set up, and Settings has a switch for it."
+msgstr ""
+"Git Accounts, bilgisayarda oturum açıldığında yalnızca siz evet derseniz "
+"başlar. Bir hesap yapılandırılır yapılandırılmaz sorar; Ayarlar’da da bunun "
+"için bir anahtar vardır."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:40
+msgid ""
+"When it starts at login, it checks git and notifies you if something needs "
+"attention. You can turn that off in Settings."
+msgstr ""
+"Oturum açılışında başladığında git’i denetler ve ilgilenilmesi gereken bir "
+"şey varsa size bildirir. Bunu Ayarlar’dan kapatabilirsiniz."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:41
+msgid ""
+"While it runs in the background, it notifies you if a GitHub sign-in "
+"expires. You can turn that off in Settings."
+msgstr ""
+"Arka planda çalışırken, bir GitHub girişinin süresi dolarsa size bildirir. "
+"Bunu Ayarlar’dan kapatabilirsiniz."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:42
+msgid ""
+"If no account is set up, a notification at login asks once whether to set up "
+"git and GitHub."
+msgstr ""
+"Hiçbir hesap yapılandırılmamışsa, bilgisayarda oturum açıldığında bir "
+"bildirim git ve GitHub’ı yapılandırmak isteyip istemediğinizi bir kez sorar."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:43
+msgid ""
+"A full reset signs out every GitHub account, removes the profiles and takes "
+"your name and email out of git."
+msgstr ""
+"Tam sıfırlama tüm GitHub hesaplarından çıkış yapar, profilleri kaldırır ve "
+"adınızı ve e-postanızı git’ten siler."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:44
+msgid ""
+"You can choose between GitHub’s private address and your own email for your "
+"commits, also when yours is not public. Signing in now asks GitHub for "
+"permission to read your email addresses."
+msgstr ""
+"Commit’leriniz için GitHub’ın gizli adresi ile kendi e-postanız arasında "
+"seçim yapabilirsiniz; e-postanız herkese açık olmasa da. Giriş yaparken "
+"artık GitHub’dan e-posta adreslerinizi okuma izni istenir."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:45
+msgid ""
+"You can set the name and email of your commits without signing in to GitHub."
+msgstr ""
+"Commit’lerinizin adını ve e-postasını GitHub’a giriş yapmadan "
+"ayarlayabilirsiniz."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid ""
+"When you are offline, Git Accounts no longer says that your sign-in expired, "
+"and you can still switch accounts."
+msgstr ""
+"Çevrim dışıyken Git Accounts artık girişinizin süresinin dolduğunu söylemez "
+"ve yine de hesaplar arasında geçiş yapabilirsiniz."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"Yeni klavye kısayolları: Ctrl+W pencereyi kapatır, Ctrl+, Ayarlar’ı açar, F5 "
+"hesapları yeniden denetler, Ctrl+Shift+P sonraki profile geçer."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+msgid "The window opens tall enough for the Diagnostics page."
+msgstr "Pencere, Tanılama sayfası için yeterli yükseklikte açılır."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
+msgid "Git Accounts is translated into many languages."
+msgstr "Git Accounts birçok dile çevrildi."
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
+msgid ""
+"The first release: GitHub accounts signed in from the window, with git set "
+"up to use the one you choose, and a switch between them."
+msgstr ""
+"İlk sürüm: pencereden giriş yapılan GitHub hesapları, seçtiğiniz hesabı "
+"kullanacak biçimde yapılandırılan git ve hesaplar arasında geçiş."
+
+#: src/app/ga-application.c:123
+msgid "GitHub sign-in expired"
+msgstr "GitHub girişinin süresi doldu"
+
+#. Translators: %s is the login of a GitHub account, or several with commas between them.
+#: src/app/ga-application.c:125
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to push and pull."
+msgstr ""
+"GitHub girişi artık kabul edilmiyor: %s. Push ve pull yapmak için yeniden "
+"giriş yapın."
+
+#. Translators: an entry of the top-bar menu: a person's name, then their GitHub login.
+#: src/app/ga-application.c:235
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#: src/app/ga-application.c:247
+msgid "Sign In…"
+msgstr "Giriş Yap…"
+
+#: src/app/ga-application.c:252
+msgid "Open Git Accounts"
+msgstr "Git Accounts Uygulamasını Aç"
+
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
+msgid "Quit"
+msgstr "Çık"
+
+#. The icon in the top bar is Git's logo: its licence asks that its
+#. * author is named, and its owners that nobody is led to think that
+#. * this is their app.
+#: src/app/ga-application.c:393
+msgid "Top-Bar Icon"
+msgstr "Üst Çubuk Simgesi"
+
+#: src/app/ga-application.c:394
+msgid ""
+"Licensed under the Creative Commons Attribution 3.0 Unported License: "
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Shown in one colour. Git and the Git logo are trademarks of Software Freedom "
+"Conservancy, held for the Git project. Git Accounts is not part of the Git "
+"project and is not endorsed by it."
+msgstr ""
+"Creative Commons Attribution 3.0 Unported lisansı ile lisanslanmıştır: "
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Tek renkte gösterilmiştir. Git ve Git logosu, Software Freedom Conservancy "
+"kuruluşunun Git projesi adına elinde tuttuğu ticari markalarıdır. Git "
+"Accounts, Git projesinin parçası değildir ve proje tarafından "
+"desteklenmemektedir."
+
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "Profiller"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "Sonraki Profile Geç"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "Yeniden Denetle"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "Genel"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "Pencereyi Kapat"
+
+#: src/app/ga-application.c:595
+msgid "Set up git and GitHub?"
+msgstr "Git ve GitHub yapılandırılsın mı?"
+
+#: src/app/ga-application.c:596
+msgid ""
+"Sign in once, and git is ready to push and puts your name on your commits."
+msgstr ""
+"Bir kez giriş yapın; git push için hazır olsun ve commit’lerinize adınızı "
+"koysun."
+
+#: src/app/ga-application.c:597
+msgid "Set Up"
+msgstr "Yapılandır"
+
+#: src/app/ga-application.c:617
+msgid "Git needs attention"
+msgstr "Git ilgilenmenizi gerektiriyor"
+
+#: src/app/ga-application.c:637
+msgid ""
+"It does not use GitHub CLI for github.com, so a push may ask for a password."
+msgstr ""
+"github.com için GitHub CLI kullanmıyor, bu yüzden push parola sorabilir."
+
+#: src/app/ga-application.c:655
+msgid "It has no email for your commits."
+msgstr "Commit’leriniz için e-postası yok."
+
+#: src/app/ga-application.c:656
+msgid "It has no name for your commits."
+msgstr "Commit’leriniz için adı yok."
+
+#: src/app/ga-application.c:657
+msgid "It has no name and no email for your commits."
+msgstr "Commit’leriniz için adı ve e-postası yok."
+
+#: src/app/ga-application.c:745
+msgid "Start without a window, for the icon in the top bar"
+msgstr "Üst çubuktaki simge için penceresiz başlat"
+
+#: src/app/ga-diagnostics-page.c:63
+msgid "In order"
+msgstr "Sorunsuz"
+
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:594
+msgid "Warning"
+msgstr "Uyarı"
+
+#: src/app/ga-diagnostics-page.c:65
+msgid "Problem"
+msgstr "Sorun"
+
+#: src/app/ga-diagnostics-page.c:66
+msgid "Information"
+msgstr "Bilgi"
+
+#. Translators: %s is a version number, such as 2.53.0.
+#: src/app/ga-diagnostics-page.c:96
+#, c-format
+msgid "Version %s"
+msgstr "Sürüm %s"
+
+#: src/app/ga-diagnostics-page.c:108
+msgid "Looking for git…"
+msgstr "Git aranıyor…"
+
+#: src/app/ga-diagnostics-page.c:109
+msgid "Looking for GitHub CLI…"
+msgstr "GitHub CLI aranıyor…"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Git is not installed"
+msgstr "Git kurulu değil"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Install the package “git”."
+msgstr "“git” paketini kurun."
+
+#: src/app/ga-diagnostics-page.c:118
+msgid "Git is installed"
+msgstr "Git kurulu"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "GitHub CLI is not installed"
+msgstr "GitHub CLI kurulu değil"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "Install the package “gh”."
+msgstr "“gh” paketini kurun."
+
+#: src/app/ga-diagnostics-page.c:122
+msgid "GitHub CLI is installed"
+msgstr "GitHub CLI kurulu"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no email for commits there"
+msgstr "Git’te oradaki commit’ler için e-posta yok"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no name for commits there"
+msgstr "Git’te oradaki commit’ler için ad yok"
+
+#: src/app/ga-diagnostics-page.c:156
+msgid "Git refuses to commit without one."
+msgstr "Git bu olmadan commit yapmayı reddeder."
+
+#. Translators: a name, as git writes it in a commit.
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Email: %s"
+msgstr "E-posta: %s"
+
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Name: %s"
+msgstr "Ad: %s"
+
+#: src/app/ga-diagnostics-page.c:162
+msgid "From this repository’s own settings"
+msgstr "Bu deponun kendi ayarlarından"
+
+#. Translators: %s is the path of a file of git's settings.
+#: src/app/ga-diagnostics-page.c:165
+#, c-format
+msgid "From %s"
+msgstr "Kaynak: %s"
+
+#: src/app/ga-diagnostics-page.c:177
+msgid "The profile in use has no email."
+msgstr "Kullanılan profilin e-postası yok."
+
+#: src/app/ga-diagnostics-page.c:178
+msgid "The profile in use has no name."
+msgstr "Kullanılan profilin adı yok."
+
+#: src/app/ga-diagnostics-page.c:181
+msgid "Not the email of the profile in use."
+msgstr "Kullanılan profilin e-postası değil."
+
+#: src/app/ga-diagnostics-page.c:182
+msgid "Not the name of the profile in use."
+msgstr "Kullanılan profilin adı değil."
+
+#: src/app/ga-diagnostics-page.c:201
+msgid "No repository was checked"
+msgstr "Hiçbir depo denetlenmedi"
+
+#: src/app/ga-diagnostics-page.c:202
+msgid ""
+"A check says whose name and email a commit there would have, and who a push "
+"would be made as."
+msgstr ""
+"Denetim, oradaki bir commit’in kimin adını ve e-postasını taşıyacağını ve "
+"push’un kimin adına yapılacağını söyler."
+
+#: src/app/ga-diagnostics-page.c:208
+msgid "The folder could not be checked"
+msgstr "Klasör denetlenemedi"
+
+#: src/app/ga-diagnostics-page.c:211
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#: src/app/ga-diagnostics-page.c:215
+msgid "Not in a git repository"
+msgstr "Git deposunda değil"
+
+#: src/app/ga-diagnostics-page.c:218
+msgid "A git repository"
+msgstr "Bir git deposu"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "No remote"
+msgstr "Uzak depo yok"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "There is nowhere to push to."
+msgstr "Push yapılacak bir yer yok."
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:232
+#, c-format
+msgid "%s. Git uses what the address has, and may not ask GitHub CLI."
+msgstr "%s. Git adreste olanı kullanır ve GitHub CLI aracına sormayabilir."
+
+#: src/app/ga-diagnostics-page.c:234
+msgid "The remote’s address has an account of its own"
+msgstr "Uzak deponun adresinde ayrı bir hesap var"
+
+#: src/app/ga-diagnostics-page.c:237
+msgid "No account is signed in for pushes"
+msgstr "Push için giriş yapılmış hesap yok"
+
+#. The line of git's use of gh says the rest.
+#: src/app/ga-diagnostics-page.c:241
+msgid "A remote of github.com over HTTPS"
+msgstr "HTTPS üzerinden github.com’daki bir uzak depo"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:245
+#, c-format
+msgid "Pushes are made as %s"
+msgstr "Push’lar %s olarak yapılıyor"
+
+#: src/app/ga-diagnostics-page.c:251
+msgid "Pushes use an SSH key, and not this sign-in"
+msgstr "Push’lar bu girişi değil, bir SSH anahtarını kullanıyor"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:256
+#, c-format
+msgid "%s. This sign-in is not used there."
+msgstr "%s. Bu giriş orada kullanılmıyor."
+
+#: src/app/ga-diagnostics-page.c:257
+msgid "The remote is not on github.com"
+msgstr "Uzak depo github.com’da değil"
+
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:594
+msgid "Check a Repository"
+msgstr "Depo Denetle"
+
+#: src/app/ga-diagnostics-page.c:352
+msgid "_Check"
+msgstr "_Denetle"
+
+#: src/app/ga-diagnostics-page.c:420 src/app/ga-profiles-page.c:166
+msgid "No account is signed in"
+msgstr "Giriş yapılmış hesap yok"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:424
+#, c-format
+msgid "Signed in to GitHub as %s"
+msgstr "GitHub’a %s olarak giriş yapıldı"
+
+#: src/app/ga-diagnostics-page.c:428
+msgid "The sign-in is no longer valid"
+msgstr "Giriş artık geçerli değil"
+
+#: src/app/ga-diagnostics-page.c:432
+msgid "GitHub could not be reached to check the sign-in."
+msgstr "Girişi denetlemek için GitHub’a ulaşılamadı."
+
+#: src/app/ga-diagnostics-page.c:436
+msgid "The sign-in is kept in the keyring"
+msgstr "Giriş anahtarlıkta saklanıyor"
+
+#: src/app/ga-diagnostics-page.c:442
+#, c-format
+msgid "It is kept in %s. Anyone who can read your files can use your account."
+msgstr ""
+"Saklandığı yer: %s. Dosyalarınızı okuyabilen herkes hesabınızı kullanabilir."
+
+#: src/app/ga-diagnostics-page.c:444
+msgid "The sign-in is not in the keyring"
+msgstr "Giriş anahtarlıkta değil"
+
+#: src/app/ga-diagnostics-page.c:445
+msgid "Anyone who can read your files can use your account."
+msgstr "Dosyalarınızı okuyabilen herkes hesabınızı kullanabilir."
+
+#: src/app/ga-diagnostics-page.c:451
+msgid "Git uses GitHub CLI for github.com"
+msgstr "Git, github.com için GitHub CLI kullanıyor"
+
+#: src/app/ga-diagnostics-page.c:452
+msgid "Pushing and pulling over HTTPS ask for no password."
+msgstr "HTTPS üzerinden push ve pull parola sormaz."
+
+#: src/app/ga-diagnostics-page.c:454 src/app/ga-diagnostics-page.c:457
+#: src/app/ga-profiles-page.c:587
+msgid "Git is not set up to use GitHub CLI"
+msgstr "Git, GitHub CLI kullanacak biçimde yapılandırılmamış"
+
+#: src/app/ga-diagnostics-page.c:455 src/app/ga-profiles-page.c:588
+msgid "Pushing over HTTPS will ask for a password."
+msgstr "HTTPS üzerinden push parola soracak."
+
+#: src/app/ga-diagnostics-page.c:458
+msgid "Signing in sets it up."
+msgstr "Giriş yapmak bunu yapılandırır."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:470 src/app/ga-profiles-page.c:204
+#, c-format
+msgid "Use %s’s Name and Email"
+msgstr "%s Hesabının Adını ve E-postasını Kullan"
+
+#: src/app/ga-diagnostics-page.c:474 src/app/ga-profiles-page.c:415
+msgid "Use This Account"
+msgstr "Bu Hesabı Kullan"
+
+#: src/app/ga-diagnostics-page.c:479
+msgid "Git and GitHub CLI are not on the same account"
+msgstr "Git ve GitHub CLI aynı hesapta değil"
+
+#: src/app/ga-diagnostics-page.c:489
+msgid "Commits have a name and an email"
+msgstr "Commit’lerin adı ve e-postası var"
+
+#: src/app/ga-diagnostics-page.c:492
+msgid "Git has no name and no email for commits"
+msgstr "Git’te commit’ler için ad ve e-posta yok"
+
+#: src/app/ga-diagnostics-page.c:493
+msgid "Git has no name for commits"
+msgstr "Git’te commit’ler için ad yok"
+
+#: src/app/ga-diagnostics-page.c:494
+msgid "Git has no email for commits"
+msgstr "Git’te commit’ler için e-posta yok"
+
+#: src/app/ga-diagnostics-page.c:495
+msgid "Git refuses to commit without them."
+msgstr "Git bunlar olmadan commit yapmayı reddeder."
+
+#: src/app/ga-diagnostics-page.c:566
+msgid "Tools"
+msgstr "Araçlar"
+
+#: src/app/ga-diagnostics-page.c:576
+msgid "Account and Git"
+msgstr "Hesap ve Git"
+
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:562
+msgid "Sign In _Again"
+msgstr "_Yeniden Giriş Yap"
+
+#: src/app/ga-diagnostics-page.c:579 src/app/ga-profiles-page.c:605
+msgid "Set _Up"
+msgstr "Ya_pılandır"
+
+#: src/app/ga-diagnostics-page.c:580
+msgid "_Change…"
+msgstr "_Değiştir…"
+
+#: src/app/ga-diagnostics-page.c:585
+msgid "Repository"
+msgstr "Depo"
+
+#: src/app/ga-identity-page.c:149
+msgid "From GitHub, and keeps your own address private"
+msgstr "GitHub’dan gelir ve kendi adresinizi gizli tutar"
+
+#: src/app/ga-identity-page.c:151
+msgid "Your public email on GitHub"
+msgstr "GitHub’daki herkese açık e-postanız"
+
+#: src/app/ga-identity-page.c:152
+msgid "Your own email on GitHub, which anyone can then see in your commits"
+msgstr ""
+"GitHub’daki kendi e-postanız; bu durumda onu commit’lerinizde herkes "
+"görebilir"
+
+#: src/app/ga-identity-page.c:162
+msgid "Keep what git has now"
+msgstr "Git’te şu an olanı koru"
+
+#: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
+msgid "_Cancel"
+msgstr "İ_ptal"
+
+#: src/app/ga-identity-page.c:187
+msgid "Keep what the profile has now"
+msgstr "Profilde şu an olanı koru"
+
+#: src/app/ga-identity-page.c:193
+msgid "Git writes this name and email in every commit you make."
+msgstr "Git bu adı ve e-postayı yaptığınız her commit’e yazar."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:196
+#, c-format
+msgid ""
+"The name and email of %s. Git writes them in every commit you make once you "
+"switch to this profile."
+msgstr ""
+"%s hesabının adı ve e-postası. Bu profile geçtikten sonra git bunları "
+"yaptığınız her commit’e yazar."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:201
+#, c-format
+msgid ""
+"Signed in as %s. Git writes this name and email in every commit you make."
+msgstr ""
+"%s olarak giriş yapıldı. Git bu adı ve e-postayı yaptığınız her commit’e "
+"yazar."
+
+#: src/app/ga-identity-page.c:204
+msgid "Your Git Identity"
+msgstr "Git Kimliğiniz"
+
+#. The name: what there is is kept unless the person chooses the other.
+#: src/app/ga-identity-page.c:211 src/app/ga-identity-page.c:221
+msgid "Name"
+msgstr "Ad"
+
+#: src/app/ga-identity-page.c:218
+msgid "Another name"
+msgstr "Başka bir ad"
+
+#. The email: git's, then GitHub's private address, then the account's
+#. * own, then the public one, then any other.
+#: src/app/ga-identity-page.c:230 src/app/ga-identity-page.c:255
+msgid "Email"
+msgstr "E-posta"
+
+#: src/app/ga-identity-page.c:253
+msgid "Another address"
+msgstr "Başka bir adres"
+
+#: src/app/ga-identity-page.c:266
+msgid "_Apply"
+msgstr "_Uygula"
+
+#. Translators: a name, an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:132
+#, c-format
+msgid "Commits use %s <%s>, which is not %s’s."
+msgstr "Commit’ler %s <%s> kullanıyor; bu, %s hesabına ait değil."
+
+#. Translators: a name or an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:136
+#, c-format
+msgid "Commits use %s, which is not %s’s."
+msgstr "Commit’ler %s kullanıyor; bu, %s hesabına ait değil."
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-profiles-page.c:139
+#, c-format
+msgid "Git has no name and email for commits, and so not %s’s."
+msgstr ""
+"Git’te commit’ler için ad ve e-posta yok, dolayısıyla %s hesabınınki de yok."
+
+#. Translators: a name, then an email address.
+#: src/app/ga-profiles-page.c:165
+#, c-format
+msgid "Commits use %s <%s>."
+msgstr "Commit’ler %s <%s> kullanıyor."
+
+#: src/app/ga-profiles-page.c:168
+msgid "Git and the GitHub CLI on this computer will use your account."
+msgstr "Bu bilgisayardaki git ve GitHub CLI hesabınızı kullanacak."
+
+#: src/app/ga-profiles-page.c:170 src/app/ga-profiles-page.c:276
+msgid "_Change Name and Email…"
+msgstr "Adı ve E-postayı _Değiştir…"
+
+#: src/app/ga-profiles-page.c:170
+msgid "Only Set _Name and Email…"
+msgstr "Yalnızca _Adı ve E-postayı Ayarla…"
+
+#: src/app/ga-profiles-page.c:173
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "GitHub CLI ile giriş yapıldı, burada henüz yapılandırılmadı."
+
+#: src/app/ga-profiles-page.c:174 src/app/ga-profiles-page.c:407
+msgid "Not set up"
+msgstr "Yapılandırılmadı"
+
+#: src/app/ga-profiles-page.c:183
+msgid "Sign-in expired"
+msgstr "Girişin süresi doldu"
+
+#: src/app/ga-profiles-page.c:185 src/app/ga-profiles-page.c:384
+msgid "Active"
+msgstr "Etkin"
+
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
+msgid "_Sign Out"
+msgstr "Çıkış _Yap"
+
+#: src/app/ga-profiles-page.c:281
+msgid "Profile Menu"
+msgstr "Profil Menüsü"
+
+#: src/app/ga-profiles-page.c:281
+msgid "Account Menu"
+msgstr "Hesap Menüsü"
+
+#: src/app/ga-profiles-page.c:296
+msgid "Switching"
+msgstr "Geçiliyor"
+
+#: src/app/ga-profiles-page.c:329
+msgid "Profile"
+msgstr "Profil"
+
+#: src/app/ga-profiles-page.c:329
+msgid "Commits as"
+msgstr "Commit kimliği"
+
+#: src/app/ga-profiles-page.c:329
+msgid "Status"
+msgstr "Durum"
+
+#: src/app/ga-profiles-page.c:341
+msgid "There are no profiles yet."
+msgstr "Henüz profil yok."
+
+#: src/app/ga-profiles-page.c:373
+msgid "No name"
+msgstr "Ad yok"
+
+#: src/app/ga-profiles-page.c:373
+msgid "No email"
+msgstr "E-posta yok"
+
+#. A switch to it would end in a push that GitHub refuses.
+#: src/app/ga-profiles-page.c:380 src/app/ga-profiles-page.c:412
+msgid "Sign In Again"
+msgstr "Yeniden Giriş Yap"
+
+#: src/app/ga-profiles-page.c:381 src/app/ga-profiles-page.c:413
+msgid "GitHub no longer takes this sign-in"
+msgstr "GitHub bu girişi artık kabul etmiyor"
+
+#: src/app/ga-profiles-page.c:386
+msgid "Switch"
+msgstr "Geç"
+
+#: src/app/ga-profiles-page.c:473
+msgid "Git Is Not Installed"
+msgstr "Git Kurulu Değil"
+
+#: src/app/ga-profiles-page.c:474
+msgid "Install the package “git”, then try again."
+msgstr "“git” paketini kurun, sonra yeniden deneyin."
+
+#: src/app/ga-profiles-page.c:476
+msgid "GitHub CLI Is Not Installed"
+msgstr "GitHub CLI Kurulu Değil"
+
+#: src/app/ga-profiles-page.c:477
+msgid "Install the package “gh”, then try again."
+msgstr "“gh” paketini kurun, sonra yeniden deneyin."
+
+#. Whom the first three are for is set with the account.
+#: src/app/ga-profiles-page.c:559
+msgid "Sign _Out"
+msgstr "Çı_kış Yap"
+
+#: src/app/ga-profiles-page.c:560
+msgid "_Use This Account"
+msgstr "Bu _Hesabı Kullan"
+
+#: src/app/ga-profiles-page.c:568
+msgid "_Sign In"
+msgstr "_Giriş Yap"
+
+#: src/app/ga-profiles-page.c:624
+msgid "Active Account"
+msgstr "Etkin Hesap"
+
+#: src/app/ga-profiles-page.c:636
+msgid "Sign in another GitHub account"
+msgstr "Başka bir GitHub hesabıyla giriş yap"
+
+#: src/app/ga-profiles-page.c:638
+msgid "Add Profile"
+msgstr "Profil Ekle"
+
+#: src/app/ga-profiles-page.c:661
+msgid "_Try Again"
+msgstr "Yeniden _Dene"
+
+#: src/app/ga-settings-page.c:29
+msgid "Keeps Git Accounts running when you close its window"
+msgstr "Penceresini kapattığınızda Git Accounts çalışmayı sürdürür"
+
+#: src/app/ga-settings-page.c:30
+msgid "Nothing on this computer shows status icons."
+msgstr "Bu bilgisayarda durum simgelerini gösteren bir şey yok."
+
+#: src/app/ga-settings-page.c:87
+msgid "Background"
+msgstr "Arka Plan"
+
+#: src/app/ga-settings-page.c:88
+msgid "_Show Icon in the Top Bar"
+msgstr "Üst Çubukta Simge _Göster"
+
+#: src/app/ga-settings-page.c:95
+msgid "Start at _Login"
+msgstr "Oturum Açılışında _Başlat"
+
+#: src/app/ga-settings-page.c:97
+msgid "Starts in the background, with only the icon"
+msgstr "Arka planda, yalnızca simgeyle başlar"
+
+#: src/app/ga-settings-page.c:102
+msgid "Check _Git at Login"
+msgstr "Oturum Açılışında Git’i _Denetle"
+
+#: src/app/ga-settings-page.c:104
+msgid "Notifies you if git needs attention"
+msgstr "Git ilgilenmenizi gerektiriyorsa size bildirir"
+
+#: src/app/ga-settings-page.c:109
+msgid "Warn When a Sign-In _Expires"
+msgstr "Girişin _Süresi Dolduğunda Uyar"
+
+#: src/app/ga-settings-page.c:111
+msgid "Checks with GitHub once an hour"
+msgstr "Saatte bir GitHub’a sorarak denetler"
+
+#: src/app/ga-settings-page.c:117
+msgid "Full Reset"
+msgstr "Tam Sıfırlama"
+
+#: src/app/ga-settings-page.c:119
+msgid "Signs out every account, removes all profiles and resets git"
+msgstr "Tüm hesaplardan çıkış yapar, tüm profilleri kaldırır ve git’i sıfırlar"
+
+#: src/app/ga-settings-page.c:121 src/app/ga-settings-page.c:122
+msgid "Reset…"
+msgstr "Sıfırla…"
+
+#: src/app/ga-sign-in-dialog.c:44
+msgid "Code copied"
+msgstr "Kod kopyalandı"
+
+#. Enter does the next thing; the code is not left selected.
+#. * Once, as the code appears: the focus is the person's after.
+#: src/app/ga-sign-in-dialog.c:110 src/app/ga-sign-in-dialog.c:114
+msgid "Sign In to GitHub"
+msgstr "GitHub’a Giriş Yap"
+
+#: src/app/ga-sign-in-dialog.c:113
+msgid "Contacting GitHub…"
+msgstr "GitHub’a bağlanılıyor…"
+
+#: src/app/ga-sign-in-dialog.c:118
+msgid "Setting up git…"
+msgstr "Git yapılandırılıyor…"
+
+#: src/app/ga-sign-in-dialog.c:123
+msgid "Setting Up"
+msgstr "Yapılandırma"
+
+#: src/app/ga-sign-in-dialog.c:132
+msgid "Name and Email"
+msgstr "Ad ve E-posta"
+
+#: src/app/ga-sign-in-dialog.c:178
+msgid "Enter this code on github.com to let this computer use your account."
+msgstr ""
+"Bu bilgisayarın hesabınızı kullanmasına izin vermek için bu kodu "
+"github.com’da girin."
+
+#: src/app/ga-sign-in-dialog.c:179
+msgid "Copy Code and _Open GitHub"
+msgstr "Kodu Kopyala ve GitHub’ı _Aç"
+
+#: src/app/ga-sign-in-dialog.c:191
+msgid "Copy Code"
+msgstr "Kodu Kopyala"
+
+#: src/app/ga-window.c:46
+msgid "GitHub could not be reached. Check the network and try again."
+msgstr "GitHub’a ulaşılamadı. Ağı denetleyin ve yeniden deneyin."
+
+#: src/app/ga-window.c:48
+msgid "The sign-in ran out of time. Try again."
+msgstr "Giriş için süre doldu. Yeniden deneyin."
+
+#: src/app/ga-window.c:113
+msgid "Start at Login?"
+msgstr "Oturum Açılışında Başlatılsın mı?"
+
+#: src/app/ga-window.c:114
+msgid ""
+"Git Accounts can start in the background when you log in, with its icon in "
+"the top bar to switch accounts."
+msgstr ""
+"Git Accounts, bilgisayarda oturum açtığınızda arka planda başlayabilir; üst "
+"çubuktaki simgesiyle hesaplar arasında geçiş yapabilirsiniz."
+
+#: src/app/ga-window.c:115
+msgid "_Not Now"
+msgstr "Şimdi _Değil"
+
+#: src/app/ga-window.c:115
+msgid "_Start at Login"
+msgstr "Oturum Açılışında _Başlat"
+
+#: src/app/ga-window.c:151
+msgid "_Dismiss"
+msgstr "_Kapat"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-window.c:234
+#, c-format
+msgid ""
+"%s is signed out of GitHub CLI on this computer and its token is revoked."
+msgstr ""
+"%s hesabından bu bilgisayardaki GitHub CLI üzerinde çıkış yapılır ve hesabın "
+"token’ı iptal edilir."
+
+#: src/app/ga-window.c:239
+msgid ""
+"Signing out makes another account the active one, with its name and email."
+msgstr ""
+"Çıkış yapmak, başka bir hesabı kendi adı ve e-postasıyla etkin hesap yapar."
+
+#: src/app/ga-window.c:242
+msgid "Your name and email stay in git."
+msgstr "Adınız ve e-postanız git’te kalır."
+
+#: src/app/ga-window.c:245
+msgid "Sign Out of GitHub?"
+msgstr "GitHub’dan Çıkış Yapılsın mı?"
+
+#. Translators: %s is the logins of one or more GitHub accounts.
+#: src/app/ga-window.c:285
+#, c-format
+msgid ""
+"Every GitHub account is signed out of GitHub CLI on this computer, also in "
+"the terminal, and its token is revoked: %s."
+msgstr ""
+"Bu bilgisayardaki GitHub CLI üzerinde, uçbirimde de, tüm GitHub "
+"hesaplarından çıkış yapılır ve her birinin token’ı iptal edilir: %s."
+
+#: src/app/ga-window.c:289
+msgid ""
+"All profiles are removed, and the name and email are taken out of git’s "
+"global settings, also ones you set yourself. This cannot be undone."
+msgstr ""
+"Tüm profiller kaldırılır; ad ve e-posta, kendi ayarladıklarınız da dahil, "
+"git’in genel ayarlarından silinir. Bu işlem geri alınamaz."
+
+#: src/app/ga-window.c:291
+msgid "Reset Git Accounts?"
+msgstr "Git Accounts Sıfırlansın mı?"
+
+#: src/app/ga-window.c:292
+msgid "_Reset"
+msgstr "_Sıfırla"
+
+#: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "_Klavye Kısayolları"
+
+#: src/app/ga-window.c:475
+msgid "_About Git Accounts"
+msgstr "Git Accounts _Hakkında"
+
+#: src/app/ga-window.c:476
+msgid "_Quit"
+msgstr "_Çık"
+
+#: src/app/ga-window.c:486
+msgid "Pages"
+msgstr "Sayfalar"
+
+#: src/app/ga-window.c:530
+msgid "Diagnostics"
+msgstr "Tanılama"
+
+#: src/core/ga-gh.c:66
+msgid "GitHub CLI is not installed."
+msgstr "GitHub CLI kurulu değil."
+
+#: src/core/ga-gh.c:80
+msgid "GitHub CLI failed."
+msgstr "GitHub CLI başarısız oldu."
+
+#: src/core/ga-gh.c:193
+msgid "GitHub CLI did not say its version."
+msgstr "GitHub CLI sürümünü bildirmedi."
+
+#: src/core/ga-gh.c:435
+msgid "The sign-in was cancelled."
+msgstr "Giriş iptal edildi."
+
+#: src/core/ga-gh.c:437
+msgid "GitHub gave no code to sign in with."
+msgstr "GitHub giriş için kod vermedi."
+
+#: src/core/ga-gh.c:439 src/core/ga-gh.c:443
+msgid "The sign-in ran out of time."
+msgstr "Giriş için süre doldu."
+
+#: src/core/ga-gh.c:448
+msgid "GitHub CLI could not sign in."
+msgstr "GitHub CLI giriş yapamadı."
+
+#: src/core/ga-gh-parse.c:130 src/core/ga-gh-parse.c:209
+#: src/core/ga-gh-parse.c:216
+msgid "GitHub CLI answered with something unexpected."
+msgstr "GitHub CLI beklenmeyen bir yanıt verdi."
+
+#: src/core/ga-gh-parse.c:267
+msgid "GitHub did not say whose account this is."
+msgstr "GitHub bu hesabın kime ait olduğunu bildirmedi."
+
+#: src/core/ga-git.c:101 src/core/ga-git.c:339 src/core/ga-repository.c:366
+msgid "Git is not installed."
+msgstr "Git kurulu değil."
+
+#: src/core/ga-git.c:127 src/core/ga-git.c:209 src/core/ga-git.c:269
+msgid "git failed."
+msgstr "git başarısız oldu."
+
+#: src/core/ga-git.c:323
+msgid "git did not say its version."
+msgstr "git sürümünü bildirmedi."
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The email cannot be empty."
+msgstr "E-posta boş olamaz."
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The name cannot be empty."
+msgstr "Ad boş olamaz."
+
+#: src/core/ga-identity.c:98
+msgid "The email cannot have a line break in it."
+msgstr "E-postada satır sonu bulunamaz."
+
+#: src/core/ga-identity.c:99
+msgid "The name cannot have a line break in it."
+msgstr "Adda satır sonu bulunamaz."
+
+#: src/core/ga-identity.c:101 src/core/ga-identity.c:107
+msgid "This does not look like an email address."
+msgstr "Bu bir e-posta adresine benzemiyor."
+
+#: src/core/ga-profile.c:167
+#, c-format
+msgid "The profiles file, %s, cannot be used: %s"
+msgstr "Profil dosyası (%s) kullanılamıyor: %s"
+
+#: src/core/ga-profile.c:199
+msgid "it does not say which version it is."
+msgstr "hangi sürüm olduğunu belirtmiyor."
+
+#: src/core/ga-profile.c:201
+msgid "it was written by another version of Git Accounts."
+msgstr "Git Accounts uygulamasının başka bir sürümü tarafından yazılmış."
+
+#: src/core/ga-profile.c:388
+msgid "The profiles file cannot be used."
+msgstr "Profil dosyası kullanılamıyor."
+
+#: src/core/ga-profile.c:402
+#, c-format
+msgid "The folder %s cannot be made: %s"
+msgstr "%s klasörü oluşturulamıyor: %s"
+
+#: src/core/ga-profile.c:419
+#, c-format
+msgid "The profiles file, %s, cannot be deleted: %s"
+msgstr "Profil dosyası (%s) silinemiyor: %s"
+
+#: src/core/ga-session.c:605
+msgid "GitHub CLI has no account signed in."
+msgstr "GitHub CLI içinde giriş yapılmış hesap yok."
+
+#: src/core/ga-session.c:627
+#, c-format
+msgid ""
+"%s is already here. To add another account, choose it in the browser when "
+"GitHub asks who you are."
+msgstr ""
+"%s zaten burada. Başka bir hesap eklemek için, GitHub kim olduğunuzu "
+"sorduğunda tarayıcıda o hesabı seçin."
+
+#: src/core/ga-session.c:1189
+#, c-format
+msgid "The reset did not finish. Still signed in: %s. %s"
+msgstr "Sıfırlama tamamlanmadı. Hâlâ giriş yapılmış olanlar: %s. %s"
+
+#: src/core/ga-session.c:1426
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to switch to it."
+msgstr ""
+"GitHub, %s hesabının girişini artık kabul etmiyor. Bu hesaba geçmek için "
+"yeniden giriş yapın."

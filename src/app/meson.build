@@ -12,12 +12,12 @@ app_sources = files(
   'main.c',
 )
 
-executable(meson.project_name(), app_sources,
+app = executable(meson.project_name(), app_sources,
   dependencies : [
     core_dep,
     tray_dep,
     dependency('gtk4', version : '>= 4.14'),
-    dependency('libadwaita-1', version : '>= 1.6'),
+    dependency('libadwaita-1', version : '>= 1.8'),
     # For the pictures of the accounts.
     dependency('libsoup-3.0'),
   ],

@@ -231,6 +231,34 @@ test_user (void)
 }
 
 static void
+assert_primary_email (const char *json,
+		      const char *expected)
+{
+	g_autofree char *email = ga_gh_parse_primary_email (json);
+
+	g_assert_cmpstr (email, ==, expected);
+}
+
+static void
+test_primary_email (void)
+{
+	assert_primary_email ("[{\"email\":\"old@example.org\",\"primary\":false,\"verified\":true,\"visibility\":null},"
+			      "{\"email\":\"octo@example.org\",\"primary\":true,\"verified\":true,\"visibility\":\"private\"}]",
+			      "octo@example.org");
+	/* GitHub does not know that it is theirs. */
+	assert_primary_email ("[{\"email\":\"octo@example.org\",\"primary\":true,\"verified\":false}]", NULL);
+	assert_primary_email ("[{\"email\":\"octo@example.org\",\"primary\":false,\"verified\":true}]", NULL);
+	assert_primary_email ("[17,{\"primary\":true,\"verified\":true},{\"email\":7,\"primary\":true,\"verified\":true}]",
+			      NULL);
+	assert_primary_email ("[{\"email\":\"octo@example.org\",\"primary\":\"yes\",\"verified\":1}]", NULL);
+	assert_primary_email ("[]", NULL);
+	assert_primary_email ("{\"message\":\"Not Found\"}", NULL);
+	assert_primary_email ("nope", NULL);
+	assert_primary_email ("", NULL);
+	assert_primary_email (NULL, NULL);
+}
+
+static void
 test_accounts_several (void)
 {
 	g_autoptr(GError) error = NULL;
@@ -263,6 +291,39 @@ test_accounts_several (void)
 	/* None says it is the active one: the first is. */
 	second->active = FALSE;
 	g_assert_true (ga_accounts_get_active (accounts) == first);
+}
+
+/* gh says "error" both of a token that GitHub refused and of a GitHub that it
+ * did not reach. Only the first is a sign-in that is over. */
+static void
+test_accounts_rejected (void)
+{
+	static const struct {
+		const char *state;
+		gboolean rejected;
+	} cases[] = {
+		{ "\"state\":\"error\",\"error\":\"non-200 OK status code: 401 Unauthorized body: \\\"{}\\\"\"", TRUE },
+		{ "\"state\":\"error\",\"error\":\"HTTP 401: Bad credentials (https://api.github.com/)\"", TRUE },
+		{ "\"state\":\"error\",\"error\":\"Post \\\"https://api.github.com/graphql\\\": dial tcp: lookup "
+		  "api.github.com: no such host\"", FALSE },
+		{ "\"state\":\"error\",\"error\":\"non-200 OK status code: 503 Service Unavailable body: \\\"401\\\"\"", FALSE },
+		{ "\"state\":\"timeout\"", FALSE },
+		{ "\"state\":\"error\"", FALSE },
+		{ "\"state\":\"success\"", FALSE },
+	};
+
+	for (gsize i = 0; i < G_N_ELEMENTS (cases); i++) {
+		g_autofree char *json = g_strdup_printf ("{\"hosts\":{\"github.com\":[{\"login\":\"octo\",%s}]}}",
+							 cases[i].state);
+		g_autoptr(GError) error = NULL;
+		g_autoptr(GPtrArray) accounts = ga_gh_parse_accounts (json, &error);
+		g_autoptr(GaAccount) copy = NULL;
+
+		g_assert_no_error (error);
+		g_assert_cmpuint (accounts->len, ==, 1);
+		copy = ga_account_copy (accounts->pdata[0]);
+		g_assert_cmpint (copy->rejected, ==, cases[i].rejected);
+	}
 }
 
 static void
@@ -306,8 +367,10 @@ test_copies (void)
 	GaAccount *account = ga_gh_parse_status (STATUS (ACCOUNT ("octo", "true", "success", "keyring")), &found, &error);
 	GaAccount *account_copy = ga_account_copy (account);
 	GaUser *user = ga_gh_parse_user ("{\"login\":\"octo\",\"id\":5,\"name\":\"N\",\"email\":\"e@x.y\"}", &error);
-	GaUser *user_copy = ga_user_copy (user);
+	GaUser *user_copy;
 
+	user->primary_email = g_strdup ("own@x.y");
+	user_copy = ga_user_copy (user);
 	ga_account_free (account);
 	ga_user_free (user);
 	g_assert_cmpstr (account_copy->login, ==, "octo");
@@ -317,6 +380,7 @@ test_copies (void)
 	g_assert_cmpint (user_copy->id, ==, 5);
 	g_assert_cmpstr (user_copy->name, ==, "N");
 	g_assert_cmpstr (user_copy->email, ==, "e@x.y");
+	g_assert_cmpstr (user_copy->primary_email, ==, "own@x.y");
 	ga_account_free (account_copy);
 	ga_user_free (user_copy);
 	g_assert_null (ga_account_copy (NULL));
@@ -365,9 +429,11 @@ main (int argc,
 	g_test_add_func ("/parse/status/two", test_status_two);
 	g_test_add_func ("/parse/status/bad", test_status_bad);
 	g_test_add_func ("/parse/accounts/several", test_accounts_several);
+	g_test_add_func ("/parse/accounts/rejected", test_accounts_rejected);
 	g_test_add_func ("/parse/accounts/none", test_accounts_none);
 	g_test_add_func ("/parse/accounts/broken", test_accounts_broken);
 	g_test_add_func ("/parse/user", test_user);
+	g_test_add_func ("/parse/primary-email", test_primary_email);
 	g_test_add_func ("/parse/copies", test_copies);
 	g_test_add_func ("/parse/avatar-uri", test_avatar_uri);
 	return g_test_run ();

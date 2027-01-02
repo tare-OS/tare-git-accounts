@@ -161,10 +161,11 @@ fetched (const char *login,
 	gpointer key = NULL;
 	gpointer value = NULL;
 
-	if (g_hash_table_steal_extended (waiting, login, &key, &value)) {
-		g_free (key);
-		avatars = value;
-	}
+	/* Nobody waits for it any more: the pictures were forgotten. */
+	if (!g_hash_table_steal_extended (waiting, login, &key, &value))
+		return;
+	g_free (key);
+	avatars = value;
 	if (bytes != NULL)
 		texture = texture_from (bytes);
 	if (texture == NULL) {
@@ -175,7 +176,7 @@ fetched (const char *login,
 	}
 	keep (login, bytes);
 	remember (login, texture, now ());
-	for (guint i = 0; avatars != NULL && i < avatars->len; i++) {
+	for (guint i = 0; i < avatars->len; i++) {
 		g_autoptr(AdwAvatar) avatar = g_weak_ref_get (g_ptr_array_index (avatars, i));
 
 		if (avatar != NULL)
@@ -295,4 +296,23 @@ ga_avatars_show (AdwAvatar *avatar,
 	if (!is_stale (login) || g_getenv ("GIT_ACCOUNTS_OFFLINE") != NULL || failed_lately (login))
 		return;
 	fetch (avatar, login, uri);
+}
+
+void
+ga_avatars_forget (void)
+{
+	g_autofree char *path = cache_dir ();
+	g_autoptr(GDir) dir = g_dir_open (path, 0, NULL);
+	const char *name;
+
+	while (dir != NULL && (name = g_dir_read_name (dir)) != NULL) {
+		g_autofree char *file = g_build_filename (path, name, NULL);
+
+		g_unlink (file);
+	}
+	ensure_tables ();
+	g_hash_table_remove_all (textures);
+	g_hash_table_remove_all (kept_at);
+	g_hash_table_remove_all (waiting);
+	g_hash_table_remove_all (failed);
 }

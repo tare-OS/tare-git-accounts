@@ -42,11 +42,13 @@ jobs:
           cp -r build-aux/debian /tmp/build-deps/debian
           apt-get build-dep -y --no-install-recommends /tmp/build-deps
           apt-get install -y --no-install-recommends \
-            appstream desktop-file-utils lintian shellcheck shfmt xz-utils
+            appstream desktop-file-utils lintian shellcheck shfmt xauth xvfb xz-utils
       - name: Check syntax and style
         run: make check
       - name: Test behavior
-        run: make test
+        # The test of the start at login runs the app, which needs a display.
+        # Without one it is skipped, and the job would pass all the same.
+        run: xvfb-run -a make test
       - name: Build the package
         run: make deb
       - name: Check the package

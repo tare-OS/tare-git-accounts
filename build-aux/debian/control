@@ -9,7 +9,7 @@ Build-Depends:
  desktop-file-utils,
  gettext,
  git <!nocheck>,
- libadwaita-1-dev (>= 1.6),
+ libadwaita-1-dev (>= 1.8),
  libglib2.0-dev (>= 2.80),
  libgtk-4-bin,
  libgtk-4-dev (>= 4.14),

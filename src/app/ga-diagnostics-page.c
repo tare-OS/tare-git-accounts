@@ -243,7 +243,7 @@ update_repository (GaDiagnosticsPage *self)
 		} else {
 			/* Translators: %s is the login of a GitHub account. */
 			text = g_strdup_printf (_("Pushes are made as %s"), account->login);
-			set_line (&self->remote_line, account->valid ? CHECK_OK : CHECK_WARNING, text, found->remote,
+			set_line (&self->remote_line, account->rejected ? CHECK_WARNING : CHECK_OK, text, found->remote,
 				  FALSE);
 		}
 		break;
@@ -398,6 +398,8 @@ update (GaDiagnosticsPage *self)
 	const GaProfile *in_use = ga_session_get_profile_in_use (self->session);
 	gboolean signed_in = state == GA_STATE_SIGNED_IN;
 	gboolean at_rest = signed_in || state == GA_STATE_FOUND_ACCOUNT;
+	/* With nobody signed in the change is to git alone. */
+	gboolean can_change = signed_in || state == GA_STATE_SIGNED_OUT;
 	g_autofree char *step = ga_out_of_step_text (self->session);
 	g_autofree char *text = NULL;
 
@@ -422,8 +424,12 @@ update (GaDiagnosticsPage *self)
 		text = g_strdup_printf (_("Signed in to GitHub as %s"), account->login);
 		if (account->valid)
 			set_line (&self->account, CHECK_OK, text, NULL, FALSE);
-		else
+		else if (account->rejected)
 			set_line (&self->account, CHECK_WARNING, _("The sign-in is no longer valid"), text, signed_in);
+		else
+			/* As with no network: nothing is known to be wrong. */
+			set_line (&self->account, CHECK_NOTHING, text,
+				  _("GitHub could not be reached to check the sign-in."), FALSE);
 		g_clear_pointer (&text, g_free);
 
 		if (account->in_keyring) {
@@ -471,7 +477,7 @@ update (GaDiagnosticsPage *self)
 		}
 		gtk_button_set_label (GTK_BUTTON (self->step.button), label);
 		set_line (&self->step, CHECK_WARNING, _("Git and GitHub CLI are not on the same account"), step,
-			  at_rest && account->valid);
+			  at_rest && !account->rejected);
 		return;
 	}
 	hide_line (&self->step);
@@ -480,13 +486,13 @@ update (GaDiagnosticsPage *self)
 					  in_use != NULL ? in_use->id : "");
 	if (identity->name != NULL && identity->email != NULL) {
 		text = g_strdup_printf ("%s <%s>", identity->name, identity->email);
-		set_line (&self->identity, CHECK_OK, _("Commits have a name and an email"), text, signed_in);
+		set_line (&self->identity, CHECK_OK, _("Commits have a name and an email"), text, can_change);
 	} else {
 		set_line (&self->identity, CHECK_WARNING,
 			  identity->name == NULL && identity->email == NULL ? _("Git has no name and no email for commits")
 			  : identity->name == NULL ? _("Git has no name for commits")
 						   : _("Git has no email for commits"),
-			  _("Git refuses to commit without them."), signed_in);
+			  _("Git refuses to commit without them."), can_change);
 	}
 }
 
@@ -577,8 +583,15 @@ ga_diagnostics_page_new (GaSession *session)
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (account));
 
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (repository), _("Repository"));
-	self->choose_button = gtk_button_new_with_mnemonic (_("Check a _Repository…"));
+	self->choose_button = gtk_button_new_from_icon_name ("folder-symbolic");
+	gtk_widget_add_css_class (self->choose_button, "flat");
+	gtk_widget_add_css_class (self->choose_button, "ga-header-icon");
 	gtk_widget_set_valign (self->choose_button, GTK_ALIGN_CENTER);
+	/* As far in from the edge as the "+" of the Profiles page. */
+	gtk_widget_set_margin_end (self->choose_button, 15);
+	gtk_widget_set_tooltip_text (self->choose_button, _("Check a Repository"));
+	gtk_accessible_update_property (GTK_ACCESSIBLE (self->choose_button), GTK_ACCESSIBLE_PROPERTY_LABEL,
+					_("Check a Repository"), -1);
 	g_signal_connect_swapped (self->choose_button, "clicked", G_CALLBACK (choose_cb), self);
 	adw_preferences_group_set_header_suffix (ADW_PREFERENCES_GROUP (repository), self->choose_button);
 	add_line (&self->folder_line, repository, NULL, NULL);

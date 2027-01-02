@@ -37,3 +37,15 @@ foreach name : ['dbus-menu', 'status-item']
     protocol : 'tap',
   )
 endforeach
+
+# The app itself, as the login starts it.
+login_env = test_env
+login_env.set('GA_APP', app.full_path())
+login_env.set('GSETTINGS_SCHEMA_DIR', meson.project_build_root() / 'data')
+test('login-start',
+  executable('test-login-start', 'test-login-start.c', dependencies : [test_dep, gio_dep]),
+  depends : [app, schemas],
+  env : login_env,
+  timeout : 60,
+  protocol : 'tap',
+)

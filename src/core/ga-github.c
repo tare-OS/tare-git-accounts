@@ -20,6 +20,7 @@ ga_account_copy (const GaAccount *account)
 	copy->login = g_strdup (account->login);
 	copy->active = account->active;
 	copy->valid = account->valid;
+	copy->rejected = account->rejected;
 	copy->scopes = g_strdupv (account->scopes);
 	copy->token_source = g_strdup (account->token_source);
 	copy->in_keyring = account->in_keyring;
@@ -75,6 +76,7 @@ ga_user_copy (const GaUser *user)
 	copy->login = g_strdup (user->login);
 	copy->name = g_strdup (user->name);
 	copy->email = g_strdup (user->email);
+	copy->primary_email = g_strdup (user->primary_email);
 	return copy;
 }
 
@@ -86,6 +88,7 @@ ga_user_free (GaUser *user)
 	g_free (user->login);
 	g_free (user->name);
 	g_free (user->email);
+	g_free (user->primary_email);
 	g_free (user);
 }
 

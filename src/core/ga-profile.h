@@ -67,6 +67,10 @@ gboolean	 ga_profile_store_remove	(GaProfileStore		*self,
 						 const char		*id);
 gboolean	 ga_profile_store_save		(GaProfileStore		*self,
 						 GError		       **error);
+/* Deletes the file, whatever is in it, also one that cannot be used: only
+ * for a person who asked for all of it to go. The store is then empty. */
+gboolean	 ga_profile_store_clear		(GaProfileStore		*self,
+						 GError		       **error);
 
 /* Whether the file has a profile, for the start at login: it runs no
  * program. */

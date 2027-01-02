@@ -5,8 +5,12 @@
 #include "ga-application.h"
 
 #include <glib/gi18n.h>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 
 #include "ga-gh.h"
+#include "ga-git.h"
 #include "ga-session.h"
 #include "ga-status-item.h"
 #include "ga-window.h"
@@ -15,21 +19,65 @@
  * shell's extensions can come after the apps it starts. */
 #define WATCHER_WAIT_SECONDS 30
 
+/* The notification that asks a new user whether to set git up. */
+#define QUESTION_ID "set-up"
+/* The one that says what the check of git at login found. */
+#define CHECK_ID "check-git"
+/* The one that says which sign-ins GitHub no longer takes. */
+#define SIGN_IN_ID "sign-in-expired"
+
+/* How often GitHub is asked about the sign-ins, and how soon again when it
+ * did not answer, as at a login before the network is up. */
+#define SIGN_IN_CHECK_SECONDS (60 * 60)
+#define SIGN_IN_RETRY_SECONDS (5 * 60)
+
+/* How long after the window went the memory it had is given back: it is
+ * freed as the window is destroyed, and in what the main loop runs next. */
+#define TRIM_SECONDS 2
+
 struct _GaApplication {
 	AdwApplication parent_instance;
 
 	GSettings	*settings;
+	GaGithub	*github;
 	GaSession	*session;
 	GaWindow	*window;
 
 	GaStatusItem	*item;		/* the icon in the top bar; NULL without a session bus */
 	gboolean	 was_registered;	/* the icon has been in a bar since the app started */
 	guint		 waiting;	/* the timer of a start at login, while it waits */
+	guint		 trimming;	/* the timer of a window that went, until its memory is given back */
+	GCancellable	*checking;	/* git is looked at, after a start at login */
+	guint		 sign_in_timer;	/* until GitHub is asked about the sign-ins again */
+	GCancellable	*asking;	/* GitHub is being asked about them */
+	GHashTable	*expired;	/* the logins that were warned of: a set */
 	gboolean	 holding;	/* the app keeps itself running without a window */
 	char		*menu_switch;	/* the profile a click in the menu asked for */
 };
 
 G_DEFINE_FINAL_TYPE (GaApplication, ga_application, ADW_TYPE_APPLICATION)
+
+static gboolean
+trim_cb (gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	self->trimming = 0;
+#ifdef __GLIBC__
+	malloc_trim (0);
+#endif
+	return G_SOURCE_REMOVE;
+}
+
+/* The app can go on for days without its window, for the icon in the top
+ * bar. What the window had is free by then, but the C library keeps it for
+ * the next one unless it is told to give it back to the system. */
+static void
+window_destroyed_cb (GaApplication *self)
+{
+	g_clear_handle_id (&self->trimming, g_source_remove);
+	self->trimming = g_timeout_add_seconds (TRIM_SECONDS, trim_cb, self);
+}
 
 /* Shows the window, making it when there is none. The token is the one a
  * click in the top bar came with: with it the window may come to the front. */
@@ -38,9 +86,16 @@ show_window (GaApplication *self,
 	     const char *token)
 {
 	if (self->window == NULL) {
+		/* The new window uses what the last one left. */
+		g_clear_handle_id (&self->trimming, g_source_remove);
 		self->window = ga_window_new (GTK_APPLICATION (self), self->session, self->settings, self->item);
 		g_object_add_weak_pointer (G_OBJECT (self->window), (gpointer *) &self->window);
+		g_signal_connect_swapped (self->window, "destroy", G_CALLBACK (window_destroyed_cb), self);
 		ga_session_refresh (self->session);
+		/* The window has what they are about. */
+		g_application_withdraw_notification (G_APPLICATION (self), QUESTION_ID);
+		g_application_withdraw_notification (G_APPLICATION (self), CHECK_ID);
+		g_application_withdraw_notification (G_APPLICATION (self), SIGN_IN_ID);
 	}
 	if (token != NULL)
 		gtk_window_set_startup_id (GTK_WINDOW (self->window), token);
@@ -51,6 +106,117 @@ static gboolean
 has_profile (GaApplication *self)
 {
 	return ga_profile_store_get_profiles (ga_session_get_store (self->session))->len > 0;
+}
+
+static void
+stop_sign_in_check (GaApplication *self)
+{
+	g_clear_handle_id (&self->sign_in_timer, g_source_remove);
+	g_cancellable_cancel (self->asking);
+	g_clear_object (&self->asking);
+}
+
+/* Says which sign-ins of the profiles are over, once for each: again only
+ * when it was put right in between, or after the next login. FALSE when
+ * GitHub was not reached for one of them. */
+static gboolean
+warn_of_expired (GaApplication *self,
+		 GPtrArray *accounts)
+{
+	GaProfileStore *store = ga_session_get_store (self->session);
+	GHashTable *expired = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+	g_autoptr(GString) logins = g_string_new (NULL);
+	gboolean reached = TRUE;
+	gboolean news = FALSE;
+
+	for (guint i = 0; i < accounts->len; i++) {
+		const GaAccount *account = accounts->pdata[i];
+		gboolean known = g_hash_table_contains (self->expired, account->login);
+
+		if (ga_profile_store_find_login (store, account->login) == NULL)
+			continue;
+		if (!account->valid && !account->rejected)
+			reached = FALSE;
+		/* What was so stays so until GitHub says otherwise. */
+		if (account->valid || (!account->rejected && !known))
+			continue;
+		g_hash_table_add (expired, g_strdup (account->login));
+		g_string_append_printf (logins, "%s%s", logins->len > 0 ? ", " : "", account->login);
+		if (!known)
+			news = TRUE;
+	}
+	g_hash_table_unref (self->expired);
+	self->expired = expired;
+
+	if (logins->len == 0) {
+		/* One of a login before can still be there. */
+		if (reached)
+			g_application_withdraw_notification (G_APPLICATION (self), SIGN_IN_ID);
+	} else if (news) {
+		g_autoptr(GNotification) notification = g_notification_new (_("GitHub sign-in expired"));
+		/* Translators: %s is the login of a GitHub account, or several with commas between them. */
+		g_autofree char *body = g_strdup_printf (_("GitHub no longer takes the sign-in of %s. Sign in again to push and pull."),
+							 logins->str);
+
+		g_notification_set_body (notification, body);
+		g_notification_set_default_action (notification, "app.profiles");
+		g_application_send_notification (G_APPLICATION (self), SIGN_IN_ID, notification);
+	}
+	return reached;
+}
+
+static void plan_sign_in_check (GaApplication *self, guint seconds);
+
+static void
+sign_ins_cb (GObject *source,
+	     GAsyncResult *result,
+	     gpointer user_data)
+{
+	g_autoptr(GPtrArray) accounts = NULL;
+	g_autoptr(GError) error = NULL;
+	gboolean answered = ga_github_get_accounts_finish (GA_GITHUB (source), result, &accounts, &error);
+	GaApplication *self;
+
+	/* The check was stopped, and the app may have ended. */
+	if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		return;
+	self = user_data;
+	g_clear_object (&self->asking);
+	/* A gh that fails is not a sign-in that is over: the window says it. */
+	answered = answered && warn_of_expired (self, accounts);
+	plan_sign_in_check (self, answered ? SIGN_IN_CHECK_SECONDS : SIGN_IN_RETRY_SECONDS);
+}
+
+static gboolean
+sign_in_timer_cb (gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	self->sign_in_timer = 0;
+	self->asking = g_cancellable_new ();
+	/* Not through the session: it only reads, and the window and the menu
+	 * are to go on as they are. */
+	ga_github_get_accounts_async (self->github, self->asking, sign_ins_cb, self);
+	return G_SOURCE_REMOVE;
+}
+
+/* Asks GitHub about the sign-ins in so many seconds, in place of what was
+ * planned, while the app keeps itself running. */
+static void
+plan_sign_in_check (GaApplication *self,
+		    guint seconds)
+{
+	stop_sign_in_check (self);
+	if (self->holding && g_settings_get_boolean (self->settings, "check-sign-in"))
+		self->sign_in_timer = g_timeout_add_seconds (seconds, sign_in_timer_cb, self);
+}
+
+static void
+check_sign_in_changed_cb (GSettings *settings,
+			  const char *key,
+			  GaApplication *self)
+{
+	plan_sign_in_check (self, SIGN_IN_CHECK_SECONDS);
 }
 
 /* The app stays without a window exactly while the icon is wanted, there is
@@ -68,6 +234,7 @@ update_hold (GaApplication *self)
 	if (wanted == self->holding)
 		return;
 	self->holding = wanted;
+	plan_sign_in_check (self, SIGN_IN_CHECK_SECONDS);
 	if (wanted)
 		g_application_hold (G_APPLICATION (self));
 	else
@@ -265,12 +432,81 @@ about_cb (GSimpleAction *action,
 	adw_dialog_present (ADW_DIALOG (about), GTK_WIDGET (self->window));
 }
 
+/* The list of the shortcuts, as other apps have it in their main menu. Each
+ * line has the keys that set_shortcuts() gave its action. */
+static void
+shortcuts_cb (GSimpleAction *action,
+	      GVariant *parameter,
+	      gpointer user_data)
+{
+	GaApplication *self = user_data;
+	AdwShortcutsSection *section;
+	AdwDialog *dialog;
+
+	/* The shortcut works under a dialog too: one is enough. */
+	if (self->window == NULL ||
+	    adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self->window)) != NULL)
+		return;
+
+	dialog = adw_shortcuts_dialog_new ();
+	section = adw_shortcuts_section_new (_("Profiles"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Switch to Next Profile"),
+										"win.next-profile"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Check Again"), "win.refresh"));
+	adw_shortcuts_dialog_add (ADW_SHORTCUTS_DIALOG (dialog), section);
+
+	section = adw_shortcuts_section_new (_("General"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Settings"), "win.settings"));
+	/* GTK's own, for the menu that is the window's primary one. */
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new (_("Main Menu"), "F10"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Keyboard Shortcuts"),
+										"app.shortcuts"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Close Window"), "window.close"));
+	adw_shortcuts_section_add (section, adw_shortcuts_item_new_from_action (_("Quit"), "app.quit"));
+	adw_shortcuts_dialog_add (ADW_SHORTCUTS_DIALOG (dialog), section);
+
+	adw_dialog_present (dialog, GTK_WIDGET (self->window));
+}
+
 static void
 quit_cb (GSimpleAction *action,
 	 GVariant *parameter,
 	 gpointer user_data)
 {
 	g_application_quit (G_APPLICATION (user_data));
+}
+
+/* The button of the question at login. */
+static void
+set_up_cb (GSimpleAction *action,
+	   GVariant *parameter,
+	   gpointer user_data)
+{
+	show_window (GA_APPLICATION (user_data), NULL);
+}
+
+/* A click on the word of a sign-in that is over: the page has "Sign In Again". */
+static void
+profiles_cb (GSimpleAction *action,
+	     GVariant *parameter,
+	     gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	show_window (self, NULL);
+	ga_window_show_profiles (self->window);
+}
+
+/* A click on what the check of git found. */
+static void
+diagnostics_cb (GSimpleAction *action,
+		GVariant *parameter,
+		gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	show_window (self, NULL);
+	ga_window_show_diagnostics (self->window);
 }
 
 /* The little that libadwaita has no class for. The colours are the
@@ -282,6 +518,8 @@ load_style (void)
 {
 	static const char css[] =
 		".ga-card { padding: 16px; }"
+		".ga-header-icon { min-width: 0; min-height: 0; padding: 6px; margin: -6px; }"
+		".ga-header-icon image { -gtk-icon-size: 12px; }"
 		".ga-code { font-family: monospace; font-size: 2.2em; font-weight: 800; letter-spacing: 0.06em;"
 		" color: @accent_color; }"
 		".ga-current > avatar { outline: 2px solid @accent_color; outline-offset: 2px; }"
@@ -305,8 +543,33 @@ load_style (void)
 
 static const GActionEntry actions[] = {
 	{ "about", about_cb },
+	{ "shortcuts", shortcuts_cb },
 	{ "quit", quit_cb },
+	{ "set-up", set_up_cb },
+	{ "profiles", profiles_cb },
+	{ "diagnostics", diagnostics_cb },
 };
+
+/* The keyboard's shortcuts, which shortcuts_cb() lists. Closing the window
+ * leaves the icon in the top bar, when it is on; quitting takes it too. */
+static void
+set_shortcuts (GtkApplication *application)
+{
+	static const struct {
+		const char	*action;
+		const char	*accels[3];
+	} shortcuts[] = {
+		{ "app.quit", { "<Control>q" } },
+		{ "app.shortcuts", { "<Control>question" } },
+		{ "window.close", { "<Control>w" } },
+		{ "win.settings", { "<Control>comma" } },
+		{ "win.refresh", { "F5", "<Control>r" } },
+		{ "win.next-profile", { "<Control><Shift>p" } },
+	};
+
+	for (guint i = 0; i < G_N_ELEMENTS (shortcuts); i++)
+		gtk_application_set_accels_for_action (application, shortcuts[i].action, shortcuts[i].accels);
+}
 
 static void
 ga_application_startup (GApplication *application)
@@ -314,7 +577,6 @@ ga_application_startup (GApplication *application)
 	GaApplication *self = GA_APPLICATION (application);
 	g_autoptr(GaGh) gh = ga_gh_new ();
 	g_autoptr(GaProfileStore) store = ga_profile_store_new (NULL);
-	const char *const quit_accels[] = { "<Control>q", NULL };
 	GDBusConnection *connection;
 
 	G_APPLICATION_CLASS (ga_application_parent_class)->startup (application);
@@ -323,11 +585,13 @@ ga_application_startup (GApplication *application)
 	load_style ();
 	gtk_window_set_default_icon_name (APP_ID);
 	self->settings = g_settings_new (APP_ID);
-	self->session = ga_session_new (GA_GITHUB (gh), store);
+	self->github = GA_GITHUB (g_object_ref (gh));
+	self->session = ga_session_new (self->github, store);
 	g_action_map_add_action_entries (G_ACTION_MAP (self), actions, G_N_ELEMENTS (actions), self);
-	gtk_application_set_accels_for_action (GTK_APPLICATION (self), "app.quit", quit_accels);
+	set_shortcuts (GTK_APPLICATION (self));
 	g_signal_connect (self->session, "changed", G_CALLBACK (session_changed_cb), self);
 	g_signal_connect (self->settings, "changed::status-icon", G_CALLBACK (status_icon_changed_cb), self);
+	g_signal_connect (self->settings, "changed::check-sign-in", G_CALLBACK (check_sign_in_changed_cb), self);
 
 	/* The icon is on the connection that has the app's name. */
 	connection = g_application_get_dbus_connection (application);
@@ -348,6 +612,97 @@ ga_application_activate (GApplication *application)
 	show_window (GA_APPLICATION (application), NULL);
 }
 
+/* Asks a new user, once, whether to set git and GitHub up. A file that cannot
+ * be used may have somebody in it: the window says what is wrong with it. A
+ * click, on the button or beside it, starts the app again, by its name on the
+ * bus, and opens the window. */
+static void
+ask_once (GaApplication *self)
+{
+	g_autoptr(GNotification) notification = NULL;
+
+	if (!g_settings_get_boolean (self->settings, "setup-reminder") || has_profile (self) ||
+	    ga_profile_store_get_problem (ga_session_get_store (self->session)) != NULL)
+		return;
+
+	notification = g_notification_new (_("Set up git and GitHub?"));
+	g_notification_set_body (notification, _("Sign in once, and git is ready to push and puts your name on your commits."));
+	g_notification_add_button (notification, _("Set Up"), "app.set-up");
+	g_application_send_notification (G_APPLICATION (self), QUESTION_ID, notification);
+	g_settings_set_boolean (self->settings, "setup-reminder", FALSE);
+	/* The app ends right after this. */
+	g_settings_sync ();
+}
+
+/* The end of the check of git. What is in order is not said. */
+static void
+check_ended (GaApplication *self,
+	     const char *problem)
+{
+	g_autoptr(GNotification) notification = NULL;
+
+	g_clear_object (&self->checking);
+	if (problem == NULL) {
+		/* One of a login before can still be there. */
+		g_application_withdraw_notification (G_APPLICATION (self), CHECK_ID);
+		return;
+	}
+	notification = g_notification_new (_("Git needs attention"));
+	g_notification_set_body (notification, problem);
+	g_notification_set_default_action (notification, "app.diagnostics");
+	g_application_send_notification (G_APPLICATION (self), CHECK_ID, notification);
+}
+
+static void
+check_uses_gh_cb (GObject *source,
+		  GAsyncResult *result,
+		  gpointer user_data)
+{
+	g_autoptr(GError) error = NULL;
+	gboolean uses = FALSE;
+
+	ga_git_uses_gh_finish (result, &uses, &error);
+	/* Only the end of the app cancels: there is no app to tell then. */
+	if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		return;
+	check_ended (user_data, error != NULL ? error->message :
+				uses ? NULL :
+				       _("It does not use GitHub CLI for github.com, so a push may ask for a password."));
+}
+
+static void
+check_identity_cb (GObject *source,
+		   GAsyncResult *result,
+		   gpointer user_data)
+{
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GaIdentity) identity = ga_git_get_identity_finish (result, &error);
+	GaApplication *self;
+
+	if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+		return;
+	self = user_data;
+	if (identity == NULL)
+		check_ended (self, error->message);
+	else if (identity->name == NULL || identity->email == NULL)
+		check_ended (self, identity->name != NULL ? _("It has no email for your commits.") :
+				   identity->email != NULL ? _("It has no name for your commits.") :
+							     _("It has no name and no email for your commits."));
+	else
+		ga_git_uses_gh_async (self->checking, check_uses_gh_cb, self);
+}
+
+/* Looks at git's settings, and at nothing that needs gh or the network, which
+ * may not be up yet. */
+static void
+check_git (GaApplication *self)
+{
+	if (self->checking != NULL || !g_settings_get_boolean (self->settings, "check-git"))
+		return;
+	self->checking = g_cancellable_new ();
+	ga_git_get_identity_async (self->checking, check_identity_cb, self);
+}
+
 static int
 ga_application_command_line (GApplication *application,
 			     GApplicationCommandLine *command_line)
@@ -361,17 +716,22 @@ ga_application_command_line (GApplication *application,
 	}
 
 	/* The start at login. An app that is running already has nothing to do;
-	 * one that has no icon to show, or nobody to show it for, ends here,
-	 * since nothing holds it. It has run neither git nor gh. */
+	 * one that is not to start then, has no icon to show, or nobody to show
+	 * it for, ends here, since nothing holds it. It has run neither git nor
+	 * gh. */
 	if (g_application_command_line_get_is_remote (command_line))
 		return 0;
-	if (self->item == NULL || !g_settings_get_boolean (self->settings, "status-icon") || !has_profile (self))
+	ask_once (self);
+	if (self->item == NULL || !g_settings_get_boolean (self->settings, "start-at-login") ||
+	    !g_settings_get_boolean (self->settings, "status-icon") || !has_profile (self))
 		return 0;
 	if (!ga_status_item_get_registered (self->item) && self->waiting == 0)
 		self->waiting = g_timeout_add_seconds (WATCHER_WAIT_SECONDS, waited_cb, self);
 	update_hold (self);
-	/* No gh at login: the menu comes from the profiles file, and the
-	 * window asks gh when it opens. */
+	/* The menu comes from the profiles file, and the window asks gh when
+	 * it opens. At login gh is run only to look at the sign-ins. */
+	check_git (self);
+	plan_sign_in_check (self, 0);
 	return 0;
 }
 
@@ -381,6 +741,13 @@ ga_application_shutdown (GApplication *application)
 	GaApplication *self = GA_APPLICATION (application);
 
 	stop_waiting (self);
+	stop_sign_in_check (self);
+	/* The window is destroyed after this, when there is nothing to trim for. */
+	if (self->window != NULL)
+		g_signal_handlers_disconnect_by_data (self->window, self);
+	g_clear_handle_id (&self->trimming, g_source_remove);
+	g_cancellable_cancel (self->checking);
+	g_clear_object (&self->checking);
 	if (self->item != NULL) {
 		g_signal_handlers_disconnect_by_data (ga_status_item_get_menu (self->item), self);
 		g_signal_handlers_disconnect_by_data (self->item, self);
@@ -390,7 +757,9 @@ ga_application_shutdown (GApplication *application)
 	g_signal_handlers_disconnect_by_data (self->settings, self);
 	/* Ends a sign-in that is waiting for GitHub. */
 	g_clear_object (&self->session);
+	g_clear_object (&self->github);
 	g_clear_object (&self->settings);
+	g_clear_pointer (&self->expired, g_hash_table_unref);
 	G_APPLICATION_CLASS (ga_application_parent_class)->shutdown (application);
 }
 
@@ -414,6 +783,7 @@ ga_application_init (GaApplication *self)
 		{ NULL }
 	};
 
+	self->expired = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	g_application_add_main_option_entries (G_APPLICATION (self), options);
 }
 

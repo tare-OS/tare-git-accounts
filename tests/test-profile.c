@@ -436,6 +436,31 @@ test_copy (void)
 	ga_profile_free (copy);
 }
 
+static void
+test_clear (Fixture *f,
+	    gconstpointer data)
+{
+	g_autoptr(GaProfileStore) store = ga_profile_store_new (f->path);
+	g_autoptr(GError) error = NULL;
+
+	/* No file is no failure. */
+	g_assert_true (ga_profile_store_clear (store, &error));
+	g_assert_no_error (error);
+
+	/* Any file goes, also one that the store cannot use. */
+	write_file (f, data);
+	ga_profile_store_load (store, NULL);
+	g_assert_true (ga_profile_store_clear (store, &error));
+	g_assert_no_error (error);
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	g_assert_cmpuint (ga_profile_store_get_profiles (store)->len, ==, 0);
+	g_assert_null (ga_profile_store_get_active (store));
+	g_assert_null (ga_profile_store_get_problem (store));
+	/* The store can be used again. */
+	g_assert_true (ga_profile_store_save (store, &error));
+	g_assert_no_error (error);
+}
+
 #define ADD(path, func, data) g_test_add (path, Fixture, data, set_up, func, tear_down)
 
 int
@@ -457,6 +482,9 @@ main (int argc,
 	ADD ("/profile/newer", test_unusable, "[git-accounts]\nversion=2\n\n[profile personal]\ngithub-login=octo\n");
 	ADD ("/profile/broken", test_unusable, "not a key file\n");
 	ADD ("/profile/no-version", test_unusable, "[profile personal]\ngithub-login=octo\ngithub-id=1\n");
+	ADD ("/profile/clear", test_clear,
+	     "[git-accounts]\nversion=1\nactive=personal\n\n[profile personal]\ngithub-login=octo\n");
+	ADD ("/profile/clear/broken", test_clear, "not a key file\n");
 	ADD ("/profile/half-profile", test_half_profile, NULL);
 	ADD ("/profile/file-has-profile", test_file_has_profile, NULL);
 	return g_test_run ();

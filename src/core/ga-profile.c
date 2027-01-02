@@ -408,6 +408,22 @@ ga_profile_store_save (GaProfileStore *self,
 }
 
 gboolean
+ga_profile_store_clear (GaProfileStore *self,
+			GError **error)
+{
+	g_return_val_if_fail (GA_IS_PROFILE_STORE (self), FALSE);
+
+	if (g_unlink (self->path) != 0 && errno != ENOENT) {
+		int saved = errno;
+
+		g_set_error (error, GA_ERROR, GA_ERROR_PROFILES, _("The profiles file, %s, cannot be deleted: %s"),
+			     self->path, g_strerror (saved));
+		return FALSE;
+	}
+	return ga_profile_store_load (self, error);
+}
+
+gboolean
 ga_profile_store_file_has_profile (const char *path)
 {
 	g_autoptr(GaProfileStore) store = ga_profile_store_new (path);

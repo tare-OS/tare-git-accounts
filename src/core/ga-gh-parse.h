@@ -31,6 +31,10 @@ GPtrArray	*ga_gh_parse_accounts	(const char	 *json,
 GaUser		*ga_gh_parse_user	(const char	 *json,
 					 GError		**error);
 
+/* The primary email in what `gh api user/emails` printed, or NULL when there
+ * is none that GitHub has verified, or it is not that answer. */
+char		*ga_gh_parse_primary_email	(const char	*json);
+
 /* Where github.com has the picture of an account, which it gives to anyone
  * without a sign-in. NULL when the login is not made as a GitHub login is:
  * letters, digits, "-" and "_", 39 at most. */

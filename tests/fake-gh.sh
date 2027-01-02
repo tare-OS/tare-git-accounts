@@ -7,13 +7,18 @@
 #   account      the login that is signed in and active; absent when nobody is
 #   others       the other logins that are signed in, one a line
 #   invalid      the logins whose sign-in GitHub no longer takes, one a line
+#   stuck        the logins that "auth logout" fails for, one a line
 #   login-as     who the next "auth login" signs in; octo when absent
 #   login-second who an "auth login" signs in when somebody is signed in
 #                already and there is no login-as: the demo's second account
-#   mode         how to behave: ok, when absent, or one of the names below
+#   mode         how to behave: ok, when absent, or one of the names below;
+#                "offline" is a GitHub that is not reached
 #   status.json  what "auth status" prints, in place of what "account" gives
 #   user.json    what "api user" prints, in place of the Octocat
 #   user-LOGIN.json  the same for one account, also for "api users/LOGIN"
+#   emails.json  what "api user/emails" prints; absent for a sign-in without
+#                the permission to read them
+#   emails-LOGIN.json  the same for one account
 PATH=/usr/bin:/bin
 dir=${GA_FAKE_DIR:?}
 git=${GA_REAL_GIT:-git}
@@ -54,9 +59,17 @@ add_other() {
 # One account of "auth status": its login, and true or false for active.
 entry() {
 	state=success
-	printf '%s\n' "$invalid" | grep -qxF -- "$1" && state=error
+	error=
+	# One state for both, as gh has: only the words differ.
+	if [ "$mode" = offline ]; then
+		state=error
+		error='"error":"dial tcp: lookup api.github.com: no such host",'
+	elif printf '%s\n' "$invalid" | grep -qxF -- "$1"; then
+		state=error
+		error='"error":"non-200 OK status code: 401 Unauthorized",'
+	fi
 	printf '{"active":%s,"gitProtocol":"https","host":"github.com","login":"%s",' "$2" "$1"
-	printf '"refreshable":true,"scopes":"gist, read:org, repo, workflow","state":"%s","tokenSource":"keyring"}' "$state"
+	printf '%s"refreshable":true,"scopes":"gist, read:org, repo, workflow","state":"%s","tokenSource":"keyring"}' "$error" "$state"
 }
 
 # What GitHub says of an account.
@@ -167,19 +180,33 @@ case "$1 $2" in
 		echo 'To get started with GitHub CLI, please run:  gh auth login' >&2
 		exit 4
 	fi
-	if [ "$mode" = user-fail ]; then
+	if [ "$mode" = user-fail ] || [ "$mode" = offline ]; then
 		echo 'error connecting to api.github.com' >&2
 		echo 'check your internet connection or https://githubstatus.com' >&2
 		exit 1
 	fi
 	user_of "$account"
 	;;
+'api user/emails')
+	if [ "$mode" = offline ]; then
+		echo 'error connecting to api.github.com' >&2
+		exit 1
+	elif [ -n "$account" ] && [ -r "$dir/emails-$account.json" ]; then
+		cat "$dir/emails-$account.json"
+	elif [ -n "$account" ] && [ -r "$dir/emails.json" ]; then
+		cat "$dir/emails.json"
+	else
+		echo 'gh: Not Found (HTTP 404)' >&2
+		echo 'gh: This API operation needs the "user:email" scope. To request it, run:  gh auth refresh -h github.com -s user:email' >&2
+		exit 1
+	fi
+	;;
 'api users/'*)
 	if [ -z "$account" ]; then
 		echo 'To get started with GitHub CLI, please run:  gh auth login' >&2
 		exit 4
 	fi
-	if [ "$mode" = user-fail ]; then
+	if [ "$mode" = user-fail ] || [ "$mode" = offline ]; then
 		echo 'error connecting to api.github.com' >&2
 		echo 'check your internet connection or https://githubstatus.com' >&2
 		exit 1
@@ -211,6 +238,10 @@ case "$1 $2" in
 		exit 1
 	fi
 	[ -z "$wanted" ] && wanted=$account
+	if [ -r "$dir/stuck" ] && grep -qxF -- "$wanted" "$dir/stuck"; then
+		echo "failed to log out of github.com account $wanted: token could not be revoked" >&2
+		exit 1
+	fi
 	if [ "$wanted" = "$account" ]; then
 		rm -f "$dir/account"
 		# As gh does: another account that is signed in becomes the active one.

@@ -147,6 +147,15 @@ get_text (JsonObject *object,
 	return text != NULL && *text != '\0' ? text : NULL;
 }
 
+/* gh has one state for a token that GitHub refused and for a GitHub that it
+ * did not reach, and tells them apart only in its words, which have the
+ * status of GitHub's answer. */
+static gboolean
+says_rejected (const char *error)
+{
+	return error != NULL && (strstr (error, "401 Unauthorized") != NULL || strstr (error, "HTTP 401") != NULL);
+}
+
 static GaAccount *
 account_from (JsonObject *entry)
 {
@@ -156,6 +165,7 @@ account_from (JsonObject *entry)
 
 	account->login = g_strdup (get_text (entry, "login"));
 	account->valid = g_strcmp0 (get_text (entry, "state"), "success") == 0;
+	account->rejected = !account->valid && says_rejected (get_text (entry, "error"));
 	account->token_source = g_strdup (get_text (entry, "tokenSource"));
 	account->in_keyring = g_strcmp0 (account->token_source, "keyring") == 0;
 	if (scopes != NULL) {
@@ -263,6 +273,30 @@ ga_gh_parse_user (const char *json,
 	user->name = g_strdup (get_text (root, "name"));
 	user->email = g_strdup (get_text (root, "email"));
 	return user;
+}
+
+char *
+ga_gh_parse_primary_email (const char *json)
+{
+	g_autoptr(JsonParser) parser = json_parser_new ();
+	JsonNode *root;
+	JsonArray *entries;
+
+	if (json == NULL || !json_parser_load_from_data (parser, json, -1, NULL) ||
+	    (root = json_parser_get_root (parser)) == NULL || !JSON_NODE_HOLDS_ARRAY (root))
+		return NULL;
+	entries = json_node_get_array (root);
+	for (guint i = 0; i < json_array_get_length (entries); i++) {
+		JsonNode *element = json_array_get_element (entries, i);
+		JsonObject *entry;
+
+		if (!JSON_NODE_HOLDS_OBJECT (element))
+			continue;
+		entry = json_node_get_object (element);
+		if (is_true (entry, "primary") && is_true (entry, "verified"))
+			return g_strdup (get_text (entry, "email"));
+	}
+	return NULL;
 }
 
 char *

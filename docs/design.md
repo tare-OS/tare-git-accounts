@@ -24,7 +24,7 @@ For version 1:
 - A profile for a folder or for an organization, the list of organizations and single sign-on. "Rules by folder and by organization" has what is known of them.
 - SSH keys, commit signing, hosts other than github.com, an Online Accounts provider, self-updating, administering organizations.
 - Tare's side: the pin in `packages/sources.conf`, a build script like `packages/store.sh`, the image and `install.sh`. That is a change in Tare, after the first release here.
-- Translations. The strings are marked for gettext; version 1 ships English alone.
+- Translations of version 1.0.0, which ships English alone. 1.1.0 has 47: see "Translations".
 
 ## It has failed if
 
@@ -67,7 +67,7 @@ Sizes are rough. All of version 1 is about 45 files and 4,500 lines of C: the th
 
 **Starting at login.**
 
-- **A. The package ships `/etc/xdg/autostart/ID.desktop`**, which starts the app with `--background`. The app then quits at once unless the icon is on and a profile exists. Proposed. One data file. Nothing is written in a home folder, the default holds before the app is first opened, and the file goes with the package. It costs one short process at each login where the icon is off.
+- **A. The package ships `/etc/xdg/autostart/ID.desktop`**, which starts the app with `--background`. The app then quits at once unless the icon and the start at login are on and a profile exists. Proposed. One data file. Nothing is written in a home folder, the default holds before the app is first opened, and the file goes with the package. It costs one short process at each login where either is off. That process also asks a new user the question below.
 - **B. The app writes `~/.config/autostart/ID.desktop`** when the switch is on. One more source file. Nothing runs at login when it is off, but "on by default" starts only after the first launch, and the file outlives the package.
 - **C. The Background portal.** Rejected: it ends in the same file as B, through more parts.
 
@@ -110,7 +110,7 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  │   Settings          │  │ (AL)  Ada Lovelace              [Active] │    │
  │                     │  │       ada-lovelace                       │    │
  │                     │  └──────────────────────────────────────────┘    │
- │                     │  Profiles                        [Add Profile…]  │
+ │                     │  Profiles                                   [+]  │
  │                     │  ┌──────────────────────────────────────────┐    │
  │                     │  │ Profile        Commits as         Status │    │
  │                     │  │ (AL) Ada L…    Ada Lovelace     [Active] ⋮    │
@@ -122,9 +122,10 @@ A sidebar and a page, in libadwaita's own widgets and colours, so light, dark an
  └─────────────────────┴──────────────────────────────────────────────────┘
 ```
 
-- **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". "Add Profile…" signs in another account.
-- **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, "Check a Repository…" and what it found.
-- **Settings**: the switch of the top-bar icon, and About.
+- **Profiles**: the account that gh has as the active one, and one line for each profile, with what its commits say, and for each account that gh has and the file does not. Signed out, the card says so and has "Sign In" and, for the name and email alone, "Only Set Name and Email…". The profile in use says "Active"; another has "Switch". An account with no profile says "Not set up" and has "Use This Account". A sign-in that GitHub no longer takes has "Sign In Again". A card with "Set Up" appears only when git is not set up to use gh. The ⋮ of a profile has "Change Name and Email…" and "Sign Out"; the ⋮ of an account with no profile has "Sign Out". The "+" beside "Profiles" signs in another account.
+- **Diagnostics**: one line for each thing the app depends on, with a mark that says whether it holds: git installed and gh installed, each with its version, the sign-in, where gh keeps it, git's use of gh for github.com, and the name and email of commits. Where the app can put a line right, the line has the button. Under them, what the folder button beside "Repository" found.
+- **Settings**: the switches of the top-bar icon, of the start at login, of the check of git then and of the warning of an expired sign-in, and the full reset. About is in the main menu alone.
+- **Shortcuts**: the main menu's "Keyboard Shortcuts", or Ctrl+?, lists them, in libadwaita's window for it, which needs 1.8. They cannot be changed. Ctrl+W closes the window, and Ctrl+Q quits, which takes the top-bar icon too. Ctrl+, opens Settings. F5 or Ctrl+R reads gh and git again. Ctrl+Shift+P switches to the next profile, in the order of the page, and after the last to the first; it opens Profiles, where the switch is seen. It passes over a profile whose sign-in GitHub no longer takes, and out of step it switches nothing. Under a dialog, Ctrl+, and Ctrl+Shift+P do nothing.
 - A sign-in, the wait while git and gh are run, and the choice of the name and email are a dialog over the window. Closing the dialog, or the window, leaves them.
 - What failed last is a banner under the header, with "Dismiss"; a profiles file that cannot be used is said there too.
 - git or gh missing takes the Profiles page, with which package to install and "Try Again".
@@ -133,9 +134,11 @@ The picture of an account is asked of `https://github.com/LOGIN.png`, by the log
 
 ## Signing in
 
-The core runs `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --scopes workflow`, with no standard input and without colours. gh prints the code and the address on standard error and then waits for GitHub. The core finds the code by its shape, `XXXX-XXXX`, not by gh's wording.
+The core runs `gh auth login --hostname github.com --git-protocol https --web --clipboard=false --scopes workflow,user:email`, with no standard input and without colours. gh prints the code and the address on standard error and then waits for GitHub. The core finds the code by its shape, `XXXX-XXXX`, not by gh's wording.
 
-`--scopes workflow` is not in the brief. At a terminal gh adds that scope when it sets git up itself; without a terminal it does not, and GitHub then refuses a push that changes a file in `.github/workflows`. Git Identity Manager asks for it too.
+The two scopes are not in the brief. The first is `workflow`. At a terminal gh adds that scope when it sets git up itself; without a terminal it does not, and GitHub then refuses a push that changes a file in `.github/workflows`. Git Identity Manager asks for it too.
+
+The second, `user:email`, lets the app read the account's email addresses, and change nothing. Without it GitHub tells only an email that the account made public, and most have none. Chosen by the owner on 2027-01-01, over having the user type the address. Its cost is one more line on GitHub's page of permissions.
 
 ```
  ┌───────────── Sign In to GitHub ───────── × ─┐
@@ -153,18 +156,22 @@ The core runs `gh auth login --hostname github.com --git-protocol https --web --
 - gh opens no browser without a terminal, so the app does, on the button: the code is seen and copied before the browser covers it.
 - No code within 30 seconds: the sign-in is stopped and the window says GitHub could not be reached. gh ends by itself when the code expires, after 15 minutes: the window says the sign-in ran out of time. Cancel stops gh, and so does closing the dialog or the window. Any other failure shows gh's own last line.
 - gh does not outlive the app: the kernel ends it when the app quits or is killed while gh waits (`PR_SET_PDEATHSIG`).
-- When gh ends well, the core runs `gh auth setup-git --hostname github.com`, then `gh api user`, and the window goes on to the identity. The profile is written when the identity is settled, with the name and email that git was left with.
+- When gh ends well, the core runs `gh auth setup-git --hostname github.com`, then `gh api user` and `gh api user/emails`, and the window goes on to the identity. The profile is written when the identity is settled, with the name and email that git was left with.
 
 ## The identity
 
-From `gh api user` come the name, the login, the number and the public email. The window offers:
+From `gh api user` come the name, the login, the number and the public email, and from `gh api user/emails` the primary one, when GitHub has verified it. The window offers:
 
 - **Name**: GitHub's name, or the login when the account has none.
-- **Email**: `ID+LOGIN@users.noreply.github.com`, selected. Then the public email, when there is one, and a field for another.
+- **Email**: `ID+LOGIN@users.noreply.github.com`, selected. Then the account's own email, its primary one, with a note that anyone can see it in the commits; the public email, when it is another; and a field for any other.
+
+The primary email is an extra: when it cannot be read, the window offers the rest and says nothing. That is so for an account signed in without `user:email`, by an earlier version or in a terminal, until `gh auth refresh -h github.com -s user:email` is run for it. GitHub can also be set to refuse a push that exposes a private email; the app does not read that setting.
 
 When git has neither a name nor an email, one button writes both with `git config --global`. When it has either, the window shows what git has beside what GitHub offers, with "Keep" selected, and replaces only what the user switches to "Replace". git is read and written only through `git config --global`, which follows `GIT_CONFIG_GLOBAL` and `~/.config/git/config`.
 
 That is so while no profile is in use, when what git has is nobody's yet. When a profile is in use, what git has is that profile's and stays in it, so the identity of a further profile has no "Keep": the window offers GitHub's values for the new account, and one button writes them.
+
+**With no account.** Somebody who keeps their code elsewhere, or nowhere, needs the name and the email and no sign-in. Chosen by the owner on 2027-01-01, over profiles with no account: a profile stays one of an account. Signed out, "Only Set Name and Email…" beside "Sign In", and "Change…" in Diagnostics, open the same dialog with no offer of GitHub's: the person types both, or keeps what git has. They are written to git's global settings alone; there is no profile, gh is not set up, and the top-bar icon and the start at login, which need a profile, stay as they are without one. The card then says "Commits use NAME <EMAIL>.", and the button "Change Name and Email…". A later sign-in finds them as what git has, with "Keep" selected.
 
 ## Signed in
 
@@ -173,6 +180,19 @@ The Profiles page shows the accounts, from `gh auth status --json hosts`, which 
 "Sign Out", of any account, asks first, then runs `gh auth logout --hostname github.com --user LOGIN`, which also revokes the token, and removes the profile from the file. The credential helper stays in git's configuration: gh may have other accounts, and a later sign-in needs it again.
 
 When the account was the active one, gh makes another of its accounts the active one. A switch or a read asked while gh signs out waits for it. If that account has a profile, the app finishes as a switch to it, and the question says so before: "Signing out makes another account the active one, with its name and email." It says so when the account is the one in use and another account with a profile is left; gh chooses which account it goes on with, and the app does not know it before. If it has none, or no account is left, the name and email stay in git as they were. gh cannot be put back after a sign-out, so when the switch fails it is said, and the card is out of step.
+
+## Full reset
+
+The bin beside "Full Reset", on the Settings page, takes away all that the app and its sign-ins left. Chosen by the owner on 2027-01-01, as Git Identity Manager has it. It names the accounts and asks first, with "Cancel" as the default, then:
+
+1. Reads gh again, and runs `gh auth logout --hostname github.com --user LOGIN` for every account it has, also one that was signed in at a terminal and has no profile. gh revokes the token and takes it out of the keyring: the app does not touch the keyring itself. The active account is the last, so gh never goes on with another.
+2. Takes `user.name` and `user.email` out of git's global settings, whoever set them. Leaving them was the other way, and a little less to build; commits would go on with the old name after a "full" reset.
+3. Deletes the profiles file, also one that cannot be used, which nothing else writes over.
+4. Deletes the pictures that were kept, and shows the Profiles page, with the sign-in.
+
+Unlike in Git Identity Manager, a sign-out that fails stops it short of steps 2 to 4: gh keeps a token that it could not revoke, as with no network. The other accounts are signed out all the same, the banner names the ones that are left and gives gh's reason, and their profiles stay, so that the reset can be asked again. When gh does not say who is signed in, nothing is taken away. When git fails, the file still goes, since its accounts have gone.
+
+Accounts of other hosts, the credential helper in git's configuration and the settings of the top-bar icon, of the start at login, of the check of git and of the question to a new user stay as they are.
 
 ## Several profiles
 
@@ -184,11 +204,11 @@ gh can have several accounts of github.com signed in, and one of them is the act
 2. Otherwise, when the profile in use is the one of gh's active account, the name and the email git has are written into it. One that git lacks leaves the profile's as it was. So a name changed with `git config --global` is that profile's from then on, and a switch away loses nothing: the switch back brings it again.
 3. Otherwise it is out of step, or no profile is in use, and the app writes what git has nowhere.
 
-**Adding.** "Add Profile…" is the sign-in again. gh asks nothing when it already has an account, and the account that signs in becomes its active one. Then come `setup-git`, the account's details and the identity. The new profile is then the one in use. It is named in the file from the login, with a number after it when that name is taken; a file that has `personal` keeps it.
+**Adding.** The "+" beside "Profiles" is the sign-in again. gh asks nothing when it already has an account, and the account that signs in becomes its active one. Then come `setup-git`, the account's details and the identity. The new profile is then the one in use. It is named in the file from the login, with a number after it when that name is taken; a file that has `personal` keeps it.
 
 When the browser signed in an account that already has a profile, none is added, and the app says: "LOGIN is already here. To add another account, choose it in the browser when GitHub asks who you are."
 
-**Leaving.** What the app starts and does not finish leaves gh on the account it was on. An "Add Profile…" that ends on an account that is already here, or an "Add Profile…" or a "Use This Account" that is cancelled or fails once gh's active account has changed, makes the account before the active one again. The account that signed in stays signed in, on its line, with no profile. When there was no account before, there is none to go back to, and the account stays the active one, as it does today.
+**Leaving.** What the app starts and does not finish leaves gh on the account it was on. A "+" sign-in that ends on an account that is already here, or a "+" sign-in or a "Use This Account" that is cancelled or fails once gh's active account has changed, makes the account before the active one again. The account that signed in stays signed in, on its line, with no profile. When there was no account before, there is none to go back to, and the account stays the active one, as it does today.
 
 One case leaves gh on the new account: the dialog is left while git's name and email are being written. git can have the new name already, and with gh put back the profile before would take that name for its own at the next read. So gh stays, the card is out of step, and "Switch" on the profile before puts all of it back. When git refuses the email after it took the name, the app writes back what git had before it goes back to the choice.
 
@@ -200,11 +220,11 @@ One case leaves gh on the new account: the dialog is left while git's name and e
 
 The order is this one. When the second step fails, also half way, the app puts back what it changed, git's name and email as they were and gh's account, and the window says what failed. When the third fails it is said and nothing is put back: the next read finds the profile in use by its name and email. While a switch runs, the lines take no click and the one that was clicked shows that it is working; there is no dialog. A switch asked from the menu before the app has read gh, as after a start at login, reads it first. One that fails opens the window, which has the banner.
 
-A profile whose sign-in GitHub no longer takes has "Sign In Again" where "Switch" would be. A switch to it asked from the menu fails, and says that. "Sign In Again" of an account that is not the active one ends with the active one as it was, and says nothing more.
+A profile whose sign-in GitHub no longer takes has "Sign In Again" where "Switch" would be. A switch to it asked from the menu fails, and says that. With no network gh cannot check any sign-in, which is not the same: every line is as usual, and a switch works, since gh and git make it on this computer alone. "Sign In Again" of an account that is not the active one ends with the active one as it was, and says nothing more.
 
 **An account with no profile.** "Use This Account" makes it gh's active account when it is not, and goes on as after a sign-in: `setup-git`, the account's details, the identity.
 
-**Changing the name and email.** Of the profile in use, as before: the dialog, then git and the profile. Of another, the dialog writes the profile alone, and git gets it at the next switch; it offers what the profile has, with "Keep what the profile has now" selected, beside GitHub's values. The details of an account that is not the active one come from `gh api users/LOGIN`, which has the same fields.
+**Changing the name and email.** Of the profile in use, as before: the dialog, then git and the profile. Of another, the dialog writes the profile alone, and git gets it at the next switch; it offers what the profile has, with "Keep what the profile has now" selected, beside GitHub's values. The details of an account that is not the active one come from `gh api users/LOGIN`, which has the same fields. Its primary email is not offered, since GitHub tells that of the active account alone.
 
 **Out of step.** A terminal can run `gh auth switch`, or sign an account in or out. gh's active account is then not the account of the profile in use, and may have no profile at all. The app changes nothing by itself. The card of the active account says "Commits use NAME <EMAIL>, which is not LOGIN's". When the account has a profile the card has "Use LOGIN's Name and Email", which finishes the switch; when it has none, "Use This Account". Diagnostics has the same sentence and button, in place of its line of the name and email, under "Git and GitHub CLI are not on the same account". No line says "Active" then, the menu has no ●, and each profile has "Switch": on the profile of gh's account it finishes the switch, and on the one in use it brings gh back.
 
@@ -214,10 +234,11 @@ gh says who is signed in; the file never does. When the app starts, or the windo
 
 | gh | The file | The window |
 |---|---|---|
-| No account | No profile | Sign in |
+| No account | No profile | Sign in, or the name and email alone |
 | An account | No profile for it | Its line says "Not set up", with "Use This Account". Nothing is written before the click. This is also where a sign-in that was left at the identity step comes back to |
 | An account | Its profile | Its line |
-| An account whose token gh calls bad | Its profile | Its line, with "The sign-in is no longer valid" and "Sign In Again" |
+| An account whose token GitHub refused | Its profile | Its line, with "The sign-in is no longer valid" and "Sign In Again" |
+| An account, and GitHub was not reached | Its profile | Its line as usual. Diagnostics says "GitHub could not be reached to check the sign-in", with no mark of something wrong |
 | No such account | A profile | The profile is removed. When it was the one in use, none is in use: the name and email stay in git, and the card is out of step |
 | No account | Profiles | Sign in. The profiles are removed |
 | The active account is not the one of the profile in use | | Out of step, as above |
@@ -236,15 +257,53 @@ The app owns an `org.kde.StatusNotifierItem` object, registers it with `org.kde.
 
 Signed out, the first entry is "Sign In…". A click on a profile that is not in use switches to it; on the one in use it does nothing. Accounts with no profile are not in the menu. In Tare's top bar a click opens the menu and a double click opens the window. The bar hands the app an activation token before either, through `ProvideXdgActivationToken`, which the app uses to raise its window.
 
-The setting is a GSettings key, `status-icon`, true by default, shown as a switch on the Settings page. So Tare can change the default with an override, as it does for other apps.
+The icon has two settings, each a GSettings key shown as a switch under "Background" on the Settings page: `status-icon`, true by default, and `start-at-login`, false until the person says yes. So Tare can change a default with an override, as it does for other apps. The icon and staying in the background are one setting: without the icon an app in the background would do nothing and could not be seen.
 
-- **On**: the icon is there while the app runs. Closing the window keeps the app when the file has a profile. At login the app starts in the background when a profile exists.
-- **Off**: no icon. Closing the window quits. The start at login quits at once. An icon that a bar already has is not taken off the bus, since a bar keeps the icon of an item that only leaves: the item says its status is `Passive`, which hides it, and `Active` when the switch is on again.
-- **No watcher on the bus**: the app runs as with the setting off. The switch cannot be changed and says "Nothing on this computer shows status icons." The app watches the bus name, so the icon appears when a watcher does.
+- **On**: the icon is there while the app runs. Closing the window keeps the app when the file has a profile.
+- **Off**: no icon. Closing the window quits. The start at login quits at once, and its switch cannot be changed. An icon that a bar already has is not taken off the bus, since a bar keeps the icon of an item that only leaves: the item says its status is `Passive`, which hides it, and `Active` when the switch is on again.
+- **Start at login**: when it is on, the icon is on and a profile exists, the app starts in the background at login. Otherwise it quits at once. It changes nothing for an app that is running.
+- **The question**: the window asks "Start at Login?" once, with "Not Now" and "Start at Login", when an account has a profile, which for a new user is right after the first sign-in. Closing the question is a no. It is not asked while the icon is off or nothing shows icons, nor when the key has a value of the person's own, which a no writes too, or a default of true from an override. 1.0.0 started at login without asking: whoever comes from it is asked at the next window, and until then the app does not start at login.
+- **No watcher on the bus**: the app runs as with the icon off. No switch under "Background" can be changed, and the icon's says "Nothing on this computer shows status icons." The app watches the bus name, so the icon appears when a watcher does.
 - **A watcher that is late, or leaves**: started at login, the app waits 30 seconds for a watcher, since the shell's extensions can come after it, and quits if none came. Once it has shown its icon it stays when the watcher leaves, as when the shell restarts, and registers again when one is back.
-- **At login no gh is run**: the menu comes from the profiles file. gh and git are asked when the window opens.
+- **The menu needs no gh at login**: it comes from the profiles file. gh is asked when the window opens, and git too, but for the two checks below.
 
 The menu's entries get new numbers each time the menu changes, so a click on a menu that the bar drew before the change is refused, not taken for another entry. A `_` in a name is sent as `__`, since the bar reads one as a mnemonic. `IconThemePath` names the app's own folder, `/usr/share/tare-git-accounts/icons`, which has the one icon file in it. The bar then looks in that folder alone, and with no icon theme there it finds only a file that lies in the folder itself; a folder laid out as a theme, as `share/icons` is, gave the bar's three-dot placeholder when the app ran from the tree.
+
+## The check of git at login
+
+An app that starts at login, and stays, looks at git once: whether it is installed, whether its global settings can be read and have a name and an email, and whether it uses gh for github.com. When all is in order it says nothing. Otherwise it sends one notification, "Git needs attention", with the first of these that does not hold, and a click opens Diagnostics. It is sent again at each login until it is put right.
+
+Its setting is the GSettings key `check-git`, true by default, shown as a switch under the one of the start at login. It is on by default since it is only for people who said yes to the start at login; while that is off, this switch cannot be changed. Whether GitHub still takes the sign-in is not part of it: that takes gh and the network, and has a check of its own.
+
+## The warning of an expired sign-in
+
+While the app keeps itself in the background, it runs `gh auth status` once an hour, and at once when it was started at login. When GitHub no longer takes the sign-in of a profile's account, the app sends one notification, "GitHub sign-in expired", which names the account, or each of them. A click opens the Profiles page, which has "Sign In Again". An account of gh with no profile is not warned of.
+
+- **Expired, or not reached**: gh's `state` is `error` for both, and only its words differ. The app warns only when they have GitHub's answer, 401, and never for a computer with no network. When GitHub was not reached, as at a login before the network is up, it is asked again after five minutes.
+- **Once**: a sign-in is warned of once, and again only when it was good in between or after the next login. The notification is taken away when the sign-in is good again at a check, and when the window opens.
+- **It only reads**: it does not go through the session, so the window, the menu and the profiles stay as they are.
+- **Not before it happens**: gh does not say when a sign-in will end, so the app cannot warn ahead.
+- **The setting** is the GSettings key `check-sign-in`, true by default, a switch on the Settings page. It has an effect only with the icon, without which the app does not stay.
+
+## The question to a new user
+
+At login, when the file has no profile, the app sends one notification and ends:
+
+```
+ Set up git and GitHub?
+ Sign in once, and git is ready to push and puts your name on your commits.
+                                                                  [ Set Up ]
+```
+
+"Set Up", or a click beside it, opens the window, which has "Sign In".
+
+- **Once**: whoever does not use git is not asked again. The app turns the GSettings key `setup-reminder`, true by default, off when it has sent the notification.
+- **No switch**: who sees the Settings page has found the app, and needs no question. The key is there so that Tare can turn the question off with an override.
+- **On its own**: it needs neither the icon nor the start at login, since the autostart file runs the app at each login anyway.
+- **No git and no gh is run**: no profile is all it looks at. The package brings git and gh, so what a new user lacks is the sign-in. Somebody who set git up by hand is asked once too.
+- **A file that cannot be used** is not "no profile": nothing is sent, and the window says what is wrong with it.
+- **The click**: the app has ended by then, so the bus starts it, with `dbus-1/services/dev.tareos.GitAccounts.service` and `DBusActivatable=true` in the desktop file. So any program of the session can start the app by its name, as it can by its command; the app grid starts it this way too. An install outside the system's folders, as `make dev`'s, has no service file that the bus reads, so there a click opens nothing once the app has ended.
+- Opening the window takes the notification away.
 
 ## The profiles file
 
@@ -276,7 +335,7 @@ The file holds what git and gh cannot: which name and email go with which accoun
 
 ## Checking a repository
 
-Diagnostics has "Check a Repository…", which opens the folder chooser. For the folder that was chosen the core asks git, and gh nothing:
+Diagnostics has a folder button beside "Repository", "Check a Repository", which opens the folder chooser. For the folder that was chosen the core asks git, and gh nothing:
 
 - `git -C FOLDER rev-parse --git-dir`: whether the folder is in a repository, one with no working tree too.
 - `git -C FOLDER config --show-scope --show-origin --get user.name`, and the same for `user.email`: what git would use there, and the file it is from.
@@ -312,23 +371,30 @@ Not built, and not planned. What is known, for the day they are asked for:
 
 As Tare Store: `meson.build` has the version on its own line, `make dist` writes `dist/tare-git-accounts-VERSION.tar.xz` from the commit, and the packaging is in `build-aux/debian`. `make deb` builds the package from that archive, in `dist`. The Release workflow gets the store's build job, so a release has its archive.
 
-The package installs the program, `dev.tareos.GitAccounts.desktop` with `Categories=GNOME;GTK;Development;RevisionControl;`, the metainfo with a `<description>`, the settings schema, the app's icon and its symbolic one, the autostart file, and `LICENSE`.
+The package installs the program, `dev.tareos.GitAccounts.desktop` with `Categories=GNOME;GTK;Development;RevisionControl;`, the metainfo with a `<description>`, the settings schema, the app's icon and its symbolic one, the autostart file, the D-Bus service file, and `LICENSE`.
 
 No code is taken from Git Identity Manager, so its notice is not needed. If that changes while building, its copyright line goes in `LICENSE` and in `build-aux/debian/copyright`.
+
+## Translations
+
+A language is a file `po/LANGUAGE.po` and its line in `po/LINGUAS`. The 47 of 1.1.0 were written by Claude in one go, and read by no native speaker: one who finds a mistake is right. They are the languages of Tare Store that could be written well; the others were left out: a wrong word about a token or a reset is worse than an English one. A text that is changed is shown in English until it is translated again.
+
+"Login" is the start of the session on the computer, and "sign-in" is GitHub's. Many languages have one word for both, so there the first is worded as the start of the session, or names the computer.
 
 ## Tests
 
 - **`make check`**: shellcheck and shfmt on the scripts, `appstreamcli validate --no-net` on the metainfo, `desktop-file-validate`, the schema compiled strictly, and, on a release branch, the version of `meson.build` against the branch's.
 - **`make test`**: builds everything with warnings as errors and runs `meson test`.
-  - What gh prints: the code and address, among other lines and without them; the status, signed in and out, with one account and with several; the account's details, with and without a name or a public email.
+  - What gh prints: the code and address, among other lines and without them; the status, signed in and out, with one account and with several; the account's details, with and without a name or a public email; its primary email, and none that is not verified.
   - The identity: nothing set, one set, both set, kept and replaced.
   - The profiles file: written, read back, an unknown version, a broken file, several profiles, none in use, two of one account.
   - Whole flows, with a stand-in `gh` that is a script and the real `git`, in a temporary home: a sign-in to its end, no code, a failure, running out of time, cancelling, signing out, git missing, gh missing.
-  - Several accounts, the same way, with a stand-in `gh` that has several and switches: a second account added; the same account signed in again, and an add left at the identity, each with gh back where it was; "Sign In Again" of an account that is not the active one; a switch, and git's name and email after it; a switch to a profile with no email; a switch whose second step fails half way, and git and gh back where they were; a switch asked before gh was read; a switch to an account GitHub no longer takes; a name changed in git, taken into the profile in use and into no other, and a name taken out of git, which empties none; gh switched from outside, nothing written, then finished, and then brought back; a switch made in full outside, found by its name and email; the account in use signed out with another left; a profile whose account gh no longer has.
+  - Several accounts, the same way, with a stand-in `gh` that has several and switches: a second account added; the same account signed in again, and an add left at the identity, each with gh back where it was; "Sign In Again" of an account that is not the active one; a switch, and git's name and email after it; a switch to a profile with no email; a switch whose second step fails half way, and git and gh back where they were; a switch asked before gh was read; a switch to an account GitHub no longer takes; a switch with no network; a name changed in git, taken into the profile in use and into no other, and a name taken out of git, which empties none; gh switched from outside, nothing written, then finished, and then brought back; a switch made in full outside, found by its name and email; the account in use signed out with another left; a profile whose account gh no longer has.
   - A repository, with the real `git` in temporary folders: no repository; a name of the repository's own; no email; each kind of remote and none; a push address that is not the fetch one; an address with a name and a token in it, shown without them and with no word of who pushes.
   - The tray, on a private bus with a stand-in watcher: registered, the menu's layout, a click, a click on a menu that has changed, the watcher leaving and coming back, no watcher, the icon switched off and on.
+  - The start at login, with the app itself on a private bus and a stand-in watcher: it stays with the start at login on, and ends by default, with the icon off and with no profile. The question to a new user, on a stand-in for the desktop's notifications: sent with its button when there is no profile, whatever the settings of the icon and the start at login say, and not again at the next login; not sent when it is off, when there is a profile, or when the file cannot be used. The check of git, with the real git: nothing said when all is in order or the check is off; a notification that opens Diagnostics with git missing, with no name and email, with no gh as the helper, and with settings git cannot read. The sign-ins, with the stand-in `gh`: a notification that opens Profiles for one that GitHub refused; nothing said of one that is good, of a GitHub that was not reached, or of an account with no profile; gh not run when the setting is off. GTK needs a display, so without one, as in the build of the package, this test is skipped. The Check job gives it one, with `xvfb-run`.
   - gh ending when the app does, with the test run once more as the app that ends.
-- The window has no automated test. The owner's list under Done is its test.
+- The window itself has no automated test. The owner's list under Done is its test.
 
 ## Decisions
 
@@ -342,7 +408,9 @@ Made by the owner on 2026-12-31, on seeing the bar: the top-bar icon is Git's lo
 
 Made by the owner on 2026-12-31, once the first release was checked: several profiles with switching, as Git Identity Manager has them, and the repository check are in 1.0.0, which is not released before them. No rule by folder or by organization.
 
-Made while writing that part, for the owner to overrule:
+Made by the owner on 2027-01-01: the start at login has a setting of its own. The icon and staying in the background stay one. A new user is asked once, at login, whether to set git and GitHub up, without a look at git. That question has no switch on the Settings page. The app starts at login only for a person who said yes: a new user who ignores the first question has nothing started, and one who sets an account up is asked in the window. An app that starts at login also looks at git, which has a switch.
+
+Made while writing the part of several profiles, for the owner to overrule:
 
 - An account has one profile.
 - The profile in use is the one git's name and email belong to. In step, the app writes into it what git has, and never an empty value.
@@ -362,7 +430,7 @@ Made while writing this, for the owner to overrule:
 - The Check job runs in a container of Debian testing and also builds the package.
 - The start at login is a file of the package, and the app quits at once when it has nothing to show.
 - The app stays in the background, and starts at login, only when the file has a profile. A user who never signed in has no icon, and signing out removes the profile.
-- The sign-in asks for the `workflow` scope, which the brief's command does not.
+- The sign-in asks for the `workflow` and `user:email` scopes, which the brief's command does not.
 - An account that gh already has is taken only on a click, "Use This Account".
 - Signing out leaves the credential helper in git's configuration.
 - Started at login, the app waits 30 seconds for a watcher.

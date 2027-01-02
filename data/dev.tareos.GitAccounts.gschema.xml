@@ -4,7 +4,27 @@
     <key name="status-icon" type="b">
       <default>true</default>
       <summary>Show an icon in the top bar</summary>
-      <description>With the icon, Git Accounts keeps running in the background when its window is closed, and starts when the person logs in. Without it, closing the window quits.</description>
+      <description>With the icon, Git Accounts keeps running in the background when its window is closed. Without it, closing the window quits.</description>
+    </key>
+    <key name="start-at-login" type="b">
+      <default>false</default>
+      <summary>Start when the person logs in</summary>
+      <description>Git Accounts starts in the background, with its icon in the top bar and no window. This has no effect without the icon, or while no account is set up. While nobody has set it, the window asks once an account is set up.</description>
+    </key>
+    <key name="check-git" type="b">
+      <default>true</default>
+      <summary>Check git when starting at login</summary>
+      <description>Git Accounts sends a notification if git is not installed, has no name or email, or does not use GitHub CLI for github.com. This has no effect unless it starts at login.</description>
+    </key>
+    <key name="check-sign-in" type="b">
+      <default>true</default>
+      <summary>Warn when a GitHub sign-in expires</summary>
+      <description>While Git Accounts runs in the background, it asks GitHub once an hour whether it still takes the sign-in of each profile, and sends a notification if not. This has no effect without the icon.</description>
+    </key>
+    <key name="setup-reminder" type="b">
+      <default>true</default>
+      <summary>Ask a new user whether to set up git and GitHub</summary>
+      <description>At login, one notification asks it if no account is set up. Git Accounts then turns this off, so that it does not ask again. The window has no switch for it.</description>
     </key>
   </schema>
 </schemalist>

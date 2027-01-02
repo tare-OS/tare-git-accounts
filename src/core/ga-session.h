@@ -57,7 +57,8 @@ const GaProfile	 *ga_session_get_profile_in_use	(GaSession	*self);
  * profile. Something outside the app did that, and the app writes nothing
  * until the person says which they want. */
 gboolean	  ga_session_is_out_of_step	(GaSession	*self);
-/* What GitHub says of the account, in CHOOSING_IDENTITY. */
+/* What GitHub says of the account, in CHOOSING_IDENTITY. NULL there when
+ * nobody is signed in, and the choice is of git's name and email alone. */
 const GaUser	 *ga_session_get_user		(GaSession	*self);
 /* What git has now. Never NULL; its fields are, when git has none. */
 const GaIdentity *ga_session_get_identity	(GaSession	*self);
@@ -96,7 +97,8 @@ void		  ga_session_use_account	(GaSession	*self,
 /* Goes to the choice of the identity of a profile; NULL is the profile of
  * the account gh uses. For the profile in use the choice is written to git
  * and to the profile; for another, to the profile alone, and git gets it
- * when the profile is switched to. */
+ * when the profile is switched to. In SIGNED_OUT there is no profile, and
+ * the choice is written to git alone. */
 void		  ga_session_change_identity	(GaSession	*self,
 						 const char	*profile_id);
 /* In CHOOSING_IDENTITY, whether what git has can be kept: it is nobody's
@@ -117,6 +119,11 @@ void		  ga_session_apply_identity	(GaSession	*self,
  * The state is SWITCHING until it has ended and all was read again. */
 void		  ga_session_switch		(GaSession	*self,
 						 const char	*profile_id);
+/* The profile after the one in use, in the file's order, and after the last the
+ * first: what a switch with no profile named goes to. One whose sign-in GitHub
+ * no longer takes is passed over. NULL when there is no other, outside
+ * SIGNED_IN, and out of step, where the person says which they want. */
+const GaProfile	 *ga_session_get_next_profile	(GaSession	*self);
 /* The profile a switch is going to, in SWITCHING; NULL elsewhere. */
 const char	 *ga_session_get_switching	(GaSession	*self);
 /* Leaves a sign-in, a setup or the choice of the identity. */
@@ -127,5 +134,15 @@ void		  ga_session_cancel		(GaSession	*self);
  * its accounts, and that one's profile, if it has one, is put in use. */
 void		  ga_session_sign_out		(GaSession	*self,
 						 const char	*login);
+/* Takes away all there is: signs out every account of github.com that gh
+ * has, with a profile or not, then takes the name and email out of git and
+ * deletes the profiles file, also one that cannot be used. From SIGNED_IN,
+ * FOUND_ACCOUNT and SIGNED_OUT; FALSE elsewhere, when nothing was started.
+ *
+ * gh is read first, and when it does not answer nothing is taken away. When
+ * an account cannot be signed out the others still are, and git's name and
+ * email and that account's profile stay, so that it can be asked again. The
+ * state is LOADING until it has ended and all was read again. */
+gboolean	  ga_session_reset		(GaSession	*self);
 
 G_END_DECLS

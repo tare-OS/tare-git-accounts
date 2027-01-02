@@ -8,7 +8,7 @@
 
 #include <unistd.h>
 
-#define LOGIN_CALL "auth login --hostname github.com --git-protocol https --web --clipboard=false --scopes workflow\n"
+#define LOGIN_CALL "auth login --hostname github.com --git-protocol https --web --clipboard=false --scopes workflow,user:email\n"
 
 typedef struct {
 	int calls;
@@ -260,6 +260,8 @@ test_accounts (void)
 	g_assert_false (ga_accounts_find (accounts, "hubot")->active);
 	g_assert_true (ga_accounts_find (accounts, "hubot")->valid);
 	g_assert_false (ga_accounts_find (accounts, "mona")->valid);
+	g_assert_true (ga_accounts_find (accounts, "mona")->rejected);
+	g_assert_false (ga_accounts_find (accounts, "hubot")->rejected);
 	ga_test_home_free (home);
 }
 
@@ -474,6 +476,9 @@ test_user (void)
 	g_assert_cmpint (user->id, ==, 583231);
 	g_assert_cmpstr (user->name, ==, "The Octocat");
 	g_assert_null (user->email);
+	/* An account signed in without the permission to read its emails: gh
+	 * fails at them, and the rest is as good. */
+	g_assert_null (user->primary_email);
 
 	ga_test_set_fake (home, "mode", "user-fail");
 	ga_github_get_user_async (GA_GITHUB (gh), NULL, NULL, ga_test_async_cb, &res2);
@@ -488,6 +493,39 @@ test_user (void)
 	ga_github_get_user_async (GA_GITHUB (gh), NULL, NULL, ga_test_async_cb, &res3);
 	g_assert_null (ga_github_get_user_finish (GA_GITHUB (gh), ga_test_wait_result (&res3), &error));
 	g_assert_error (error, GA_ERROR, GA_ERROR_FAILED);
+	ga_test_home_free (home);
+}
+
+static void
+test_user_primary_email (void)
+{
+	GaTestHome *home = ga_test_home_new (TRUE, TRUE);
+	g_autoptr(GaGh) gh = ga_gh_new ();
+	g_autoptr(GError) error = NULL;
+	g_autoptr(GAsyncResult) res = NULL;
+	g_autoptr(GAsyncResult) res2 = NULL;
+	g_autoptr(GaUser) user = NULL;
+	g_autoptr(GaUser) other = NULL;
+	g_autofree char *calls = NULL;
+
+	ga_test_set_fake (home, "account", "octo");
+	ga_test_set_fake (home, "others", "hubot\n");
+	ga_test_set_fake (home, "emails.json",
+			  "[{\"email\":\"octo@private.example\",\"primary\":true,\"verified\":true,\"visibility\":\"private\"}]\n");
+	ga_github_get_user_async (GA_GITHUB (gh), NULL, NULL, ga_test_async_cb, &res);
+	user = ga_github_get_user_finish (GA_GITHUB (gh), ga_test_wait_result (&res), &error);
+	g_assert_no_error (error);
+	g_assert_null (user->email);
+	g_assert_cmpstr (user->primary_email, ==, "octo@private.example");
+
+	/* GitHub tells the emails of the active account alone: they are not
+	 * taken for another's. */
+	ga_github_get_user_async (GA_GITHUB (gh), "hubot", NULL, ga_test_async_cb, &res2);
+	other = ga_github_get_user_finish (GA_GITHUB (gh), ga_test_wait_result (&res2), &error);
+	g_assert_no_error (error);
+	g_assert_null (other->primary_email);
+	calls = ga_test_get_fake (home, "calls");
+	g_assert_cmpstr (calls, ==, "api user\napi user/emails\napi users/hubot\n");
 	ga_test_home_free (home);
 }
 
@@ -628,6 +666,7 @@ main (int argc,
 	g_test_add_func ("/gh/accounts", test_accounts);
 	g_test_add_func ("/gh/switch", test_switch);
 	g_test_add_func ("/gh/user", test_user);
+	g_test_add_func ("/gh/user-primary-email", test_user_primary_email);
 	g_test_add_func ("/gh/user/of-login", test_user_of_login);
 	g_test_add_func ("/gh/sign-in/second", test_sign_in_second);
 	g_test_add_func ("/gh/sign-out/other", test_sign_out_other);

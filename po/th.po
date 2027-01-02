@@ -1,0 +1,1197 @@
+# Thai translation of Git Accounts.
+# This file is distributed under the same license as the tare-git-accounts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: tare-git-accounts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 23:29+0000\n"
+"PO-Revision-Date: 2027-01-01 12:00+0000\n"
+"Last-Translator: Tare\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.desktop.in:3
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:6 src/app/ga-application.c:380
+#: src/app/ga-application.c:551 src/app/ga-application.c:566
+#: src/app/ga-window.c:524 src/app/ga-window.c:581
+msgid "Git Accounts"
+msgstr "Git Accounts"
+
+#: data/autostart/dev.tareos.GitAccounts.desktop.in:4
+msgid "Show the Git Accounts icon in the top bar"
+msgstr "แสดงไอคอน Git Accounts ในแถบด้านบน"
+
+#: data/dev.tareos.GitAccounts.desktop.in:4
+msgid "GitHub Sign-In"
+msgstr "การลงชื่อเข้าใช้ GitHub"
+
+#: data/dev.tareos.GitAccounts.desktop.in:5
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:7
+msgid "Sign in to GitHub and set up git"
+msgstr "ลงชื่อเข้าใช้ GitHub และตั้งค่า git"
+
+#. Translators: search terms to find this app. Do not translate or localize the semicolons. The list must end with a semicolon.
+#: data/dev.tareos.GitAccounts.desktop.in:7
+msgid "git;github;gh;account;identity;sign in;login;commit;"
+msgstr "git;github;gh;บัญชี;ตัวตน;ลงชื่อเข้าใช้;ล็อกอิน;commit;"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:6
+msgid "Show an icon in the top bar"
+msgstr "แสดงไอคอนในแถบด้านบน"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:7
+msgid ""
+"With the icon, Git Accounts keeps running in the background when its window "
+"is closed. Without it, closing the window quits."
+msgstr ""
+"เมื่อมีไอคอน Git Accounts จะทำงานต่อในเบื้องหลังเมื่อปิดหน้าต่าง หากไม่มีไอคอน "
+"การปิดหน้าต่างจะเป็นการออกจากโปรแกรม"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:11
+msgid "Start when the person logs in"
+msgstr "เริ่มเมื่อผู้ใช้เข้าสู่ระบบคอมพิวเตอร์"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:12
+msgid ""
+"Git Accounts starts in the background, with its icon in the top bar and no "
+"window. This has no effect without the icon, or while no account is set up. "
+"While nobody has set it, the window asks once an account is set up."
+msgstr ""
+"Git Accounts จะเริ่มในเบื้องหลัง โดยมีไอคอนในแถบด้านบนและไม่มีหน้าต่าง "
+"ตัวเลือกนี้ไม่มีผลหากไม่มีไอคอน หรือขณะที่ยังไม่มีบัญชีใดที่ตั้งค่าไว้ ตราบใดที่ยังไม่มีใครกำหนดตัวเลือกนี้ "
+"หน้าต่างจะถามเมื่อตั้งค่าบัญชีแล้ว"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:16
+msgid "Check git when starting at login"
+msgstr "ตรวจสอบ git เมื่อเริ่มตอนเข้าสู่ระบบคอมพิวเตอร์"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:17
+msgid ""
+"Git Accounts sends a notification if git is not installed, has no name or "
+"email, or does not use GitHub CLI for github.com. This has no effect unless "
+"it starts at login."
+msgstr ""
+"Git Accounts จะส่งการแจ้งเตือนหากไม่ได้ติดตั้ง git หรือ git ไม่มีชื่อหรืออีเมล หรือไม่ได้ใช้ "
+"GitHub CLI สำหรับ github.com ตัวเลือกนี้ไม่มีผลเว้นแต่โปรแกรมจะเริ่มเมื่อเข้าสู่ระบบคอมพิวเตอร์"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:21
+msgid "Warn when a GitHub sign-in expires"
+msgstr "เตือนเมื่อการลงชื่อเข้าใช้ GitHub หมดอายุ"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:22
+msgid ""
+"While Git Accounts runs in the background, it asks GitHub once an hour "
+"whether it still takes the sign-in of each profile, and sends a notification "
+"if not. This has no effect without the icon."
+msgstr ""
+"ขณะทำงานในเบื้องหลัง Git Accounts จะถาม GitHub "
+"ชั่วโมงละครั้งว่ายังยอมรับการลงชื่อเข้าใช้ของแต่ละโปรไฟล์อยู่หรือไม่ "
+"และส่งการแจ้งเตือนหากไม่ยอมรับแล้ว ตัวเลือกนี้ไม่มีผลหากไม่มีไอคอน"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:26
+msgid "Ask a new user whether to set up git and GitHub"
+msgstr "ถามผู้ใช้ใหม่ว่าต้องการตั้งค่า git และ GitHub หรือไม่"
+
+#: data/dev.tareos.GitAccounts.gschema.xml:27
+msgid ""
+"At login, one notification asks it if no account is set up. Git Accounts "
+"then turns this off, so that it does not ask again. The window has no switch "
+"for it."
+msgstr ""
+"เมื่อเข้าสู่ระบบคอมพิวเตอร์ จะมีการแจ้งเตือนหนึ่งครั้งเพื่อถามเรื่องนี้หากยังไม่มีบัญชีใดที่ตั้งค่าไว้ "
+"จากนั้น Git Accounts จะปิดตัวเลือกนี้เพื่อไม่ให้ถามอีก ในหน้าต่างไม่มีสวิตช์สำหรับตัวเลือกนี้"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:9
+msgid ""
+"Git Accounts signs you in to GitHub and leaves git ready to use: after it, "
+"pushing and pulling over HTTPS ask for no password, and your commits carry "
+"your name and email."
+msgstr ""
+"Git Accounts พาคุณลงชื่อเข้าใช้ GitHub และทำให้ git พร้อมใช้งาน หลังจากนั้นการ push และ "
+"pull ผ่าน HTTPS จะไม่ถามรหัสผ่าน และ commit ของคุณจะมีชื่อและอีเมลของคุณ"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:10
+msgid ""
+"You sign in through the browser, with a one-time code that the window shows. "
+"Git Accounts then offers your name and a choice of email, the private "
+"address that GitHub gives every account or your own, and never replaces a "
+"name or email that git already has without asking. It keeps no password "
+"itself: the GitHub CLI holds the sign-in, in the keyring."
+msgstr ""
+"คุณลงชื่อเข้าใช้ผ่านเบราว์เซอร์ด้วยรหัสแบบใช้ครั้งเดียวที่หน้าต่างแสดง จากนั้น Git Accounts "
+"จะเสนอชื่อของคุณและให้เลือกอีเมล ระหว่างที่อยู่ส่วนตัวที่ GitHub ให้กับทุกบัญชีกับที่อยู่ของคุณเอง "
+"และจะไม่แทนที่ชื่อหรืออีเมลที่ git มีอยู่แล้วโดยไม่ถามก่อน โปรแกรมไม่ได้เก็บรหัสผ่านใดๆ ไว้เอง "
+"GitHub CLI เป็นผู้เก็บข้อมูลการลงชื่อเข้าใช้ไว้ในพวงกุญแจ"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:11
+msgid ""
+"You can sign in more than one account, such as a personal and a work one, "
+"and switch between them. A switch changes the account that GitHub’s tools "
+"use and the name and email of your commits together, for the whole computer."
+msgstr ""
+"คุณสามารถลงชื่อเข้าใช้ได้มากกว่าหนึ่งบัญชี เช่น บัญชีส่วนตัวและบัญชีที่ทำงาน แล้วสลับไปมาได้ "
+"การสลับจะเปลี่ยนทั้งบัญชีที่เครื่องมือของ GitHub ใช้ และชื่อกับอีเมลใน commit ของคุณไปพร้อมกัน "
+"สำหรับทั้งเครื่อง"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:12
+msgid ""
+"An icon in the top bar shows which account is in use, and its menu switches "
+"to another. Git Accounts can also check a repository: whose name and email a "
+"commit there would have, and who a push would be made as."
+msgstr ""
+"ไอคอนในแถบด้านบนแสดงว่ากำลังใช้บัญชีใดอยู่ และเมนูของไอคอนใช้สลับไปยังบัญชีอื่นได้ Git "
+"Accounts ยังตรวจสอบคลัง git ได้ด้วยว่า commit ในคลังนั้นจะมีชื่อและอีเมลของใคร และจะ "
+"push ในนามของใคร"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:17
+msgid "Tare"
+msgstr "Tare"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:37
+msgid "More control over how Git Accounts runs, and a way to start over:"
+msgstr "ควบคุมการทำงานของ Git Accounts ได้มากขึ้น และมีวิธีเริ่มต้นใหม่ทั้งหมด:"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:39
+msgid ""
+"Git Accounts starts at login only if you say yes. It asks once an account is "
+"set up, and Settings has a switch for it."
+msgstr ""
+"Git Accounts จะเริ่มเมื่อเข้าสู่ระบบคอมพิวเตอร์ก็ต่อเมื่อคุณตอบตกลง "
+"โปรแกรมจะถามหนึ่งครั้งเมื่อตั้งค่าบัญชีแล้ว และมีสวิตช์สำหรับเรื่องนี้ในการตั้งค่า"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:40
+msgid ""
+"When it starts at login, it checks git and notifies you if something needs "
+"attention. You can turn that off in Settings."
+msgstr ""
+"เมื่อเริ่มตอนเข้าสู่ระบบคอมพิวเตอร์ โปรแกรมจะตรวจสอบ git และแจ้งเตือนคุณหากมีสิ่งที่ต้องดูแล "
+"คุณสามารถปิดได้ในการตั้งค่า"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:41
+msgid ""
+"While it runs in the background, it notifies you if a GitHub sign-in "
+"expires. You can turn that off in Settings."
+msgstr ""
+"ขณะทำงานในเบื้องหลัง โปรแกรมจะแจ้งเตือนคุณหากการลงชื่อเข้าใช้ GitHub หมดอายุ "
+"คุณสามารถปิดได้ในการตั้งค่า"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:42
+msgid ""
+"If no account is set up, a notification at login asks once whether to set up "
+"git and GitHub."
+msgstr ""
+"หากยังไม่มีบัญชีใดที่ตั้งค่าไว้ การแจ้งเตือนเมื่อเข้าสู่ระบบคอมพิวเตอร์จะถามหนึ่งครั้งว่าต้องการตั้งค่า "
+"git และ GitHub หรือไม่"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:43
+msgid ""
+"A full reset signs out every GitHub account, removes the profiles and takes "
+"your name and email out of git."
+msgstr ""
+"การล้างค่าทั้งหมดจะลงชื่อออกจากบัญชี GitHub ทุกบัญชี ลบโปรไฟล์ และนำชื่อกับอีเมลของคุณออกจาก "
+"git"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:44
+msgid ""
+"You can choose between GitHub’s private address and your own email for your "
+"commits, also when yours is not public. Signing in now asks GitHub for "
+"permission to read your email addresses."
+msgstr ""
+"คุณสามารถเลือกระหว่างที่อยู่ส่วนตัวของ GitHub กับอีเมลของคุณเองสำหรับ commit ได้ "
+"แม้ว่าอีเมลของคุณจะไม่เป็นสาธารณะ ขณะนี้การลงชื่อเข้าใช้จะขอสิทธิ์จาก GitHub "
+"เพื่ออ่านที่อยู่อีเมลของคุณ"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:45
+msgid ""
+"You can set the name and email of your commits without signing in to GitHub."
+msgstr "คุณสามารถตั้งชื่อและอีเมลสำหรับ commit ได้โดยไม่ต้องลงชื่อเข้าใช้ GitHub"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:46
+msgid ""
+"When you are offline, Git Accounts no longer says that your sign-in expired, "
+"and you can still switch accounts."
+msgstr ""
+"เมื่อคุณออฟไลน์ Git Accounts จะไม่แจ้งว่าการลงชื่อเข้าใช้ของคุณหมดอายุอีกต่อไป "
+"และคุณยังสลับบัญชีได้"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:47
+msgid ""
+"New keyboard shortcuts: Ctrl+W closes the window, Ctrl+, opens Settings, F5 "
+"checks the accounts again, and Ctrl+Shift+P switches to the next profile."
+msgstr ""
+"แป้นพิมพ์ลัดใหม่: Ctrl+W ปิดหน้าต่าง, Ctrl+, เปิดการตั้งค่า, F5 ตรวจสอบบัญชีอีกครั้ง และ "
+"Ctrl+Shift+P สลับไปยังโปรไฟล์ถัดไป"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:48
+msgid "The window opens tall enough for the Diagnostics page."
+msgstr "หน้าต่างเปิดขึ้นโดยสูงพอสำหรับหน้าการวินิจฉัย"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:49
+msgid "Git Accounts is translated into many languages."
+msgstr "Git Accounts ได้รับการแปลเป็นหลายภาษา"
+
+#: data/dev.tareos.GitAccounts.metainfo.xml.in:55
+msgid ""
+"The first release: GitHub accounts signed in from the window, with git set "
+"up to use the one you choose, and a switch between them."
+msgstr ""
+"รุ่นแรก: ลงชื่อเข้าใช้บัญชี GitHub จากหน้าต่าง โดยตั้งค่า git ให้ใช้บัญชีที่คุณเลือก "
+"และสลับระหว่างบัญชีได้"
+
+#: src/app/ga-application.c:123
+msgid "GitHub sign-in expired"
+msgstr "การลงชื่อเข้าใช้ GitHub หมดอายุ"
+
+#. Translators: %s is the login of a GitHub account, or several with commas between them.
+#: src/app/ga-application.c:125
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to push and pull."
+msgstr "GitHub ไม่ยอมรับการลงชื่อเข้าใช้ของ %s แล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อ push และ pull"
+
+#. Translators: an entry of the top-bar menu: a person's name, then their GitHub login.
+#: src/app/ga-application.c:235
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#: src/app/ga-application.c:247
+msgid "Sign In…"
+msgstr "ลงชื่อเข้าใช้…"
+
+#: src/app/ga-application.c:252
+msgid "Open Git Accounts"
+msgstr "เปิด Git Accounts"
+
+#: src/app/ga-application.c:254 src/app/ga-application.c:432
+msgid "Quit"
+msgstr "ออก"
+
+#. The icon in the top bar is Git's logo: its licence asks that its
+#. * author is named, and its owners that nobody is led to think that
+#. * this is their app.
+#: src/app/ga-application.c:393
+msgid "Top-Bar Icon"
+msgstr "ไอคอนในแถบด้านบน"
+
+#: src/app/ga-application.c:394
+msgid ""
+"Licensed under the Creative Commons Attribution 3.0 Unported License: "
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"Shown in one colour. Git and the Git logo are trademarks of Software Freedom "
+"Conservancy, held for the Git project. Git Accounts is not part of the Git "
+"project and is not endorsed by it."
+msgstr ""
+"เผยแพร่ภายใต้สัญญาอนุญาต Creative Commons Attribution 3.0 Unported: https://"
+"creativecommons.org/licenses/by/3.0/\n"
+"\n"
+"แสดงด้วยสีเดียว Git และโลโก้ Git เป็นเครื่องหมายการค้าของ Software Freedom "
+"Conservancy ซึ่งถือครองไว้เพื่อโครงการ Git โดย Git Accounts "
+"ไม่ได้เป็นส่วนหนึ่งของโครงการ Git และไม่ได้รับการรับรองจากโครงการดังกล่าว"
+
+#: src/app/ga-application.c:419 src/app/ga-profiles-page.c:639
+#: src/app/ga-window.c:525 src/app/ga-window.c:528
+msgid "Profiles"
+msgstr "โปรไฟล์"
+
+#: src/app/ga-application.c:420
+msgid "Switch to Next Profile"
+msgstr "สลับไปยังโปรไฟล์ถัดไป"
+
+#: src/app/ga-application.c:422 src/app/ga-diagnostics-page.c:567
+msgid "Check Again"
+msgstr "ตรวจสอบอีกครั้ง"
+
+#: src/app/ga-application.c:425
+msgid "General"
+msgstr "ทั่วไป"
+
+#: src/app/ga-application.c:426 src/app/ga-window.c:532
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#. GTK's own, for the menu that is the window's primary one.
+#: src/app/ga-application.c:428 src/app/ga-window.c:480
+msgid "Main Menu"
+msgstr "เมนูหลัก"
+
+#: src/app/ga-application.c:429
+msgid "Keyboard Shortcuts"
+msgstr "แป้นพิมพ์ลัด"
+
+#: src/app/ga-application.c:431
+msgid "Close Window"
+msgstr "ปิดหน้าต่าง"
+
+#: src/app/ga-application.c:595
+msgid "Set up git and GitHub?"
+msgstr "ต้องการตั้งค่า git และ GitHub หรือไม่?"
+
+#: src/app/ga-application.c:596
+msgid ""
+"Sign in once, and git is ready to push and puts your name on your commits."
+msgstr "ลงชื่อเข้าใช้เพียงครั้งเดียว แล้ว git จะพร้อม push และใส่ชื่อของคุณใน commit ของคุณ"
+
+#: src/app/ga-application.c:597
+msgid "Set Up"
+msgstr "ตั้งค่า"
+
+#: src/app/ga-application.c:617
+msgid "Git needs attention"
+msgstr "git มีสิ่งที่ต้องดูแล"
+
+#: src/app/ga-application.c:637
+msgid ""
+"It does not use GitHub CLI for github.com, so a push may ask for a password."
+msgstr "git ไม่ได้ใช้ GitHub CLI สำหรับ github.com การ push จึงอาจถามรหัสผ่าน"
+
+#: src/app/ga-application.c:655
+msgid "It has no email for your commits."
+msgstr "git ไม่มีอีเมลสำหรับ commit ของคุณ"
+
+#: src/app/ga-application.c:656
+msgid "It has no name for your commits."
+msgstr "git ไม่มีชื่อสำหรับ commit ของคุณ"
+
+#: src/app/ga-application.c:657
+msgid "It has no name and no email for your commits."
+msgstr "git ไม่มีทั้งชื่อและอีเมลสำหรับ commit ของคุณ"
+
+#: src/app/ga-application.c:745
+msgid "Start without a window, for the icon in the top bar"
+msgstr "เริ่มโดยไม่มีหน้าต่าง สำหรับไอคอนในแถบด้านบน"
+
+#: src/app/ga-diagnostics-page.c:63
+msgid "In order"
+msgstr "เรียบร้อย"
+
+#: src/app/ga-diagnostics-page.c:64 src/app/ga-profiles-page.c:594
+msgid "Warning"
+msgstr "คำเตือน"
+
+#: src/app/ga-diagnostics-page.c:65
+msgid "Problem"
+msgstr "ปัญหา"
+
+#: src/app/ga-diagnostics-page.c:66
+msgid "Information"
+msgstr "ข้อมูล"
+
+#. Translators: %s is a version number, such as 2.53.0.
+#: src/app/ga-diagnostics-page.c:96
+#, c-format
+msgid "Version %s"
+msgstr "รุ่น %s"
+
+#: src/app/ga-diagnostics-page.c:108
+msgid "Looking for git…"
+msgstr "กำลังค้นหา git…"
+
+#: src/app/ga-diagnostics-page.c:109
+msgid "Looking for GitHub CLI…"
+msgstr "กำลังค้นหา GitHub CLI…"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Git is not installed"
+msgstr "ไม่ได้ติดตั้ง git"
+
+#: src/app/ga-diagnostics-page.c:113
+msgid "Install the package “git”."
+msgstr "ติดตั้งแพ็กเกจ “git”"
+
+#: src/app/ga-diagnostics-page.c:118
+msgid "Git is installed"
+msgstr "ติดตั้ง git แล้ว"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "GitHub CLI is not installed"
+msgstr "ไม่ได้ติดตั้ง GitHub CLI"
+
+#: src/app/ga-diagnostics-page.c:120
+msgid "Install the package “gh”."
+msgstr "ติดตั้งแพ็กเกจ “gh”"
+
+#: src/app/ga-diagnostics-page.c:122
+msgid "GitHub CLI is installed"
+msgstr "ติดตั้ง GitHub CLI แล้ว"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no email for commits there"
+msgstr "git ไม่มีอีเมลสำหรับ commit ในคลังนั้น"
+
+#: src/app/ga-diagnostics-page.c:155
+msgid "Git has no name for commits there"
+msgstr "git ไม่มีชื่อสำหรับ commit ในคลังนั้น"
+
+#: src/app/ga-diagnostics-page.c:156
+msgid "Git refuses to commit without one."
+msgstr "git จะไม่ยอม commit หากไม่มีข้อมูลนี้"
+
+#. Translators: a name, as git writes it in a commit.
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Email: %s"
+msgstr "อีเมล: %s"
+
+#: src/app/ga-diagnostics-page.c:160
+#, c-format
+msgid "Name: %s"
+msgstr "ชื่อ: %s"
+
+#: src/app/ga-diagnostics-page.c:162
+msgid "From this repository’s own settings"
+msgstr "จากการตั้งค่าของคลังนี้เอง"
+
+#. Translators: %s is the path of a file of git's settings.
+#: src/app/ga-diagnostics-page.c:165
+#, c-format
+msgid "From %s"
+msgstr "จาก %s"
+
+#: src/app/ga-diagnostics-page.c:177
+msgid "The profile in use has no email."
+msgstr "โปรไฟล์ที่ใช้อยู่ไม่มีอีเมล"
+
+#: src/app/ga-diagnostics-page.c:178
+msgid "The profile in use has no name."
+msgstr "โปรไฟล์ที่ใช้อยู่ไม่มีชื่อ"
+
+#: src/app/ga-diagnostics-page.c:181
+msgid "Not the email of the profile in use."
+msgstr "ไม่ใช่อีเมลของโปรไฟล์ที่ใช้อยู่"
+
+#: src/app/ga-diagnostics-page.c:182
+msgid "Not the name of the profile in use."
+msgstr "ไม่ใช่ชื่อของโปรไฟล์ที่ใช้อยู่"
+
+#: src/app/ga-diagnostics-page.c:201
+msgid "No repository was checked"
+msgstr "ยังไม่ได้ตรวจสอบคลังใด"
+
+#: src/app/ga-diagnostics-page.c:202
+msgid ""
+"A check says whose name and email a commit there would have, and who a push "
+"would be made as."
+msgstr ""
+"การตรวจสอบจะบอกว่า commit ในคลังนั้นจะมีชื่อและอีเมลของใคร และจะ push ในนามของใคร"
+
+#: src/app/ga-diagnostics-page.c:208
+msgid "The folder could not be checked"
+msgstr "ไม่สามารถตรวจสอบโฟลเดอร์ได้"
+
+#: src/app/ga-diagnostics-page.c:211
+msgid "Checking…"
+msgstr "กำลังตรวจสอบ…"
+
+#: src/app/ga-diagnostics-page.c:215
+msgid "Not in a git repository"
+msgstr "ไม่ได้อยู่ในคลัง git"
+
+#: src/app/ga-diagnostics-page.c:218
+msgid "A git repository"
+msgstr "คลัง git"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "No remote"
+msgstr "ไม่มี remote"
+
+#: src/app/ga-diagnostics-page.c:225
+msgid "There is nowhere to push to."
+msgstr "ไม่มีปลายทางให้ push"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:232
+#, c-format
+msgid "%s. Git uses what the address has, and may not ask GitHub CLI."
+msgstr "%s — git จะใช้สิ่งที่ระบุไว้ในที่อยู่ และอาจไม่ถาม GitHub CLI"
+
+#: src/app/ga-diagnostics-page.c:234
+msgid "The remote’s address has an account of its own"
+msgstr "ที่อยู่ของ remote ระบุบัญชีของตัวเองไว้"
+
+#: src/app/ga-diagnostics-page.c:237
+msgid "No account is signed in for pushes"
+msgstr "ไม่มีบัญชีที่ลงชื่อเข้าใช้สำหรับการ push"
+
+#. The line of git's use of gh says the rest.
+#: src/app/ga-diagnostics-page.c:241
+msgid "A remote of github.com over HTTPS"
+msgstr "remote ของ github.com ผ่าน HTTPS"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:245
+#, c-format
+msgid "Pushes are made as %s"
+msgstr "push ในนามของ %s"
+
+#: src/app/ga-diagnostics-page.c:251
+msgid "Pushes use an SSH key, and not this sign-in"
+msgstr "การ push ใช้กุญแจ SSH ไม่ใช่การลงชื่อเข้าใช้นี้"
+
+#. Translators: %s is the address of a remote of a git repository.
+#: src/app/ga-diagnostics-page.c:256
+#, c-format
+msgid "%s. This sign-in is not used there."
+msgstr "%s — การลงชื่อเข้าใช้นี้ไม่ได้ใช้ที่นั่น"
+
+#: src/app/ga-diagnostics-page.c:257
+msgid "The remote is not on github.com"
+msgstr "remote ไม่ได้อยู่บน github.com"
+
+#: src/app/ga-diagnostics-page.c:351 src/app/ga-diagnostics-page.c:592
+#: src/app/ga-diagnostics-page.c:594
+msgid "Check a Repository"
+msgstr "ตรวจสอบคลัง git"
+
+#: src/app/ga-diagnostics-page.c:352
+msgid "_Check"
+msgstr "_ตรวจสอบ"
+
+#: src/app/ga-diagnostics-page.c:420 src/app/ga-profiles-page.c:166
+msgid "No account is signed in"
+msgstr "ไม่มีบัญชีที่ลงชื่อเข้าใช้"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:424
+#, c-format
+msgid "Signed in to GitHub as %s"
+msgstr "ลงชื่อเข้าใช้ GitHub ในชื่อ %s"
+
+#: src/app/ga-diagnostics-page.c:428
+msgid "The sign-in is no longer valid"
+msgstr "การลงชื่อเข้าใช้นี้ใช้ไม่ได้อีกต่อไป"
+
+#: src/app/ga-diagnostics-page.c:432
+msgid "GitHub could not be reached to check the sign-in."
+msgstr "ไม่สามารถติดต่อ GitHub เพื่อตรวจสอบการลงชื่อเข้าใช้ได้"
+
+#: src/app/ga-diagnostics-page.c:436
+msgid "The sign-in is kept in the keyring"
+msgstr "ข้อมูลการลงชื่อเข้าใช้เก็บอยู่ในพวงกุญแจ"
+
+#: src/app/ga-diagnostics-page.c:442
+#, c-format
+msgid "It is kept in %s. Anyone who can read your files can use your account."
+msgstr "ข้อมูลนี้เก็บอยู่ใน %s ใครก็ตามที่อ่านไฟล์ของคุณได้จะสามารถใช้บัญชีของคุณได้"
+
+#: src/app/ga-diagnostics-page.c:444
+msgid "The sign-in is not in the keyring"
+msgstr "ข้อมูลการลงชื่อเข้าใช้ไม่ได้อยู่ในพวงกุญแจ"
+
+#: src/app/ga-diagnostics-page.c:445
+msgid "Anyone who can read your files can use your account."
+msgstr "ใครก็ตามที่อ่านไฟล์ของคุณได้จะสามารถใช้บัญชีของคุณได้"
+
+#: src/app/ga-diagnostics-page.c:451
+msgid "Git uses GitHub CLI for github.com"
+msgstr "git ใช้ GitHub CLI สำหรับ github.com"
+
+#: src/app/ga-diagnostics-page.c:452
+msgid "Pushing and pulling over HTTPS ask for no password."
+msgstr "การ push และ pull ผ่าน HTTPS จะไม่ถามรหัสผ่าน"
+
+#: src/app/ga-diagnostics-page.c:454 src/app/ga-diagnostics-page.c:457
+#: src/app/ga-profiles-page.c:587
+msgid "Git is not set up to use GitHub CLI"
+msgstr "ยังไม่ได้ตั้งค่า git ให้ใช้ GitHub CLI"
+
+#: src/app/ga-diagnostics-page.c:455 src/app/ga-profiles-page.c:588
+msgid "Pushing over HTTPS will ask for a password."
+msgstr "การ push ผ่าน HTTPS จะถามรหัสผ่าน"
+
+#: src/app/ga-diagnostics-page.c:458
+msgid "Signing in sets it up."
+msgstr "การลงชื่อเข้าใช้จะตั้งค่าให้"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-diagnostics-page.c:470 src/app/ga-profiles-page.c:204
+#, c-format
+msgid "Use %s’s Name and Email"
+msgstr "ใช้ชื่อและอีเมลของ %s"
+
+#: src/app/ga-diagnostics-page.c:474 src/app/ga-profiles-page.c:415
+msgid "Use This Account"
+msgstr "ใช้บัญชีนี้"
+
+#: src/app/ga-diagnostics-page.c:479
+msgid "Git and GitHub CLI are not on the same account"
+msgstr "git และ GitHub CLI ไม่ได้ใช้บัญชีเดียวกัน"
+
+#: src/app/ga-diagnostics-page.c:489
+msgid "Commits have a name and an email"
+msgstr "commit มีชื่อและอีเมล"
+
+#: src/app/ga-diagnostics-page.c:492
+msgid "Git has no name and no email for commits"
+msgstr "git ไม่มีทั้งชื่อและอีเมลสำหรับ commit"
+
+#: src/app/ga-diagnostics-page.c:493
+msgid "Git has no name for commits"
+msgstr "git ไม่มีชื่อสำหรับ commit"
+
+#: src/app/ga-diagnostics-page.c:494
+msgid "Git has no email for commits"
+msgstr "git ไม่มีอีเมลสำหรับ commit"
+
+#: src/app/ga-diagnostics-page.c:495
+msgid "Git refuses to commit without them."
+msgstr "git จะไม่ยอม commit หากไม่มีข้อมูลเหล่านี้"
+
+#: src/app/ga-diagnostics-page.c:566
+msgid "Tools"
+msgstr "เครื่องมือ"
+
+#: src/app/ga-diagnostics-page.c:576
+msgid "Account and Git"
+msgstr "บัญชีและ git"
+
+#: src/app/ga-diagnostics-page.c:577 src/app/ga-profiles-page.c:562
+msgid "Sign In _Again"
+msgstr "ลงชื่อเข้าใช้_อีกครั้ง"
+
+#: src/app/ga-diagnostics-page.c:579 src/app/ga-profiles-page.c:605
+msgid "Set _Up"
+msgstr "_ตั้งค่า"
+
+#: src/app/ga-diagnostics-page.c:580
+msgid "_Change…"
+msgstr "เ_ปลี่ยน…"
+
+#: src/app/ga-diagnostics-page.c:585
+msgid "Repository"
+msgstr "คลัง git"
+
+#: src/app/ga-identity-page.c:149
+msgid "From GitHub, and keeps your own address private"
+msgstr "จาก GitHub และช่วยให้ที่อยู่ของคุณเองเป็นส่วนตัว"
+
+#: src/app/ga-identity-page.c:151
+msgid "Your public email on GitHub"
+msgstr "อีเมลสาธารณะของคุณบน GitHub"
+
+#: src/app/ga-identity-page.c:152
+msgid "Your own email on GitHub, which anyone can then see in your commits"
+msgstr "อีเมลของคุณเองบน GitHub ซึ่งใครๆ จะเห็นได้ใน commit ของคุณ"
+
+#: src/app/ga-identity-page.c:162
+msgid "Keep what git has now"
+msgstr "ใช้ค่าที่ git มีอยู่ตอนนี้ต่อไป"
+
+#: src/app/ga-identity-page.c:169 src/app/ga-sign-in-dialog.c:158
+#: src/app/ga-sign-in-dialog.c:180 src/app/ga-window.c:247
+#: src/app/ga-window.c:292
+msgid "_Cancel"
+msgstr "_ยกเลิก"
+
+#: src/app/ga-identity-page.c:187
+msgid "Keep what the profile has now"
+msgstr "ใช้ค่าที่โปรไฟล์มีอยู่ตอนนี้ต่อไป"
+
+#: src/app/ga-identity-page.c:193
+msgid "Git writes this name and email in every commit you make."
+msgstr "git จะเขียนชื่อและอีเมลนี้ลงในทุก commit ที่คุณสร้าง"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:196
+#, c-format
+msgid ""
+"The name and email of %s. Git writes them in every commit you make once you "
+"switch to this profile."
+msgstr ""
+"ชื่อและอีเมลของ %s โดย git จะเขียนลงในทุก commit ที่คุณสร้างหลังจากสลับไปใช้โปรไฟล์นี้"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-identity-page.c:201
+#, c-format
+msgid ""
+"Signed in as %s. Git writes this name and email in every commit you make."
+msgstr "ลงชื่อเข้าใช้ในชื่อ %s โดย git จะเขียนชื่อและอีเมลนี้ลงในทุก commit ที่คุณสร้าง"
+
+#: src/app/ga-identity-page.c:204
+msgid "Your Git Identity"
+msgstr "ตัวตนของคุณใน git"
+
+#. The name: what there is is kept unless the person chooses the other.
+#: src/app/ga-identity-page.c:211 src/app/ga-identity-page.c:221
+msgid "Name"
+msgstr "ชื่อ"
+
+#: src/app/ga-identity-page.c:218
+msgid "Another name"
+msgstr "ชื่ออื่น"
+
+#. The email: git's, then GitHub's private address, then the account's
+#. * own, then the public one, then any other.
+#: src/app/ga-identity-page.c:230 src/app/ga-identity-page.c:255
+msgid "Email"
+msgstr "อีเมล"
+
+#: src/app/ga-identity-page.c:253
+msgid "Another address"
+msgstr "ที่อยู่อื่น"
+
+#: src/app/ga-identity-page.c:266
+msgid "_Apply"
+msgstr "เริ่มใ_ช้"
+
+#. Translators: a name, an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:132
+#, c-format
+msgid "Commits use %s <%s>, which is not %s’s."
+msgstr "commit ใช้ %s <%s> ซึ่งไม่ใช่ของ %s"
+
+#. Translators: a name or an email address, then the login of a GitHub account.
+#: src/app/ga-profiles-page.c:136
+#, c-format
+msgid "Commits use %s, which is not %s’s."
+msgstr "commit ใช้ %s ซึ่งไม่ใช่ของ %s"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-profiles-page.c:139
+#, c-format
+msgid "Git has no name and email for commits, and so not %s’s."
+msgstr "git ไม่มีชื่อและอีเมลสำหรับ commit จึงไม่ใช่ของ %s เช่นกัน"
+
+#. Translators: a name, then an email address.
+#: src/app/ga-profiles-page.c:165
+#, c-format
+msgid "Commits use %s <%s>."
+msgstr "commit ใช้ %s <%s>"
+
+#: src/app/ga-profiles-page.c:168
+msgid "Git and the GitHub CLI on this computer will use your account."
+msgstr "git และ GitHub CLI บนคอมพิวเตอร์นี้จะใช้บัญชีของคุณ"
+
+#: src/app/ga-profiles-page.c:170 src/app/ga-profiles-page.c:276
+msgid "_Change Name and Email…"
+msgstr "เ_ปลี่ยนชื่อและอีเมล…"
+
+#: src/app/ga-profiles-page.c:170
+msgid "Only Set _Name and Email…"
+msgstr "ตั้งเฉพาะ_ชื่อและอีเมล…"
+
+#: src/app/ga-profiles-page.c:173
+msgid "Signed in to GitHub CLI, and not set up here yet."
+msgstr "ลงชื่อเข้าใช้ GitHub CLI แล้ว แต่ยังไม่ได้ตั้งค่าที่นี่"
+
+#: src/app/ga-profiles-page.c:174 src/app/ga-profiles-page.c:407
+msgid "Not set up"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+#: src/app/ga-profiles-page.c:183
+msgid "Sign-in expired"
+msgstr "การลงชื่อเข้าใช้หมดอายุ"
+
+#: src/app/ga-profiles-page.c:185 src/app/ga-profiles-page.c:384
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
+#: src/app/ga-profiles-page.c:277 src/app/ga-window.c:247
+msgid "_Sign Out"
+msgstr "_ลงชื่อออก"
+
+#: src/app/ga-profiles-page.c:281
+msgid "Profile Menu"
+msgstr "เมนูโปรไฟล์"
+
+#: src/app/ga-profiles-page.c:281
+msgid "Account Menu"
+msgstr "เมนูบัญชี"
+
+#: src/app/ga-profiles-page.c:296
+msgid "Switching"
+msgstr "กำลังสลับ"
+
+#: src/app/ga-profiles-page.c:329
+msgid "Profile"
+msgstr "โปรไฟล์"
+
+#: src/app/ga-profiles-page.c:329
+msgid "Commits as"
+msgstr "commit ในชื่อ"
+
+#: src/app/ga-profiles-page.c:329
+msgid "Status"
+msgstr "สถานะ"
+
+#: src/app/ga-profiles-page.c:341
+msgid "There are no profiles yet."
+msgstr "ยังไม่มีโปรไฟล์"
+
+#: src/app/ga-profiles-page.c:373
+msgid "No name"
+msgstr "ไม่มีชื่อ"
+
+#: src/app/ga-profiles-page.c:373
+msgid "No email"
+msgstr "ไม่มีอีเมล"
+
+#. A switch to it would end in a push that GitHub refuses.
+#: src/app/ga-profiles-page.c:380 src/app/ga-profiles-page.c:412
+msgid "Sign In Again"
+msgstr "ลงชื่อเข้าใช้อีกครั้ง"
+
+#: src/app/ga-profiles-page.c:381 src/app/ga-profiles-page.c:413
+msgid "GitHub no longer takes this sign-in"
+msgstr "GitHub ไม่ยอมรับการลงชื่อเข้าใช้นี้แล้ว"
+
+#: src/app/ga-profiles-page.c:386
+msgid "Switch"
+msgstr "สลับ"
+
+#: src/app/ga-profiles-page.c:473
+msgid "Git Is Not Installed"
+msgstr "ไม่ได้ติดตั้ง git"
+
+#: src/app/ga-profiles-page.c:474
+msgid "Install the package “git”, then try again."
+msgstr "ติดตั้งแพ็กเกจ “git” แล้วลองอีกครั้ง"
+
+#: src/app/ga-profiles-page.c:476
+msgid "GitHub CLI Is Not Installed"
+msgstr "ไม่ได้ติดตั้ง GitHub CLI"
+
+#: src/app/ga-profiles-page.c:477
+msgid "Install the package “gh”, then try again."
+msgstr "ติดตั้งแพ็กเกจ “gh” แล้วลองอีกครั้ง"
+
+#. Whom the first three are for is set with the account.
+#: src/app/ga-profiles-page.c:559
+msgid "Sign _Out"
+msgstr "_ลงชื่อออก"
+
+#: src/app/ga-profiles-page.c:560
+msgid "_Use This Account"
+msgstr "ใ_ช้บัญชีนี้"
+
+#: src/app/ga-profiles-page.c:568
+msgid "_Sign In"
+msgstr "ลงชื่อเ_ข้าใช้"
+
+#: src/app/ga-profiles-page.c:624
+msgid "Active Account"
+msgstr "บัญชีที่ใช้งานอยู่"
+
+#: src/app/ga-profiles-page.c:636
+msgid "Sign in another GitHub account"
+msgstr "ลงชื่อเข้าใช้บัญชี GitHub อื่น"
+
+#: src/app/ga-profiles-page.c:638
+msgid "Add Profile"
+msgstr "เพิ่มโปรไฟล์"
+
+#: src/app/ga-profiles-page.c:661
+msgid "_Try Again"
+msgstr "_ลองอีกครั้ง"
+
+#: src/app/ga-settings-page.c:29
+msgid "Keeps Git Accounts running when you close its window"
+msgstr "ให้ Git Accounts ทำงานต่อเมื่อคุณปิดหน้าต่าง"
+
+#: src/app/ga-settings-page.c:30
+msgid "Nothing on this computer shows status icons."
+msgstr "ไม่มีสิ่งใดบนคอมพิวเตอร์นี้ที่แสดงไอคอนสถานะ"
+
+#: src/app/ga-settings-page.c:87
+msgid "Background"
+msgstr "เบื้องหลัง"
+
+#: src/app/ga-settings-page.c:88
+msgid "_Show Icon in the Top Bar"
+msgstr "แ_สดงไอคอนในแถบด้านบน"
+
+#: src/app/ga-settings-page.c:95
+msgid "Start at _Login"
+msgstr "เ_ริ่มเมื่อเข้าสู่ระบบคอมพิวเตอร์"
+
+#: src/app/ga-settings-page.c:97
+msgid "Starts in the background, with only the icon"
+msgstr "เริ่มในเบื้องหลัง โดยมีเพียงไอคอน"
+
+#: src/app/ga-settings-page.c:102
+msgid "Check _Git at Login"
+msgstr "_ตรวจสอบ git เมื่อเข้าสู่ระบบคอมพิวเตอร์"
+
+#: src/app/ga-settings-page.c:104
+msgid "Notifies you if git needs attention"
+msgstr "แจ้งเตือนคุณหาก git มีสิ่งที่ต้องดูแล"
+
+#: src/app/ga-settings-page.c:109
+msgid "Warn When a Sign-In _Expires"
+msgstr "เตือนเ_มื่อการลงชื่อเข้าใช้หมดอายุ"
+
+#: src/app/ga-settings-page.c:111
+msgid "Checks with GitHub once an hour"
+msgstr "ตรวจสอบกับ GitHub ชั่วโมงละครั้ง"
+
+#: src/app/ga-settings-page.c:117
+msgid "Full Reset"
+msgstr "ล้างค่าทั้งหมด"
+
+#: src/app/ga-settings-page.c:119
+msgid "Signs out every account, removes all profiles and resets git"
+msgstr "ลงชื่อออกจากทุกบัญชี ลบโปรไฟล์ทั้งหมด และล้างค่า git"
+
+#: src/app/ga-settings-page.c:121 src/app/ga-settings-page.c:122
+msgid "Reset…"
+msgstr "ล้างค่า…"
+
+#: src/app/ga-sign-in-dialog.c:44
+msgid "Code copied"
+msgstr "คัดลอกรหัสแล้ว"
+
+#. Enter does the next thing; the code is not left selected.
+#. * Once, as the code appears: the focus is the person's after.
+#: src/app/ga-sign-in-dialog.c:110 src/app/ga-sign-in-dialog.c:114
+msgid "Sign In to GitHub"
+msgstr "ลงชื่อเข้าใช้ GitHub"
+
+#: src/app/ga-sign-in-dialog.c:113
+msgid "Contacting GitHub…"
+msgstr "กำลังติดต่อ GitHub…"
+
+#: src/app/ga-sign-in-dialog.c:118
+msgid "Setting up git…"
+msgstr "กำลังตั้งค่า git…"
+
+#: src/app/ga-sign-in-dialog.c:123
+msgid "Setting Up"
+msgstr "กำลังตั้งค่า"
+
+#: src/app/ga-sign-in-dialog.c:132
+msgid "Name and Email"
+msgstr "ชื่อและอีเมล"
+
+#: src/app/ga-sign-in-dialog.c:178
+msgid "Enter this code on github.com to let this computer use your account."
+msgstr "ป้อนรหัสนี้ที่ github.com เพื่อให้คอมพิวเตอร์นี้ใช้บัญชีของคุณได้"
+
+#: src/app/ga-sign-in-dialog.c:179
+msgid "Copy Code and _Open GitHub"
+msgstr "คัดลอกรหัสและเ_ปิด GitHub"
+
+#: src/app/ga-sign-in-dialog.c:191
+msgid "Copy Code"
+msgstr "คัดลอกรหัส"
+
+#: src/app/ga-window.c:46
+msgid "GitHub could not be reached. Check the network and try again."
+msgstr "ไม่สามารถติดต่อ GitHub ได้ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง"
+
+#: src/app/ga-window.c:48
+msgid "The sign-in ran out of time. Try again."
+msgstr "หมดเวลาการลงชื่อเข้าใช้ ลองอีกครั้ง"
+
+#: src/app/ga-window.c:113
+msgid "Start at Login?"
+msgstr "ต้องการให้เริ่มเมื่อเข้าสู่ระบบคอมพิวเตอร์หรือไม่?"
+
+#: src/app/ga-window.c:114
+msgid ""
+"Git Accounts can start in the background when you log in, with its icon in "
+"the top bar to switch accounts."
+msgstr ""
+"Git Accounts สามารถเริ่มในเบื้องหลังเมื่อคุณเข้าสู่ระบบคอมพิวเตอร์ "
+"โดยมีไอคอนในแถบด้านบนสำหรับสลับบัญชี"
+
+#: src/app/ga-window.c:115
+msgid "_Not Now"
+msgstr "_ยังไม่ทำตอนนี้"
+
+#: src/app/ga-window.c:115
+msgid "_Start at Login"
+msgstr "เ_ริ่มเมื่อเข้าสู่ระบบคอมพิวเตอร์"
+
+#: src/app/ga-window.c:151
+msgid "_Dismiss"
+msgstr "_ปิด"
+
+#. Translators: %s is the login of a GitHub account.
+#: src/app/ga-window.c:234
+#, c-format
+msgid ""
+"%s is signed out of GitHub CLI on this computer and its token is revoked."
+msgstr "%s จะถูกลงชื่อออกจาก GitHub CLI บนคอมพิวเตอร์นี้ และ token ของบัญชีจะถูกเพิกถอน"
+
+#: src/app/ga-window.c:239
+msgid ""
+"Signing out makes another account the active one, with its name and email."
+msgstr "การลงชื่อออกจะทำให้บัญชีอื่นเป็นบัญชีที่ใช้งานอยู่แทน พร้อมชื่อและอีเมลของบัญชีนั้น"
+
+#: src/app/ga-window.c:242
+msgid "Your name and email stay in git."
+msgstr "ชื่อและอีเมลของคุณจะยังอยู่ใน git"
+
+#: src/app/ga-window.c:245
+msgid "Sign Out of GitHub?"
+msgstr "ต้องการลงชื่อออกจาก GitHub หรือไม่?"
+
+#. Translators: %s is the logins of one or more GitHub accounts.
+#: src/app/ga-window.c:285
+#, c-format
+msgid ""
+"Every GitHub account is signed out of GitHub CLI on this computer, also in "
+"the terminal, and its token is revoked: %s."
+msgstr ""
+"บัญชี GitHub ทุกบัญชีจะถูกลงชื่อออกจาก GitHub CLI บนคอมพิวเตอร์นี้ รวมถึงในเทอร์มินัลด้วย และ "
+"token ของบัญชีจะถูกเพิกถอน: %s"
+
+#: src/app/ga-window.c:289
+msgid ""
+"All profiles are removed, and the name and email are taken out of git’s "
+"global settings, also ones you set yourself. This cannot be undone."
+msgstr ""
+"โปรไฟล์ทั้งหมดจะถูกลบ และชื่อกับอีเมลจะถูกนำออกจากการตั้งค่าส่วนกลางของ git "
+"รวมถึงค่าที่คุณกำหนดเองด้วย การกระทำนี้ไม่สามารถย้อนกลับได้"
+
+#: src/app/ga-window.c:291
+msgid "Reset Git Accounts?"
+msgstr "ต้องการล้างค่า Git Accounts หรือไม่?"
+
+#: src/app/ga-window.c:292
+msgid "_Reset"
+msgstr "_ล้างค่า"
+
+#: src/app/ga-window.c:474
+msgid "_Keyboard Shortcuts"
+msgstr "แป้นพิมพ์_ลัด"
+
+#: src/app/ga-window.c:475
+msgid "_About Git Accounts"
+msgstr "เ_กี่ยวกับ Git Accounts"
+
+#: src/app/ga-window.c:476
+msgid "_Quit"
+msgstr "_ออก"
+
+#: src/app/ga-window.c:486
+msgid "Pages"
+msgstr "หน้า"
+
+#: src/app/ga-window.c:530
+msgid "Diagnostics"
+msgstr "การวินิจฉัย"
+
+#: src/core/ga-gh.c:66
+msgid "GitHub CLI is not installed."
+msgstr "ไม่ได้ติดตั้ง GitHub CLI"
+
+#: src/core/ga-gh.c:80
+msgid "GitHub CLI failed."
+msgstr "GitHub CLI ล้มเหลว"
+
+#: src/core/ga-gh.c:193
+msgid "GitHub CLI did not say its version."
+msgstr "GitHub CLI ไม่ได้บอกรุ่นของตัวเอง"
+
+#: src/core/ga-gh.c:435
+msgid "The sign-in was cancelled."
+msgstr "การลงชื่อเข้าใช้ถูกยกเลิก"
+
+#: src/core/ga-gh.c:437
+msgid "GitHub gave no code to sign in with."
+msgstr "GitHub ไม่ได้ให้รหัสสำหรับลงชื่อเข้าใช้"
+
+#: src/core/ga-gh.c:439 src/core/ga-gh.c:443
+msgid "The sign-in ran out of time."
+msgstr "หมดเวลาการลงชื่อเข้าใช้"
+
+#: src/core/ga-gh.c:448
+msgid "GitHub CLI could not sign in."
+msgstr "GitHub CLI ไม่สามารถลงชื่อเข้าใช้ได้"
+
+#: src/core/ga-gh-parse.c:130 src/core/ga-gh-parse.c:209
+#: src/core/ga-gh-parse.c:216
+msgid "GitHub CLI answered with something unexpected."
+msgstr "GitHub CLI ตอบกลับด้วยสิ่งที่ไม่คาดคิด"
+
+#: src/core/ga-gh-parse.c:267
+msgid "GitHub did not say whose account this is."
+msgstr "GitHub ไม่ได้บอกว่านี่คือบัญชีของใคร"
+
+#: src/core/ga-git.c:101 src/core/ga-git.c:339 src/core/ga-repository.c:366
+msgid "Git is not installed."
+msgstr "ไม่ได้ติดตั้ง git"
+
+#: src/core/ga-git.c:127 src/core/ga-git.c:209 src/core/ga-git.c:269
+msgid "git failed."
+msgstr "git ล้มเหลว"
+
+#: src/core/ga-git.c:323
+msgid "git did not say its version."
+msgstr "git ไม่ได้บอกรุ่นของตัวเอง"
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The email cannot be empty."
+msgstr "อีเมลต้องไม่ว่างเปล่า"
+
+#: src/core/ga-identity.c:93 src/core/ga-identity.c:119
+msgid "The name cannot be empty."
+msgstr "ชื่อต้องไม่ว่างเปล่า"
+
+#: src/core/ga-identity.c:98
+msgid "The email cannot have a line break in it."
+msgstr "อีเมลต้องไม่มีการขึ้นบรรทัดใหม่"
+
+#: src/core/ga-identity.c:99
+msgid "The name cannot have a line break in it."
+msgstr "ชื่อต้องไม่มีการขึ้นบรรทัดใหม่"
+
+#: src/core/ga-identity.c:101 src/core/ga-identity.c:107
+msgid "This does not look like an email address."
+msgstr "ข้อความนี้ดูไม่เหมือนที่อยู่อีเมล"
+
+#: src/core/ga-profile.c:167
+#, c-format
+msgid "The profiles file, %s, cannot be used: %s"
+msgstr "ไม่สามารถใช้ไฟล์โปรไฟล์ %s ได้: %s"
+
+#: src/core/ga-profile.c:199
+msgid "it does not say which version it is."
+msgstr "ไฟล์ไม่ได้บอกว่าเป็นรุ่นใด"
+
+#: src/core/ga-profile.c:201
+msgid "it was written by another version of Git Accounts."
+msgstr "ไฟล์ถูกเขียนโดย Git Accounts รุ่นอื่น"
+
+#: src/core/ga-profile.c:388
+msgid "The profiles file cannot be used."
+msgstr "ไม่สามารถใช้ไฟล์โปรไฟล์ได้"
+
+#: src/core/ga-profile.c:402
+#, c-format
+msgid "The folder %s cannot be made: %s"
+msgstr "ไม่สามารถสร้างโฟลเดอร์ %s ได้: %s"
+
+#: src/core/ga-profile.c:419
+#, c-format
+msgid "The profiles file, %s, cannot be deleted: %s"
+msgstr "ไม่สามารถลบไฟล์โปรไฟล์ %s ได้: %s"
+
+#: src/core/ga-session.c:605
+msgid "GitHub CLI has no account signed in."
+msgstr "GitHub CLI ไม่มีบัญชีที่ลงชื่อเข้าใช้"
+
+#: src/core/ga-session.c:627
+#, c-format
+msgid ""
+"%s is already here. To add another account, choose it in the browser when "
+"GitHub asks who you are."
+msgstr ""
+"มี %s อยู่ที่นี่แล้ว หากต้องการเพิ่มบัญชีอื่น ให้เลือกบัญชีนั้นในเบราว์เซอร์เมื่อ GitHub ถามว่าคุณคือใคร"
+
+#: src/core/ga-session.c:1189
+#, c-format
+msgid "The reset did not finish. Still signed in: %s. %s"
+msgstr "การล้างค่าไม่เสร็จสมบูรณ์ ยังลงชื่อเข้าใช้อยู่: %s — %s"
+
+#: src/core/ga-session.c:1426
+#, c-format
+msgid ""
+"GitHub no longer takes the sign-in of %s. Sign in again to switch to it."
+msgstr "GitHub ไม่ยอมรับการลงชื่อเข้าใช้ของ %s แล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อสลับไปยังบัญชีนี้"

@@ -1199,6 +1199,29 @@ test_switch_invalid (void)
 }
 
 static void
+test_switch_offline (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	/* GitHub is not reached, which says nothing of the sign-ins. gh and git
+	 * switch on this computer alone. */
+	ga_test_set_fake (f->home, "mode", "offline");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_null (ga_session_get_error (f->session));
+	g_assert_false (ga_session_get_account (f->session)->valid);
+	g_assert_false (ga_session_get_account (f->session)->rejected);
+	ga_session_switch (f->session, "hubot");
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_SWITCHING);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_null (ga_session_get_error (f->session));
+	g_assert_false (ga_session_is_out_of_step (f->session));
+	g_assert_cmpstr (ga_session_get_account (f->session)->login, ==, "hubot");
+	assert_git ("Hubot", HUBOT_NOREPLY);
+	fixture_free (f);
+}
+
+static void
 test_switch_back (void)
 {
 	/* Out of step, to the profile in use: gh comes back to its account,
@@ -1273,6 +1296,46 @@ test_switch_busy (void)
 	wait_in_use (f, "hubot");
 	g_assert_cmpuint (count_calls (f, "auth switch"), ==, 1);
 	assert_git ("Hubot", HUBOT_NOREPLY);
+	fixture_free (f);
+}
+
+static void
+test_next_profile (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	/* Nothing was read yet. */
+	g_assert_null (ga_session_get_next_profile (f->session));
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_cmpstr (ga_session_get_next_profile (f->session)->id, ==, "hubot");
+
+	ga_session_switch (f->session, "hubot");
+	g_assert_null (ga_session_get_next_profile (f->session));
+	wait_in_use (f, "hubot");
+	/* After the last one comes the first. */
+	g_assert_cmpstr (ga_session_get_next_profile (f->session)->id, ==, "personal");
+	fixture_free (f);
+}
+
+static void
+test_next_profile_none (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	/* The only other one has a sign-in that GitHub no longer takes. */
+	ga_test_set_fake (f->home, "invalid", "hubot\n");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_null (ga_session_get_next_profile (f->session));
+	fixture_free (f);
+
+	/* Out of step: the person says which of the two they want. */
+	f = fixture_two ("hubot", "octo");
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_true (ga_session_is_out_of_step (f->session));
+	g_assert_null (ga_session_get_next_profile (f->session));
 	fixture_free (f);
 }
 
@@ -1715,6 +1778,266 @@ test_edit_other (void)
 }
 
 static void
+test_reset (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+	g_autofree char *log = NULL;
+	g_autofree char *helper = NULL;
+	const char *first;
+	const char *last;
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	/* A terminal signed in one more, which the app has not read. */
+	ga_test_set_fake (f->home, "others", "hubot\nmona\n");
+	g_assert_true (ga_session_reset (f->session));
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_LOADING);
+	/* A second one, and a switch, while it runs: neither does anything. */
+	g_assert_false (ga_session_reset (f->session));
+	ga_session_switch (f->session, "hubot");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_null (ga_session_get_error (f->session));
+	assert_fake_account (f, NULL, NULL);
+	assert_git (NULL, NULL);
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	g_assert_cmpuint (ga_session_get_accounts (f->session)->len, ==, 0);
+	g_assert_cmpuint (count_calls (f, "auth logout"), ==, 3);
+	g_assert_cmpuint (count_calls (f, "auth switch"), ==, 0);
+	/* The one gh uses is the last, so that gh never moves to another. */
+	log = calls (f);
+	first = strstr (log, "auth logout --hostname github.com --user hubot");
+	last = strstr (log, "auth logout --hostname github.com --user octo");
+	g_assert_nonnull (first);
+	g_assert_nonnull (last);
+	g_assert_true (first < last);
+	helper = ga_test_git_get ("credential.https://github.com.helper");
+	g_assert_cmpstr (helper, ==, "!gh auth git-credential");
+	fixture_free (f);
+}
+
+static void
+test_reset_stuck (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+	g_autoptr(GaProfile) octo = NULL;
+	g_autoptr(GaProfile) hubot = NULL;
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	/* One account cannot be signed out: the other still is, and what goes
+	 * with the one that stays is kept. */
+	ga_test_set_fake (f->home, "stuck", "octo\n");
+	g_assert_true (ga_session_reset (f->session));
+	wait_state (f, GA_STATE_SIGNED_IN);
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
+	g_assert_nonnull (strstr (ga_session_get_error (f->session)->message, "octo"));
+	g_assert_nonnull (strstr (ga_session_get_error (f->session)->message, "could not be revoked"));
+	assert_fake_account (f, "octo", NULL);
+	assert_git ("The Octocat", NOREPLY);
+	octo = saved_by_id (f, "personal");
+	hubot = saved_by_id (f, "hubot");
+	g_assert_nonnull (octo);
+	g_assert_null (hubot);
+
+	/* Again, and it ends what was left. */
+	ga_test_set_fake (f->home, "stuck", NULL);
+	g_assert_true (ga_session_reset (f->session));
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_null (ga_session_get_error (f->session));
+	assert_git (NULL, NULL);
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	fixture_free (f);
+}
+
+static void
+test_reset_unread (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+	g_autofree char *content = NULL;
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	/* gh does not say who is signed in: nothing is taken away. */
+	ga_test_set_fake (f->home, "mode", "status-fail");
+	g_assert_true (ga_session_reset (f->session));
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_nonnull (ga_session_get_error (f->session));
+	g_assert_cmpuint (count_calls (f, "auth logout"), ==, 0);
+	assert_git ("The Octocat", NOREPLY);
+	content = file (f);
+	g_assert_cmpstr (content, ==, TWO_PROFILES);
+	fixture_free (f);
+}
+
+static void
+test_reset_git_fails (void)
+{
+	Fixture *f = fixture_two ("octo", "octo");
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	make_git_fail_email (f);
+	g_assert_true (ga_session_reset (f->session));
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	/* The accounts are gone, and so are their profiles; git's words say
+	 * what is left. */
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
+	g_assert_nonnull (strstr (ga_session_get_error (f->session)->message, "could not lock"));
+	assert_fake_account (f, NULL, NULL);
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	fixture_free (f);
+}
+
+static void
+test_reset_signed_out (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, "not a key file\n");
+
+	/* With nobody signed in there can still be a name, an email and a file
+	 * that cannot be used. */
+	ga_test_git_set ("user.name", "The Octocat");
+	g_assert_false (ga_session_reset (f->session));
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_nonnull (ga_profile_store_get_problem (f->store));
+	g_assert_true (ga_session_reset (f->session));
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_null (ga_session_get_error (f->session));
+	g_assert_null (ga_profile_store_get_problem (f->store));
+	assert_git (NULL, NULL);
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	fixture_free (f);
+}
+
+/* Goes to the choice of git's name and email with nobody signed in. */
+static void
+signed_out_to_choice (Fixture *f)
+{
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	ga_session_change_identity (f->session, NULL);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+}
+
+static void
+test_git_only (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+	g_autofree char *helper = NULL;
+
+	signed_out_to_choice (f);
+	g_assert_null (ga_session_get_user (f->session));
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_no_error (ga_session_get_error (f->session));
+	assert_git ("Mona", "mona@example.org");
+	g_assert_cmpstr (ga_session_get_identity (f->session)->name, ==, "Mona");
+	g_assert_cmpstr (ga_session_get_identity (f->session)->email, ==, "mona@example.org");
+	/* git's name and email alone: no profile, and nothing of GitHub. */
+	g_assert_false (g_file_test (f->path, G_FILE_TEST_EXISTS));
+	helper = ga_test_git_get ("credential.https://github.com.helper");
+	g_assert_null (helper);
+	g_assert_cmpuint (count_calls (f, "auth login"), ==, 0);
+	g_assert_cmpuint (count_calls (f, "auth setup-git"), ==, 0);
+	g_assert_cmpuint (count_calls (f, "api"), ==, 0);
+	fixture_free (f);
+}
+
+static void
+test_git_only_keep (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	ga_session_refresh (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	/* Changed at a terminal since the last read: the choice has it. */
+	ga_test_git_set ("user.name", "Mona");
+	ga_session_change_identity (f->session, NULL);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_cmpstr (ga_session_get_identity (f->session)->name, ==, "Mona");
+	g_assert_true (ga_session_can_keep_identity (f->session));
+	/* git has no email to keep. */
+	ga_session_apply_identity (f->session, NULL, NULL);
+	g_assert_cmpint (ga_session_get_state (f->session), ==, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_INVALID);
+	ga_session_apply_identity (f->session, NULL, "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	assert_git ("Mona", "mona@example.org");
+	fixture_free (f);
+}
+
+static void
+test_git_only_cancel (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	signed_out_to_choice (f);
+	ga_session_cancel (f->session);
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	g_assert_no_error (ga_session_get_error (f->session));
+	assert_git (NULL, NULL);
+	fixture_free (f);
+}
+
+static void
+test_git_only_fails (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	signed_out_to_choice (f);
+	make_git_fail_email (f);
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_error (ga_session_get_error (f->session), GA_ERROR, GA_ERROR_FAILED);
+	/* The choice is still open: it can be tried again. */
+	ga_test_set_fake (f->home, "git-fails-email", NULL);
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	assert_git ("Mona", "mona@example.org");
+	fixture_free (f);
+}
+
+/* After a sign-out the session still knows whom GitHub said it was: the
+ * choice is not that account's, and makes no profile of it. */
+static void
+test_git_only_after_sign_out (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	sign_in_to_choice (f);
+	ga_session_apply_identity (f->session, "The Octocat", NOREPLY);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	ga_session_sign_out (f->session, "octo");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	ga_session_change_identity (f->session, NULL);
+	wait_state (f, GA_STATE_CHOOSING_IDENTITY);
+	g_assert_null (ga_session_get_user (f->session));
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	assert_git ("Mona", "mona@example.org");
+	g_assert_cmpuint (ga_profile_store_get_profiles (f->store)->len, ==, 0);
+	fixture_free (f);
+}
+
+/* A later sign-in offers to keep what was set with no account. */
+static void
+test_git_only_then_sign_in (void)
+{
+	Fixture *f = fixture_new (TRUE, TRUE, NULL);
+
+	signed_out_to_choice (f);
+	ga_session_apply_identity (f->session, "Mona", "mona@example.org");
+	wait_state (f, GA_STATE_SIGNED_OUT);
+	sign_in_to_choice (f);
+	g_assert_true (ga_session_can_keep_identity (f->session));
+	ga_session_apply_identity (f->session, NULL, NULL);
+	wait_state (f, GA_STATE_SIGNED_IN);
+	assert_git ("Mona", "mona@example.org");
+	g_assert_cmpstr (ga_session_get_profile_in_use (f->session)->email, ==, "mona@example.org");
+	fixture_free (f);
+}
+
+static void
 test_ignored_calls (void)
 {
 	Fixture *f = fixture_new (TRUE, TRUE, NULL);
@@ -1824,9 +2147,12 @@ main (int argc,
 	g_test_add_func ("/session/switch/gh-fails", test_switch_gh_fails);
 	g_test_add_func ("/session/switch/while-loading", test_switch_while_loading);
 	g_test_add_func ("/session/switch/invalid", test_switch_invalid);
+	g_test_add_func ("/session/switch/offline", test_switch_offline);
 	g_test_add_func ("/session/switch/back", test_switch_back);
 	g_test_add_func ("/session/switch/finish", test_switch_finish);
 	g_test_add_func ("/session/switch/busy", test_switch_busy);
+	g_test_add_func ("/session/next-profile", test_next_profile);
+	g_test_add_func ("/session/next-profile/none", test_next_profile_none);
 	g_test_add_func ("/session/add", test_add);
 	g_test_add_func ("/session/add/keep-refused", test_add_keep_refused);
 	g_test_add_func ("/session/add/same", test_add_same);
@@ -1845,6 +2171,17 @@ main (int argc,
 	g_test_add_func ("/session/switch/several-names", test_switch_several_names);
 	g_test_add_func ("/session/switch/login-case", test_switch_login_case);
 	g_test_add_func ("/session/edit/other", test_edit_other);
+	g_test_add_func ("/session/reset", test_reset);
+	g_test_add_func ("/session/reset/stuck", test_reset_stuck);
+	g_test_add_func ("/session/reset/unread", test_reset_unread);
+	g_test_add_func ("/session/reset/git-fails", test_reset_git_fails);
+	g_test_add_func ("/session/reset/signed-out", test_reset_signed_out);
+	g_test_add_func ("/session/git-only", test_git_only);
+	g_test_add_func ("/session/git-only/keep", test_git_only_keep);
+	g_test_add_func ("/session/git-only/cancel", test_git_only_cancel);
+	g_test_add_func ("/session/git-only/git-fails", test_git_only_fails);
+	g_test_add_func ("/session/git-only/after-sign-out", test_git_only_after_sign_out);
+	g_test_add_func ("/session/git-only/then-sign-in", test_git_only_then_sign_in);
 	g_test_add_func ("/session/ignored-calls", test_ignored_calls);
 	g_test_add_func ("/session/versions", test_versions);
 	return g_test_run ();

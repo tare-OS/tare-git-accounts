@@ -8,7 +8,7 @@ struct _GaIdentityPage {
 	AdwBin parent_instance;
 
 	GaSession	*session;
-	GaIdentityOffer	*offer;
+	GaIdentityOffer	*offer;		/* NULL when nobody is signed in */
 
 	/* What can be kept: what git has, or, for a profile that is not in
 	 * use, what the profile has. The session keeps git's when it is given
@@ -21,7 +21,7 @@ struct _GaIdentityPage {
 	GtkCheckButton	*keep_email;	/* NULL when there is no email to keep */
 	GPtrArray	*offer_checks;	/* GtkCheckButton, one for each of the offer's emails that is shown */
 	GPtrArray	*offer_emails;	/* the email of each */
-	GtkCheckButton	*other_check;
+	GtkCheckButton	*other_check;	/* NULL when there is no other email to choose */
 	AdwEntryRow	*other_entry;
 	GtkWidget	*apply_button;
 };
@@ -100,7 +100,8 @@ name_typed_cb (GaIdentityPage *self)
 static void
 other_typed_cb (GaIdentityPage *self)
 {
-	gtk_check_button_set_active (self->other_check, TRUE);
+	if (self->other_check != NULL)
+		gtk_check_button_set_active (self->other_check, TRUE);
 	update_apply (self);
 }
 
@@ -138,12 +139,26 @@ add_choice (AdwPreferencesGroup *group,
 	return check;
 }
 
+/* What an email of the offer is, by its place in it. */
+static const char *
+about_email (const GaUser *user,
+	     const char *email,
+	     guint place)
+{
+	if (place == 0)
+		return _("From GitHub, and keeps your own address private");
+	if (user->email != NULL && g_ascii_strcasecmp (user->email, email) == 0)
+		return _("Your public email on GitHub");
+	return _("Your own email on GitHub, which anyone can then see in your commits");
+}
+
 static void
 build (GaIdentityPage *self)
 {
 	const GaUser *user = ga_session_get_user (self->session);
 	const GaIdentity *git = ga_session_get_identity (self->session);
-	const GaProfile *profile = ga_profile_store_find_login (ga_session_get_store (self->session), user->login);
+	const GaProfile *profile = user == NULL ? NULL :
+				   ga_profile_store_find_login (ga_session_get_store (self->session), user->login);
 	const char *keep_text = _("Keep what git has now");
 	GtkWidget *page = adw_preferences_page_new ();
 	GtkWidget *intro = adw_preferences_group_new ();
@@ -157,7 +172,8 @@ build (GaIdentityPage *self)
 	GtkCheckButton *first_email = NULL;
 	GtkCheckButton *name_check = NULL;
 
-	self->offer = ga_identity_offer (user);
+	if (user != NULL)
+		self->offer = ga_identity_offer (user);
 
 	if (ga_session_can_keep_identity (self->session)) {
 		/* What git has is this profile's, or nobody's yet. */
@@ -173,7 +189,9 @@ build (GaIdentityPage *self)
 	/* Else one more profile: what git has stays in the profile in use,
 	 * and there is nothing to keep. */
 
-	if (!self->kept_is_gits && profile != NULL)
+	if (user == NULL)
+		intro_text = g_strdup (_("Git writes this name and email in every commit you make."));
+	else if (!self->kept_is_gits && profile != NULL)
 		/* Translators: %s is the login of a GitHub account. */
 		intro_text = g_strdup_printf (_("The name and email of %s. Git writes them in every commit you make "
 						"once you switch to this profile."),
@@ -202,44 +220,48 @@ build (GaIdentityPage *self)
 	} else {
 		adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self->name_entry), _("Name"));
 	}
-	gtk_editable_set_text (GTK_EDITABLE (self->name_entry), self->offer->name);
+	if (self->offer != NULL)
+		gtk_editable_set_text (GTK_EDITABLE (self->name_entry), self->offer->name);
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (names), GTK_WIDGET (self->name_entry));
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (names));
 
-	/* The email: git's, then GitHub's private address, then the public
-	 * one, then any other. */
+	/* The email: git's, then GitHub's private address, then the account's
+	 * own, then the public one, then any other. */
 	adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (emails), _("Email"));
 	if (self->kept_email != NULL) {
 		self->keep_email = add_choice (ADW_PREFERENCES_GROUP (emails), NULL, self->kept_email, keep_text,
 					       self);
 		first_email = self->keep_email;
 	}
-	for (guint i = 0; self->offer->emails[i] != NULL; i++) {
+	for (guint i = 0; self->offer != NULL && self->offer->emails[i] != NULL; i++) {
 		GtkCheckButton *check;
 
 		/* What there is already is offered once, as the one to keep. */
 		if (self->kept_email != NULL && g_ascii_strcasecmp (self->kept_email, self->offer->emails[i]) == 0)
 			continue;
 		check = add_choice (ADW_PREFERENCES_GROUP (emails), first_email, self->offer->emails[i],
-				    i == 0 ? _("From GitHub, and keeps your own address private")
-					   : _("Your public email on GitHub"),
-				    self);
+				    about_email (user, self->offer->emails[i], i), self);
 		if (first_email == NULL)
 			first_email = check;
 		g_ptr_array_add (self->offer_checks, check);
 		g_ptr_array_add (self->offer_emails, self->offer->emails[i]);
 	}
 	self->other_entry = ADW_ENTRY_ROW (adw_entry_row_new ());
-	self->other_check = radio_new (first_email, self);
-	adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self->other_entry), _("Another address"));
+	if (first_email != NULL) {
+		self->other_check = radio_new (first_email, self);
+		adw_entry_row_add_prefix (self->other_entry, GTK_WIDGET (self->other_check));
+		adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self->other_entry), _("Another address"));
+	} else {
+		adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self->other_entry), _("Email"));
+	}
 	gtk_text_set_input_purpose (GTK_TEXT (gtk_editable_get_delegate (GTK_EDITABLE (self->other_entry))),
 				    GTK_INPUT_PURPOSE_EMAIL);
-	adw_entry_row_add_prefix (self->other_entry, GTK_WIDGET (self->other_check));
 	adw_preferences_group_add (ADW_PREFERENCES_GROUP (emails), GTK_WIDGET (self->other_entry));
 	adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (emails));
 	/* The first of them is chosen: the one to keep when there is one, and
-	 * else GitHub's private address. */
-	gtk_check_button_set_active (first_email != NULL ? first_email : self->other_check, TRUE);
+	 * else GitHub's private address. With neither there is only the field. */
+	if (first_email != NULL)
+		gtk_check_button_set_active (first_email, TRUE);
 
 	self->apply_button = gtk_button_new_with_mnemonic (_("_Apply"));
 	gtk_widget_add_css_class (self->apply_button, "suggested-action");
@@ -306,7 +328,6 @@ ga_identity_page_new (GaSession *session)
 	GaIdentityPage *self;
 
 	g_return_val_if_fail (GA_IS_SESSION (session), NULL);
-	g_return_val_if_fail (ga_session_get_user (session) != NULL, NULL);
 
 	self = g_object_new (GA_TYPE_IDENTITY_PAGE, NULL);
 	self->session = g_object_ref (session);

@@ -6,15 +6,15 @@ After signing in from the window:
 
 - `gh auth status` shows the account.
 - `git push` over HTTPS works without a prompt, because git asks `gh` for the credential.
-- `git config --global user.name` and `user.email` are set. The app offers GitHub's noreply address first and never replaces a name or email without asking.
+- `git config --global user.name` and `user.email` are set. The app offers GitHub's noreply address first, then your own email on GitHub, and never replaces a name or email without asking.
 
 You can sign in more than one account, such as a personal and a work one. Each has a profile: its name and email. One profile is in use at a time, for the whole computer, and "Switch" puts another in use: `gh` changes to its account, and git gets its name and email. Nothing is set by folder or by organization.
 
-The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An icon in the top bar shows the profile in use and keeps the app in the background; its menu lists the profiles, and a click on one switches to it. A switch in Settings turns the icon off.
+The app stores no token. `gh` keeps it, in GNOME Keyring when there is one. An icon in the top bar shows the profile in use and keeps the app in the background; its menu lists the profiles, and a click on one switches to it. Once an account is set up, the app asks whether to start when you log in. While none is, it asks you once, with a notification at login, whether to set git and GitHub up. When it starts at login it also looks at git, and notifies you if something is wrong. While it is in the background it asks GitHub once an hour whether your sign-ins are still good, and notifies you if one expired. Settings has a switch for each of these.
 
-The window has three pages: Profiles, with one line for each account and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order, and which can check a repository of your choice: whose name and email a commit there would have, and who a push would be made as; and Settings.
+The window has three pages: Profiles, with one line for each account and the name and email its commits carry; Diagnostics, which says in one line each whether git, `gh`, the sign-in and git's use of `gh` are in order, and which can check a repository of your choice: whose name and email a commit there would have, and who a push would be made as; and Settings, with those switches and a full reset, which signs out every GitHub account, removes the profiles and takes the name and email out of git.
 
-It handles accounts on github.com only. The design is in [docs/design.md](docs/design.md).
+If you do not use GitHub, you can set only the name and email of your commits, with no sign-in and no profile. The accounts it handles are on github.com only. The design is in [docs/design.md](docs/design.md).
 
 ## Build and run
 
@@ -30,7 +30,7 @@ The app is written in C with GTK 4, libadwaita and libsoup, and builds with meso
 | `make install` | Builds that package and installs it with `sudo apt-get`, so the app is on this computer as Tare has it. A copy that is running keeps the old code until it quits. |
 | `make uninstall` | Purges the installed package with `sudo apt-get`, the file that starts the app at login included. Your profiles and settings stay in your home. |
 
-`make demo MODE=login-fail` makes the stand-in `gh` fail in a chosen way, and `make demo ACCOUNT=octo` starts with `gh` already signed in. In the demo the first sign-in is the account `octo` and "Add Profile…" signs in a second one, `hubot`, so switching can be tried. [tests/fake-gh.sh](tests/fake-gh.sh) lists the modes.
+`make demo MODE=login-fail` makes the stand-in `gh` fail in a chosen way, and `make demo ACCOUNT=octo` starts with `gh` already signed in. In the demo the first sign-in is the account `octo` and the "+" beside "Profiles" signs in a second one, `hubot`, so switching can be tried. [tests/fake-gh.sh](tests/fake-gh.sh) lists the modes.
 
 `make dev` and `make demo` install into `install/`, which they empty first.
 
