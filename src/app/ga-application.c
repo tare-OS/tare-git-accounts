@@ -5,6 +5,9 @@
 #include "ga-application.h"
 
 #include <glib/gi18n.h>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 
 #include "ga-gh.h"
 #include "ga-git.h"
@@ -28,6 +31,10 @@
 #define SIGN_IN_CHECK_SECONDS (60 * 60)
 #define SIGN_IN_RETRY_SECONDS (5 * 60)
 
+/* How long after the window went the memory it had is given back: it is
+ * freed as the window is destroyed, and in what the main loop runs next. */
+#define TRIM_SECONDS 2
+
 struct _GaApplication {
 	AdwApplication parent_instance;
 
@@ -39,6 +46,7 @@ struct _GaApplication {
 	GaStatusItem	*item;		/* the icon in the top bar; NULL without a session bus */
 	gboolean	 was_registered;	/* the icon has been in a bar since the app started */
 	guint		 waiting;	/* the timer of a start at login, while it waits */
+	guint		 trimming;	/* the timer of a window that went, until its memory is given back */
 	GCancellable	*checking;	/* git is looked at, after a start at login */
 	guint		 sign_in_timer;	/* until GitHub is asked about the sign-ins again */
 	GCancellable	*asking;	/* GitHub is being asked about them */
@@ -49,6 +57,28 @@ struct _GaApplication {
 
 G_DEFINE_FINAL_TYPE (GaApplication, ga_application, ADW_TYPE_APPLICATION)
 
+static gboolean
+trim_cb (gpointer user_data)
+{
+	GaApplication *self = user_data;
+
+	self->trimming = 0;
+#ifdef __GLIBC__
+	malloc_trim (0);
+#endif
+	return G_SOURCE_REMOVE;
+}
+
+/* The app can go on for days without its window, for the icon in the top
+ * bar. What the window had is free by then, but the C library keeps it for
+ * the next one unless it is told to give it back to the system. */
+static void
+window_destroyed_cb (GaApplication *self)
+{
+	g_clear_handle_id (&self->trimming, g_source_remove);
+	self->trimming = g_timeout_add_seconds (TRIM_SECONDS, trim_cb, self);
+}
+
 /* Shows the window, making it when there is none. The token is the one a
  * click in the top bar came with: with it the window may come to the front. */
 static void
@@ -56,8 +86,11 @@ show_window (GaApplication *self,
 	     const char *token)
 {
 	if (self->window == NULL) {
+		/* The new window uses what the last one left. */
+		g_clear_handle_id (&self->trimming, g_source_remove);
 		self->window = ga_window_new (GTK_APPLICATION (self), self->session, self->settings, self->item);
 		g_object_add_weak_pointer (G_OBJECT (self->window), (gpointer *) &self->window);
+		g_signal_connect_swapped (self->window, "destroy", G_CALLBACK (window_destroyed_cb), self);
 		ga_session_refresh (self->session);
 		/* The window has what they are about. */
 		g_application_withdraw_notification (G_APPLICATION (self), QUESTION_ID);
@@ -709,6 +742,10 @@ ga_application_shutdown (GApplication *application)
 
 	stop_waiting (self);
 	stop_sign_in_check (self);
+	/* The window is destroyed after this, when there is nothing to trim for. */
+	if (self->window != NULL)
+		g_signal_handlers_disconnect_by_data (self->window, self);
+	g_clear_handle_id (&self->trimming, g_source_remove);
 	g_cancellable_cancel (self->checking);
 	g_clear_object (&self->checking);
 	if (self->item != NULL) {
