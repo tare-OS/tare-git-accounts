@@ -4,7 +4,7 @@
 # Read here, before any include, so it names this file even when MAKEFILES loads others.
 THIS_MAKEFILE := $(lastword $(MAKEFILE_LIST))
 
-# The Check workflow runs make check, make test and make deb on every pull
+# The CI workflow runs make check, make test and make deb on every pull
 # request, in a container of Debian testing: the app is built against its
 # libraries.
 
