@@ -1,6 +1,28 @@
-# Git Accounts
+<div align="center">
 
-A GNOME app that signs you in to GitHub and leaves git and the GitHub CLI (`gh`) set up to use the account. It is part of [Tare](https://github.com/tare-OS/tare).
+<img src="media/tare-logo.svg" alt="Tare logo" width="160">
+
+<h1>Git Accounts</h1>
+
+<p>The GitHub accounts of <a href="https://github.com/tare-OS/tare"><b>Tare</b></a>, for GNOME.<br>
+It signs you in, and sets up git and the GitHub CLI to use the account.</p>
+
+<a href="https://github.com/tare-OS/tare-git-accounts/releases/latest"><img src="https://img.shields.io/github/v/release/tare-OS/tare-git-accounts?style=flat-square" alt="Latest release"></a>
+<a href="https://github.com/tare-OS/tare-git-accounts/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tare-OS/tare-git-accounts/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT license"></a>
+
+<p>
+<a href="#build-and-run"><b>Build and run</b></a> &nbsp;·&nbsp;
+<a href="#layout"><b>Layout</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/tare-OS/tare-git-accounts/releases"><b>Releases</b></a> &nbsp;·&nbsp;
+<a href="#license"><b>License</b></a>
+</p>
+
+</div>
+
+> **Git Accounts is not part of GitHub or of the Git project,** and neither supports it. Please report problems with it [here](https://github.com/tare-OS/tare-git-accounts/issues), not to them.
+>
+> Git Accounts was developed with the help of generative AI. See [Use of AI](#use-of-ai).
 
 After signing in from the window:
 
@@ -50,6 +72,20 @@ The app is written in C with GTK 4, libadwaita and libsoup, and builds with meso
 A release is a pull request from a branch named `dev/vVERSION`, made with [gh-release-flow](https://github.com/mordilloSan/gh-release-flow). `make check` fails on such a branch unless `meson.build` has the same version. When the pull request is merged, the Release workflow tags the merge, builds `tare-git-accounts-VERSION.tar.xz` with `make dist` and attaches it to the release.
 
 Tare builds its package from that archive, pinned by version and SHA-256 in Tare's `packages/sources.conf`. The archive has the packaging in `build-aux/debian`, which makes the one package `tare-git-accounts`.
+
+## Reporting problems
+
+Please report a problem in the [issue tracker](https://github.com/tare-OS/tare-git-accounts/issues). Say what you did, what happened and what you expected, which version you have (it is in the app's About window), and what the Diagnostics page says. Never paste a token.
+
+Please don't report a security problem in a public issue. Use GitHub's [private vulnerability reporting](https://github.com/tare-OS/tare-git-accounts/security/advisories/new), as the [security policy](SECURITY.md) says.
+
+## Use of AI
+
+AI tools are used to develop Git Accounts. They help write its code, tests and documentation.
+
+## Maintainers
+
+Git Accounts is maintained by [@mordilloSan](https://github.com/mordilloSan).
 
 ## License
 
