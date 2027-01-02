@@ -4,7 +4,7 @@
 # The job runs in a container of Debian testing: the app is built against the
 # libraries that Tare ships, which the runner's own system does not have.
 
-name: Check
+name: CI
 
 on:
   push:

@@ -1,3 +1,9 @@
+tare-git-accounts (1.1.1-1) unstable; urgency=medium
+
+  * The documentation has changed, and nothing in the app.
+
+ -- Miguel Mariz <mordilloSan@users.noreply.github.com>  Sat, 02 Jan 2027 12:00:00 +0000
+
 tare-git-accounts (1.1.0-1) unstable; urgency=medium
 
   * The app starts at login only for whoever says yes: it asks once an account
